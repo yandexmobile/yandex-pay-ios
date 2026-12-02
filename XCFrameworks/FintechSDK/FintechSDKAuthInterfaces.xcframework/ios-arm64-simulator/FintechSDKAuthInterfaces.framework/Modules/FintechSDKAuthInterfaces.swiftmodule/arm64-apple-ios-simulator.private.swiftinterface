@@ -207,6 +207,8 @@ public struct FintechAuthSession : Swift.Sendable {
   public let sessionToken: Swift.String
   public let expiresAt: Foundation.Date
   public init(sessionToken: Swift.String, expiresAt: Foundation.Date)
+  @_spi(Internal) public init(sessionToken: Swift.String, expiresAt: Foundation.Date, issuedForOAuth oauth: Swift.String)
+  @_spi(Internal) public func wasIssued(forOAuth oauth: Swift.String) -> Swift.Bool
 }
 public enum FintechAuthType {
   case `internal`

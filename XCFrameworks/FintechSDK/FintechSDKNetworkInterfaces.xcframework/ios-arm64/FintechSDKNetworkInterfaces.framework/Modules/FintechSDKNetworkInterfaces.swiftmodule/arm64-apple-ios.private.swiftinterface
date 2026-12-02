@@ -20,6 +20,24 @@ public protocol FTAuthorizationProviding : Swift.Sendable {
   @_spi(Internal) func sanitize(_ value: Swift.String, forHeader name: Swift.String) -> Swift.String?
   #endif
 }
+@_spi(Internal) public protocol FTNetworkBiometricRetryEndpoint : FintechSDKNetworkInterfaces.FintechNetworkEndpointProvider {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) func forbiddenResponseHandler(for request: Foundation.URLRequest) async -> ((Foundation.Data) async -> Swift.Bool)?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) var authorizedRetry: (request: Foundation.URLRequest, token: Swift.String)? { get }
+  #endif
+}
+@_spi(Internal) extension FintechSDKNetworkInterfaces.FTNetworkBiometricRetryEndpoint {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public func forbiddenResponseHandler(for request: Foundation.URLRequest) async -> ((Foundation.Data) async -> Swift.Bool)?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public var authorizedRetry: (request: Foundation.URLRequest, token: Swift.String)? {
+    @_spi(Internal) get
+  }
+  #endif
+}
 @_spi(Internal) public struct FTNetworkErrorResponse : Swift.Sendable, Swift.CustomStringConvertible, Swift.CustomDebugStringConvertible {
   @_spi(Internal) public let response: Foundation.HTTPURLResponse
   @_spi(Internal) public let data: Foundation.Data

@@ -285,10 +285,25 @@ public struct FTRemoteActionResponse {
   #endif
 }
 public protocol FTRemoteActionResponseHandler {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor var actionContextID: Swift.AnyHashable? { get }
+  #endif
   func canHandle(path: Swift.String) -> Swift.Bool
   func handle(response: FintechSDKBDUIFeatures.FTRemoteActionResponse, for path: Swift.String)
 }
+extension FintechSDKBDUIFeatures.FTRemoteActionResponseHandler {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor public var actionContextID: Swift.AnyHashable? {
+    get
+  }
+  #endif
+}
 @_spi(Internal) final public class FTCompositeRemoteActionResponseHandler : FintechSDKBDUIFeatures.FTRemoteActionResponseHandler {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor final public var actionContextID: Swift.AnyHashable? {
+    @_spi(Internal) get
+  }
+  #endif
   @_spi(Internal) public init(handlers: [any FintechSDKBDUIFeatures.FTRemoteActionResponseHandler])
   @_spi(Internal) final public func canHandle(path: Swift.String) -> Swift.Bool
   @_spi(Internal) final public func handle(response: FintechSDKBDUIFeatures.FTRemoteActionResponse, for path: Swift.String)

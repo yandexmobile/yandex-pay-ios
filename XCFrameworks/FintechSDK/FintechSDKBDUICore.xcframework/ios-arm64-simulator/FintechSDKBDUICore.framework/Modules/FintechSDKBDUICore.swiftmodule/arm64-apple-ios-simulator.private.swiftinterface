@@ -252,6 +252,9 @@ public protocol FintechBDUIContentFactory {
   var contentType: FintechSDKBDUICore.FintechBDUIContentType { get }
   func create(actions: FintechSDKBDUICore.FintechBDUIContentActions) -> UIKit.UIViewController
 }
+@_spi(Internal) @_Concurrency.MainActor public protocol FTBDUIDocumentErrorDisplaying : AnyObject {
+  @_spi(Internal) @_Concurrency.MainActor func updateDocumentError(_ error: any Swift.Error)
+}
 public struct FintechBDUICustomProps {
   public enum Transition : Swift.String {
     case fromBottom
