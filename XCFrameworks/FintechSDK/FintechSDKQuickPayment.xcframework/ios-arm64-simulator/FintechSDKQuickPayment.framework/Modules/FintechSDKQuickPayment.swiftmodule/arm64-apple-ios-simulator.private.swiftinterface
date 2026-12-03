@@ -288,6 +288,10 @@ extension FintechSDKQuickPayment.FTQuickPaymentStateListener {
   @_spi(Internal) @_Concurrency.MainActor final public func update(locale: FintechSDKCoreUI.FintechLocale)
   @_spi(Internal) @_Concurrency.MainActor final public func update(theme: FintechSDKCommonEntity.FintechSDKTheme)
 }
+@_spi(Internal) extension FintechSDKQuickPayment.FintechQuickPayHandler {
+  @_spi(Internal) @_Concurrency.MainActor final public func prepareQuickPayOnOpen(_ id: Swift.String)
+  @_spi(Internal) @_Concurrency.MainActor final public func cancelQuickPayOnOpen(_ id: Swift.String)
+}
 public enum FintechQuickPaymentError : Swift.Error {
   case noAuth
   case cannotAuth

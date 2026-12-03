@@ -2,8 +2,12 @@
 // swift-compiler-version: Apple Swift version 6.2 effective-5.10 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)
 // swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -module-name YandexPayLens -package-name yandexpaylens
 // swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2
+import FintechSDKAnalyticsInterfaces
+import FintechSDKCommonEntity
 import FintechSDKCoreUI
 import FintechSDKLens
+import FintechSDKRUMImplementation
+import FintechSDKRealTimeAnalyticsAdapter
 import Foundation
 import Swift
 import UIKit
@@ -12,15 +16,28 @@ import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
 @_hasMissingDesignatedInitializers final public class YPLens {
+  public enum YPWelcomePresentation : Swift.Equatable, Swift.Sendable {
+    case standard
+    case retainedHost
+    public static func == (a: YandexPayLens.YPLens.YPWelcomePresentation, b: YandexPayLens.YPLens.YPWelcomePresentation) -> Swift.Bool
+    public func hash(into hasher: inout Swift.Hasher)
+    public var hashValue: Swift.Int {
+      get
+    }
+  }
   public static func module(merchant: YandexPayConfiguration.YPSDKMerchant, presentationContextProvider: any YandexPayConfiguration.YPPresentationContextProviding) -> any YandexPayConfiguration.YPayModule
+  public static func module(merchant: YandexPayConfiguration.YPSDKMerchant, presentationContextProvider: any YandexPayConfiguration.YPPresentationContextProviding, welcomePresentation: YandexPayLens.YPLens.YPWelcomePresentation) -> any YandexPayConfiguration.YPayModule
   @_Concurrency.MainActor final public func preloadModel() async throws
+  #if compiler(>=5.3) && $NonescapableTypes
+  @discardableResult
+  @_Concurrency.MainActor final public func handleUrl(_ url: Foundation.URL, partnerUserId: Swift.String? = nil, openCPQR: (@_Concurrency.MainActor () async -> Swift.Bool)? = nil) async -> Swift.Bool
+  #endif
   @discardableResult
   @_Concurrency.MainActor final public func handleLink(_ url: Foundation.URL) async -> Swift.Bool
   @objc deinit
 }
 public enum YPLensModelPreloadError : Swift.Error, Foundation.LocalizedError {
   case notRegistered
-  case unavailable
   case downloadFailed(any Swift.Error)
   case preparationFailed(any Swift.Error)
   #if compiler(>=5.3) && $NonescapableTypes
@@ -34,3 +51,4 @@ extension YandexPayConfiguration.YPay {
     get
   }
 }
+extension YandexPayLens.YPLens.YPWelcomePresentation : Swift.Hashable {}

@@ -2,13 +2,1278 @@
 // swift-compiler-version: Apple Swift version 6.2 effective-5.10 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)
 // swift-module-flags: -target arm64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name FintechSDKLensData -package-name FintechSDK
 // swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2
+import ARKit
+import CryptoKit
+import Darwin
+@_spi(Internal) import FintechSDKNetworkInterfaces
 import Foundation
+import ImageIO
 import Swift
+import UIKit
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
+extension FintechSDKNetworkInterfaces.HTTPMethod : @unchecked Swift.Sendable {
+}
+@_spi(Internal) public enum FTLensFeedbackConfiguration {
+  @_spi(Internal) case remote(endpointPath: Swift.String)
+  @_spi(Internal) case disabled
+}
+@_spi(Internal) public enum FTLensFeedbackExecutionResult<Value> : Swift.Sendable where Value : Swift.Sendable {
+  @_spi(Internal) case completed(Value, isOriginator: Swift.Bool)
+  @_spi(Internal) case cancelled
+  @_spi(Internal) case superseded
+  @_spi(Internal) case sessionClosed
+}
+@_spi(Internal) final public class FTLensFeedbackExecutor<Key, Session, Value> : @unchecked Swift.Sendable where Key : Swift.Hashable, Key : Swift.Sendable, Session : Swift.Hashable, Session : Swift.Sendable, Value : Swift.Sendable {
+  @_spi(Internal) public typealias FTResult = FintechSDKLensData.FTLensFeedbackExecutionResult<Value>
+  @_spi(Internal) public typealias FTOperation = @Sendable () async -> Value
+  @_spi(Internal) final public var snapshot: FintechSDKLensData.FTLensFeedbackExecutorSnapshot {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public init(queueCapacity: Swift.Int, maximumConcurrentOperations: Swift.Int = 1)
+  @_spi(Internal) final public func setMaximumConcurrentOperations(_ maximum: Swift.Int)
+  @_spi(Internal) final public func reconfigure(queueCapacity: Swift.Int, maximumConcurrentOperations: Swift.Int)
+  @_spi(Internal) final public func submit(key: Key, session: Session, operation: @escaping FintechSDKLensData.FTLensFeedbackExecutor<Key, Session, Value>.FTOperation) async -> FintechSDKLensData.FTLensFeedbackExecutor<Key, Session, Value>.FTResult
+  @_spi(Internal) final public func closeSession(_ session: Session)
+  @_spi(Internal) @objc deinit
+}
+@_spi(Internal) public struct FTLensFeedbackExecutorSnapshot : Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let isPhysicalOperationRunning: Swift.Bool
+  @_spi(Internal) public let runningCount: Swift.Int
+  @_spi(Internal) public let queuedCount: Swift.Int
+  @_spi(Internal) public let waiterCount: Swift.Int
+  @_spi(Internal) public let physicalStartCount: Swift.Int
+  @_spi(Internal) public let physicalEndCount: Swift.Int
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensFeedbackExecutorSnapshot, b: FintechSDKLensData.FTLensFeedbackExecutorSnapshot) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public struct FTLensFeedbackInputBuilder : Swift.Sendable {
+  @_spi(Internal) public let context: FintechSDKLensData.FTLensFeedbackSemanticContext
+  @_spi(Internal) public let processingConfiguration: FintechSDKLensData.FTLensFeedbackProcessingConfiguration
+  @_spi(Internal) public init(context: FintechSDKLensData.FTLensFeedbackSemanticContext, processingConfiguration: FintechSDKLensData.FTLensFeedbackProcessingConfiguration = .default)
+  @_spi(Internal) public func makeInput(jpegData: Foundation.Data, pixelWidth: Swift.Int, pixelHeight: Swift.Int, preprocessingID: Swift.String, captureOrientation: Swift.String, mirrored: Swift.Bool) throws -> FintechSDKLensData.FTLensSemanticInput
+  @_spi(Internal) public func makeObservation(trackID: Swift.String, frameID: Swift.UInt64, jpegData: Foundation.Data, pixelWidth: Swift.Int, pixelHeight: Swift.Int, preprocessingID: Swift.String, captureOrientation: Swift.String, mirrored: Swift.Bool, usesManagerTracking: Swift.Bool = false) throws -> FintechSDKLensData.FTLensFeedbackObservation
+  @_spi(Internal) public func makeRequest(operationID: FintechSDKLensData.FTLensOperationID, scannerLeaseToken: Swift.String, contextID: Swift.String, requestID: Swift.String, observations: [FintechSDKLensData.FTLensFeedbackObservation], usesManagerTracking: Swift.Bool = false) -> FintechSDKLensData.FTLensFeedbackRequest
+}
+@_spi(Internal) @_hasMissingDesignatedInitializers final public class FTLensFeedbackNetworkTransport : FintechSDKLensData.FTLensFeedbackTransporting {
+  @_spi(Internal) final public let context: FintechSDKLensData.FTLensFeedbackSemanticContext
+  @_spi(Internal) final public func send(_ request: FintechSDKLensData.FTLensFeedbackRequest) async -> FintechSDKLensData.FTLensTransportOutcome
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public static func make(configuration: FintechSDKLensData.FTLensFeedbackConfiguration, context: FintechSDKLensData.FTLensFeedbackSemanticContext, scopedClient: any FintechSDKNetworkInterfaces.FintechNetworkClient, processingConfiguration: FintechSDKLensData.FTLensFeedbackProcessingConfiguration = .default) -> FintechSDKLensData.FTLensFeedbackNetworkTransport?
+  #endif
+  @_spi(Internal) @objc deinit
+}
+@_spi(Internal) @_Concurrency.MainActor public protocol FTLensFeedbackProviding : AnyObject {
+  @_spi(Internal) @_Concurrency.MainActor var processingConfiguration: FintechSDKLensData.FTLensFeedbackProcessingConfiguration { get }
+  @_spi(Internal) @_Concurrency.MainActor var topHighlightConfiguration: FintechSDKLensData.FTLensTopHighlightConfiguration { get }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor func makeSessionServices(sessionNamespace: Swift.String, accountScope: Swift.String?, locale: Swift.String, processingConfiguration: FintechSDKLensData.FTLensFeedbackProcessingConfiguration?) -> FintechSDKLensData.FTLensFeedbackSessionServices?
+  #endif
+}
+@_spi(Internal) public struct FTLensFeedbackSemanticContext : Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let providerIdentity: Swift.String
+  @_spi(Internal) public let providerRevision: Swift.String
+  @_spi(Internal) public let sessionNamespace: Swift.String
+  @_spi(Internal) public let scope: FintechSDKLensData.FTLensSemanticScope
+  @_spi(Internal) public let locale: Swift.String
+  @_spi(Internal) public let policyRevision: Swift.String?
+  @_spi(Internal) public static let schemaVersion: Swift.String
+  @_spi(Internal) public static let remoteProviderIdentityPrefix: Swift.String
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(providerIdentity: Swift.String, providerRevision: Swift.String, sessionNamespace: Swift.String, scope: FintechSDKLensData.FTLensSemanticScope, locale: Swift.String, policyRevision: Swift.String? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public static func remote(endpointPath: Swift.String, providerRevision: Swift.String, sessionNamespace: Swift.String, scope: FintechSDKLensData.FTLensSemanticScope, locale: Swift.String, policyRevision: Swift.String? = nil) -> FintechSDKLensData.FTLensFeedbackSemanticContext
+  #endif
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensFeedbackSemanticContext, b: FintechSDKLensData.FTLensFeedbackSemanticContext) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public struct FTLensFeedbackSessionServices {
+  @_spi(Internal) public let processingConfiguration: FintechSDKLensData.FTLensFeedbackProcessingConfiguration
+  @_spi(Internal) public let contextID: Swift.String
+  @_spi(Internal) public let transport: FintechSDKLensData.FTLensFeedbackNetworkTransport
+  @_spi(Internal) public let inputBuilder: FintechSDKLensData.FTLensFeedbackInputBuilder
+}
+@_spi(Internal) public enum FTLensResponseGuardValidator {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public static func violation(in received: FintechSDKLensData.FTLensResponseGuard, expected: FintechSDKLensData.FTLensResponseGuard) -> FintechSDKLensData.FTLensResponseGuardViolation?
+  #endif
+}
+@_spi(Internal) public enum FTLensResponseGuardViolation : Swift.String, Swift.Error, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) case scannerLease
+  @_spi(Internal) case context
+  @_spi(Internal) case request
+  @_spi(Internal) case operation
+  @_spi(Internal) case observations
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init?(rawValue: Swift.String)
+  #endif
+  @_spi(Internal) public typealias RawValue = Swift.String
+  @_spi(Internal) public var rawValue: Swift.String {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public enum FTLensActionTarget : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) case relativeSelf
+  @_spi(Internal) case binding(FintechSDKLensData.FTLensBindingAuthority)
+  @_spi(Internal) public static let relativeSelfWireValue: Swift.String
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensActionTarget, b: FintechSDKLensData.FTLensActionTarget) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public struct FTLensApplyFeedbackAction : Swift.Codable, Swift.Sendable {
+  @_spi(Internal) public let responseGuard: FintechSDKLensData.FTLensResponseGuard
+  @_spi(Internal) public let recognition: FintechSDKLensData.FTLensRecognitionContext?
+  @_spi(Internal) public let actions: [FintechSDKLensData.FTLensRegisterObjectAction]
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(responseGuard: FintechSDKLensData.FTLensResponseGuard, recognition: FintechSDKLensData.FTLensRecognitionContext?, actions: [FintechSDKLensData.FTLensRegisterObjectAction])
+  #endif
+  @_spi(Internal) public static let actionType: Swift.String
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+}
+@_spi(Internal) public struct FTLensBindingAuthority : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let bindingID: FintechSDKLensData.FTLensBindingID
+  @_spi(Internal) public let registrationRevision: Swift.UInt64
+  @_spi(Internal) public let leaseToken: Swift.String
+  @_spi(Internal) public init(bindingID: FintechSDKLensData.FTLensBindingID, registrationRevision: Swift.UInt64, leaseToken: Swift.String)
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensBindingAuthority, b: FintechSDKLensData.FTLensBindingAuthority) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+}
+@_spi(Internal) public struct FTLensBindingID : Swift.RawRepresentable, Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let rawValue: Swift.String
+  @_spi(Internal) public init(rawValue: Swift.String)
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public typealias RawValue = Swift.String
+}
+@_spi(Internal) public enum FTLensConfigurationValidationError : Swift.Error {
+  @_spi(Internal) case unsupportedField(Swift.String)
+}
+@_spi(Internal) public enum FTLensConfigurationDocument {
+  @_spi(Internal) public static let defaults: FintechSDKLensData.FTLensJSONValue
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public static func value(_ document: FintechSDKLensData.FTLensJSONValue, at path: Swift.String) -> FintechSDKLensData.FTLensJSONValue?
+  #endif
+  @_spi(Internal) public static func setting(_ document: FintechSDKLensData.FTLensJSONValue, at path: Swift.String, to value: FintechSDKLensData.FTLensJSONValue) -> FintechSDKLensData.FTLensJSONValue
+  @_spi(Internal) public static func replacingDefaults(with incoming: FintechSDKLensData.FTLensJSONValue, defaults: FintechSDKLensData.FTLensJSONValue) throws -> FintechSDKLensData.FTLensJSONValue
+  @_spi(Internal) public static func normalized(_ incoming: FintechSDKLensData.FTLensJSONValue) throws -> FintechSDKLensData.FTLensJSONValue
+  @_spi(Internal) public static func decode<T>(_ type: T.Type, from value: FintechSDKLensData.FTLensJSONValue) throws -> T where T : Swift.Decodable
+  @_spi(Internal) public static func foundation(_ value: FintechSDKLensData.FTLensJSONValue) -> Any
+  @_spi(Internal) public static func number(_ document: FintechSDKLensData.FTLensJSONValue, _ path: Swift.String) -> Swift.Double
+  @_spi(Internal) public static func bool(_ document: FintechSDKLensData.FTLensJSONValue, _ path: Swift.String) -> Swift.Bool
+  @_spi(Internal) public static func string(_ document: FintechSDKLensData.FTLensJSONValue, _ path: Swift.String) -> Swift.String
+  @_spi(Internal) public static func validate(_ document: FintechSDKLensData.FTLensJSONValue) throws
+}
+@_spi(Internal) @_Concurrency.MainActor final public class FTLensConfigurationState {
+  @_spi(Internal) @_Concurrency.MainActor public static let shared: FintechSDKLensData.FTLensConfigurationState
+  @_spi(Internal) @_Concurrency.MainActor public static let didChangeNotification: Foundation.Notification.Name
+  @_spi(Internal) @_Concurrency.MainActor final public var remoteConfig: FintechSDKLensData.FTLensJSONValue {
+    get
+  }
+  @_spi(Internal) @_Concurrency.MainActor final public var requestedConfig: FintechSDKLensData.FTLensJSONValue {
+    get
+  }
+  @_spi(Internal) @_Concurrency.MainActor final public var config: FintechSDKLensData.FTLensJSONValue {
+    get
+  }
+  @_spi(Internal) @_Concurrency.MainActor final public var generation: Swift.UInt64 {
+    get
+  }
+  @_spi(Internal) @_Concurrency.MainActor final public let persistenceScope: Swift.String
+  @_spi(Internal) @_Concurrency.MainActor final public var refreshHandler: (() async throws -> Swift.Void)?
+  @_spi(Internal) @_Concurrency.MainActor final public var revision: Swift.String {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) @_Concurrency.MainActor final public var context: [Swift.String : Any] {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) @_Concurrency.MainActor final public var modelDiagnostics: [Swift.String : Any] {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) @_Concurrency.MainActor public init(scope: Swift.String = UUID().uuidString)
+  @_spi(Internal) @_Concurrency.MainActor final public func refresh() async throws
+  @_spi(Internal) @_Concurrency.MainActor final public func acquireActiveModelPin(for lease: FintechSDKLensData.FTLensModelLease) throws -> FintechSDKLensData.FTLensActiveModelPin
+  @_spi(Internal) @_Concurrency.MainActor final public func replaceRemote(_ document: FintechSDKLensData.FTLensJSONValue) throws
+  @_spi(Internal) @objc deinit
+}
+@_spi(Internal) public struct FTLensContentCapabilities : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let highlight: Swift.Bool
+  @_spi(Internal) public let widget: Swift.Bool?
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(highlight: Swift.Bool, widget: Swift.Bool? = nil)
+  #endif
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensContentCapabilities, b: FintechSDKLensData.FTLensContentCapabilities) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+}
+@_spi(Internal) public struct FTLensContentID : Swift.RawRepresentable, Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let rawValue: Swift.String
+  @_spi(Internal) public init(rawValue: Swift.String)
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public typealias RawValue = Swift.String
+}
+@_spi(Internal) public struct FTLensContentKey : Swift.RawRepresentable, Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let rawValue: Swift.String
+  @_spi(Internal) public static let contractVersion: Swift.UInt64
+  @_spi(Internal) public var shortValue: Swift.String {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public init(rawValue: Swift.String)
+  @_spi(Internal) public init(input: FintechSDKLensData.FTLensSemanticInput)
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public typealias RawValue = Swift.String
+}
+@_spi(Internal) public struct FTLensContentProvenance : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let sourceInputKey: FintechSDKLensData.FTLensContentKey
+  @_spi(Internal) public let providerIdentity: Swift.String
+  @_spi(Internal) public let providerRevision: Swift.String
+  @_spi(Internal) public let isDemo: Swift.Bool
+  @_spi(Internal) public init(sourceInputKey: FintechSDKLensData.FTLensContentKey, providerIdentity: Swift.String, providerRevision: Swift.String, isDemo: Swift.Bool)
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensContentProvenance, b: FintechSDKLensData.FTLensContentProvenance) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+}
+@_spi(Internal) public enum FTLensContentStatus : Swift.String, Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) case recommended
+  @_spi(Internal) case notRecommended
+  @_spi(Internal) case unknown
+  @_spi(Internal) case ambiguous
+  @_spi(Internal) case unusable
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init?(rawValue: Swift.String)
+  #endif
+  @_spi(Internal) public typealias RawValue = Swift.String
+  @_spi(Internal) public var rawValue: Swift.String {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public struct FTLensContentTemplate : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let rawData: FintechSDKLensData.FTLensJSONValue?
+  @_spi(Internal) public let contentID: FintechSDKLensData.FTLensContentID
+  @_spi(Internal) public let revision: Swift.String
+  @_spi(Internal) public let status: FintechSDKLensData.FTLensContentStatus
+  @_spi(Internal) public let product: FintechSDKLensData.FTLensRecognitionProduct?
+  @_spi(Internal) public let capabilities: FintechSDKLensData.FTLensContentCapabilities
+  @_spi(Internal) public let nativeHighlight: FintechSDKLensData.FTLensJSONValue?
+  @_spi(Internal) public let widget: FintechSDKLensData.FTLensWidgetTemplate?
+  @_spi(Internal) public let onShow: [FintechSDKLensData.FTLensJSONValue]
+  @_spi(Internal) public let onHide: [FintechSDKLensData.FTLensJSONValue]
+  @_spi(Internal) public let onTap: [FintechSDKLensData.FTLensJSONValue]
+  @_spi(Internal) public let reusePolicy: FintechSDKLensData.FTLensReusePolicy
+  @_spi(Internal) public let provenance: FintechSDKLensData.FTLensContentProvenance
+  @_spi(Internal) public let recognitionConfidence: Swift.Double?
+  @_spi(Internal) public let refreshAfterSeconds: Swift.Double?
+  @_spi(Internal) public let score: Swift.Double?
+  @_spi(Internal) public let onEnterTop: [FintechSDKLensData.FTLensJSONValue]
+  @_spi(Internal) public let onLeaveTop: [FintechSDKLensData.FTLensJSONValue]
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(contentID: FintechSDKLensData.FTLensContentID, revision: Swift.String, status: FintechSDKLensData.FTLensContentStatus, product: FintechSDKLensData.FTLensRecognitionProduct?, capabilities: FintechSDKLensData.FTLensContentCapabilities, nativeHighlight: FintechSDKLensData.FTLensJSONValue?, widget: FintechSDKLensData.FTLensWidgetTemplate?, onShow: [FintechSDKLensData.FTLensJSONValue], onHide: [FintechSDKLensData.FTLensJSONValue], reusePolicy: FintechSDKLensData.FTLensReusePolicy, provenance: FintechSDKLensData.FTLensContentProvenance, onTap: [FintechSDKLensData.FTLensJSONValue] = [], score: Swift.Double? = nil, onEnterTop: [FintechSDKLensData.FTLensJSONValue] = [], onLeaveTop: [FintechSDKLensData.FTLensJSONValue] = [], recognitionConfidence: Swift.Double? = nil, refreshAfterSeconds: Swift.Double? = nil)
+  #endif
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensContentTemplate, b: FintechSDKLensData.FTLensContentTemplate) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) @_hasMissingDesignatedInitializers @_Concurrency.MainActor final public class FTLensData : FintechSDKLensData.FTLensPurchaseProviding {
+  @_spi(Internal) @_Concurrency.MainActor final public func refreshPurchasePolicy() async throws -> FintechSDKLensData.FTLensPurchasePolicySnapshot
+  @_spi(Internal) @_Concurrency.MainActor final public var configurationState: FintechSDKLensData.FTLensConfigurationState {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) @_Concurrency.MainActor final public var modelLease: FintechSDKLensData.FTLensModelLease? {
+    get
+  }
+  @_spi(Internal) @objc deinit
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor convenience public init(merchantID: Swift.String, environmentIdentifier: Swift.String, configurationCacheNamespace: Swift.String? = nil, networkClient: any FintechSDKNetworkInterfaces.FintechNetworkClient, resourceBaseURL: Foundation.URL, gatewayBaseURL: Foundation.URL? = nil, apiSessionConfiguration: Foundation.URLSessionConfiguration? = nil, apiHeadersProvider: @escaping @_Concurrency.MainActor () throws -> [Swift.String : Swift.String] = { [:] }, partnerUserIDProvider: @escaping @_Concurrency.MainActor () -> Swift.String? = { nil }, feedbackConfiguration: FintechSDKLensData.FTLensFeedbackConfiguration? = nil, feedbackProviderRevision: Swift.String = "unversioned")
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor convenience public init(merchantID: Swift.String, environmentIdentifier: Swift.String, configurationCacheNamespace: Swift.String? = nil, networkClient: any FintechSDKNetworkInterfaces.FintechNetworkClient, resourceBaseURL: Foundation.URL, gatewayBaseURL: Foundation.URL? = nil, apiSessionConfiguration: Foundation.URLSessionConfiguration? = nil, apiHeadersProvider: @escaping @_Concurrency.MainActor () throws -> [Swift.String : Swift.String] = { [:] }, partnerUserIDProvider: @escaping @_Concurrency.MainActor () -> Swift.String? = { nil }, remoteConfigurationPath: Swift.String, feedbackConfiguration: FintechSDKLensData.FTLensFeedbackConfiguration? = nil, feedbackProviderRevision: Swift.String = "unversioned") throws
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor final public func makeLaunchData(partnerUserID: Swift.String?) throws -> FintechSDKLensData.FTLensData
+  #endif
+  @_spi(Internal) @_Concurrency.MainActor final public func releasePreparedModel()
+  @_spi(Internal) @_Concurrency.MainActor final public func prepareConfiguration() async
+  @_spi(Internal) @_Concurrency.MainActor final public func prepareOnboardingConfiguration() async throws
+  @_spi(Internal) @_Concurrency.MainActor final public func prepareModelURL() async throws -> Foundation.URL
+  @_spi(Internal) @_Concurrency.MainActor final public func canHandleLink(_ url: Foundation.URL) -> Swift.Bool
+  @_spi(Internal) @_Concurrency.MainActor final public func prepareDataProvider(for url: Foundation.URL) async throws -> any FintechSDKLensData.FTLensDemoDataProviding
+  @_spi(Internal) @_Concurrency.MainActor final public func makeDataProvider(for url: Foundation.URL) -> any FintechSDKLensData.FTLensDemoDataProviding
+}
+@_spi(Internal) @_Concurrency.MainActor public protocol FTLensDemoDataProviding {
+  @_spi(Internal) @_Concurrency.MainActor var configurationState: FintechSDKLensData.FTLensConfigurationState { get }
+  @_spi(Internal) @_Concurrency.MainActor var nativeUI: FintechSDKLensData.FTLensNativeUIConfiguration { get }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor var purchaseProvider: (any FintechSDKLensData.FTLensPurchaseProviding)? { get }
+  #endif
+  @_spi(Internal) @_Concurrency.MainActor var networkClient: any FintechSDKNetworkInterfaces.FintechNetworkClient { get }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor var feedbackProvider: (any FintechSDKLensData.FTLensFeedbackProviding)? { get }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor var modelURL: Foundation.URL? { get }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor var modelLease: FintechSDKLensData.FTLensModelLease? { get }
+  #endif
+}
+@_spi(Internal) extension FintechSDKLensData.FTLensDemoDataProviding {
+  @_spi(Internal) @_Concurrency.MainActor public var configurationState: FintechSDKLensData.FTLensConfigurationState {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) @_Concurrency.MainActor public var nativeUI: FintechSDKLensData.FTLensNativeUIConfiguration {
+    @_spi(Internal) get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor public var purchaseProvider: (any FintechSDKLensData.FTLensPurchaseProviding)? {
+    @_spi(Internal) get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor public var feedbackProvider: (any FintechSDKLensData.FTLensFeedbackProviding)? {
+    @_spi(Internal) get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor public var modelURL: Foundation.URL? {
+    @_spi(Internal) get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor public var modelLease: FintechSDKLensData.FTLensModelLease? {
+    @_spi(Internal) get
+  }
+  #endif
+}
 @_spi(Internal) public enum FTLensFeedbackLimits {
   @_spi(Internal) public static let maximumObservationCount: Swift.Int
   @_spi(Internal) public static let maximumImageBytes: Swift.Int
   @_spi(Internal) public static let maximumBatchImageBytes: Swift.Int
 }
+@_spi(Internal) public struct FTLensFeedbackObservation : Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let correlation: FintechSDKLensData.FTLensObservationCorrelation
+  @_spi(Internal) public let input: FintechSDKLensData.FTLensSemanticInput
+  @_spi(Internal) public let jpegData: Foundation.Data
+  @_spi(Internal) public init(correlation: FintechSDKLensData.FTLensObservationCorrelation, input: FintechSDKLensData.FTLensSemanticInput, jpegData: Foundation.Data)
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensFeedbackObservation, b: FintechSDKLensData.FTLensFeedbackObservation) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public struct FTLensFeedbackProcessingConfiguration : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public var expectedPreprocessingID: Swift.String? {
+    get
+  }
+  @_spi(Internal) public var imageMimeType: Swift.String {
+    get
+  }
+  @_spi(Internal) public func withImagePipeline(preprocessingID: Swift.String, mimeType: Swift.String) throws -> FintechSDKLensData.FTLensFeedbackProcessingConfiguration
+  @_spi(Internal) public let maximumCropsPerFrame: Swift.Int
+  @_spi(Internal) public let maximumObservationCount: Swift.Int
+  @_spi(Internal) public let maximumImageBytes: Swift.Int
+  @_spi(Internal) public let maximumBatchImageBytes: Swift.Int
+  @_spi(Internal) public let maximumPendingObservationCount: Swift.Int
+  @_spi(Internal) public let maximumCachedBottleCount: Swift.Int
+  @_spi(Internal) public let maximumCompletedOperationCount: Swift.Int
+  @_spi(Internal) public let batchCoalescingInterval: Foundation.TimeInterval
+  @_spi(Internal) public let maximumConcurrentRequests: Swift.Int
+  @_spi(Internal) public let maximumQueuedRequests: Swift.Int
+  @_spi(Internal) public let maximumImageDimension: Swift.Int
+  @_spi(Internal) public let jpegCompressionQualities: [Swift.Double]
+  @_spi(Internal) public let maximumResponseBytes: Swift.Int
+  @_spi(Internal) public let requestTimeout: Foundation.TimeInterval
+  @_spi(Internal) public static let `default`: FintechSDKLensData.FTLensFeedbackProcessingConfiguration
+  @_spi(Internal) public init()
+  @_spi(Internal) public init(maximumCropsPerFrame: Swift.Int, maximumObservationCount: Swift.Int, maximumImageBytes: Swift.Int, maximumBatchImageBytes: Swift.Int, maximumPendingObservationCount: Swift.Int, maximumCachedBottleCount: Swift.Int, maximumCompletedOperationCount: Swift.Int, batchCoalescingInterval: Foundation.TimeInterval, maximumConcurrentRequests: Swift.Int, maximumQueuedRequests: Swift.Int, maximumImageDimension: Swift.Int, jpegCompressionQualities: [Swift.Double], maximumResponseBytes: Swift.Int, requestTimeout: Foundation.TimeInterval) throws
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public func validate() throws
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensFeedbackProcessingConfiguration, b: FintechSDKLensData.FTLensFeedbackProcessingConfiguration) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public struct FTLensFeedbackRequest : Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public struct FTCatalogRefresh : Swift.Hashable, Swift.Sendable {
+    @_spi(Internal) public let correlation: FintechSDKLensData.FTLensObservationCorrelation
+    @_spi(Internal) public let recognitionID: Swift.String
+    @_spi(Internal) public let catalogVersion: Swift.String
+    @_spi(Internal) public let recognitionConfidence: Swift.Double?
+    #if compiler(>=5.3) && $NonescapableTypes
+    @_spi(Internal) public init(correlation: FintechSDKLensData.FTLensObservationCorrelation, recognitionID: Swift.String, catalogVersion: Swift.String, recognitionConfidence: Swift.Double?)
+    #endif
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensFeedbackRequest.FTCatalogRefresh, b: FintechSDKLensData.FTLensFeedbackRequest.FTCatalogRefresh) -> Swift.Bool
+    @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+    @_spi(Internal) public var hashValue: Swift.Int {
+      @_spi(Internal) get
+    }
+  }
+  @_spi(Internal) public let labels: [FintechSDKLensData.FTLensLabelUpload]
+  @_spi(Internal) public let usesManagerTracking: Swift.Bool
+  @_spi(Internal) public let catalogRefresh: [FintechSDKLensData.FTLensFeedbackRequest.FTCatalogRefresh]
+  @_spi(Internal) public let operationID: FintechSDKLensData.FTLensOperationID
+  @_spi(Internal) public let responseGuard: FintechSDKLensData.FTLensResponseGuard
+  @_spi(Internal) public let observations: [FintechSDKLensData.FTLensFeedbackObservation]
+  @_spi(Internal) public init(operationID: FintechSDKLensData.FTLensOperationID, responseGuard: FintechSDKLensData.FTLensResponseGuard, observations: [FintechSDKLensData.FTLensFeedbackObservation], catalogRefresh: [FintechSDKLensData.FTLensFeedbackRequest.FTCatalogRefresh] = [], usesManagerTracking: Swift.Bool = false, labels: [FintechSDKLensData.FTLensLabelUpload] = [])
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensFeedbackRequest, b: FintechSDKLensData.FTLensFeedbackRequest) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public protocol FTLensFeedbackTransporting : AnyObject, Swift.Sendable {
+  @_spi(Internal) func send(_ request: FintechSDKLensData.FTLensFeedbackRequest) async -> FintechSDKLensData.FTLensTransportOutcome
+}
+@_spi(Internal) public struct FTLensHighlightObjectAction : Swift.Codable {
+  @_spi(Internal) public let target: FintechSDKLensData.FTLensActionTarget
+  @_spi(Internal) public let enabled: Swift.Bool
+  @_spi(Internal) public static let actionType: Swift.String
+  @_spi(Internal) public init(target: FintechSDKLensData.FTLensActionTarget, enabled: Swift.Bool)
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+}
+@_spi(Internal) public enum FTLensJSONValue : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) case string(Swift.String)
+  @_spi(Internal) case integer(Swift.Int)
+  @_spi(Internal) case number(Swift.Double)
+  @_spi(Internal) case boolean(Swift.Bool)
+  @_spi(Internal) case array([FintechSDKLensData.FTLensJSONValue])
+  @_spi(Internal) case object([Swift.String : FintechSDKLensData.FTLensJSONValue])
+  @_spi(Internal) case null
+  @_spi(Internal) public var documentValue: Swift.AnyHashable {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensJSONValue, b: FintechSDKLensData.FTLensJSONValue) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public struct FTLensLabelUpload : Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let correlation: FintechSDKLensData.FTLensObservationCorrelation
+  @_spi(Internal) public let recognitionRequestID: Swift.String
+  @_spi(Internal) public let modelTrackID: Swift.Int
+  @_spi(Internal) public let text: FintechSDKLensData.FTLensJSONValue
+  @_spi(Internal) public let photoData: Foundation.Data?
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(correlation: FintechSDKLensData.FTLensObservationCorrelation, recognitionRequestID: Swift.String, modelTrackID: Swift.Int, text: FintechSDKLensData.FTLensJSONValue, photoData: Foundation.Data?)
+  #endif
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensLabelUpload, b: FintechSDKLensData.FTLensLabelUpload) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public struct FTLensManagerConfiguration : Swift.Codable, Swift.Equatable, Swift.Sendable {
+  @_spi(Internal) public var batchSize: Swift.Int
+  @_spi(Internal) public var firstBatchSize: Swift.Int
+  @_spi(Internal) public var maximumInFlight: Swift.Int
+  @_spi(Internal) public var unknownRetryDelay: Swift.Double
+  @_spi(Internal) public var recheckBelow: Swift.Double
+  @_spi(Internal) public var recheckDelay: Swift.Double
+  @_spi(Internal) public var maximumRechecks: Swift.Int
+  @_spi(Internal) public var maximumRotationRate: Swift.Double
+  @_spi(Internal) public var loadingShare: Swift.Double
+  @_spi(Internal) public var memoryRadius: Swift.Double
+  @_spi(Internal) public var missedPinDuration: Swift.Double
+  @_spi(Internal) public var recommendReadyShare: Swift.Double
+  @_spi(Internal) public var recommendSmallShelf: Swift.Int
+  @_spi(Internal) public var recommendReadyCount: Swift.Int
+  @_spi(Internal) public var recommendRenewShare: Swift.Double
+  @_spi(Internal) public var recommendedWines: Swift.Int
+  @_spi(Internal) public var readsLabels: Swift.Bool
+  @_spi(Internal) public var maximumLabelReads: Swift.Int
+  @_spi(Internal) public var appliesLabelText: Swift.Bool
+  @_spi(Internal) public var labelUpscale: Swift.Double
+  @_spi(Internal) public var minimumTrackedHeight: Swift.Double
+  @_spi(Internal) public var birthHeight: Swift.Double
+  @_spi(Internal) public var qualityFilter: Swift.Bool
+  @_spi(Internal) public var shelfRows: Swift.Bool
+  @_spi(Internal) public var shelfMinimumBottles: Swift.Int
+  @_spi(Internal) public var shelfTolerance: Swift.Double
+  @_spi(Internal) public var shelfMinimumLift: Swift.Double
+  @_spi(Internal) public var bottleGlow: Swift.Bool
+  @_spi(Internal) public var detectorHz: Swift.Double
+  @_spi(Internal) public var warmDetectorHz: Swift.Double
+  @_spi(Internal) public var jpegQuality: Swift.Double
+  @_spi(Internal) public var computeUnits: Swift.String
+  @_spi(Internal) public var benchmarkMode: Swift.Bool
+  @_spi(Internal) public var showMasks: Swift.Bool
+  @_spi(Internal) public var arMarkers: Swift.Bool
+  @_spi(Internal) public var sceneMesh: Swift.Bool
+  @_spi(Internal) public var sceneDepth: Swift.Bool
+  @_spi(Internal) public static let defaults: FintechSDKLensData.FTLensManagerConfiguration
+  @_spi(Internal) public init()
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public func validate() throws
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensManagerConfiguration, b: FintechSDKLensData.FTLensManagerConfiguration) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+}
+@_spi(Internal) @_hasMissingDesignatedInitializers final public class FTLensModelLease : @unchecked Swift.Sendable {
+  @_spi(Internal) final public let url: Foundation.URL
+  @_spi(Internal) final public let artifactIdentity: Swift.String
+  @_spi(Internal) final public let preparationIdentity: Swift.String
+  @_spi(Internal) final public let modelDescriptor: FintechSDKLensData.FTLensJSONValue
+  @_spi(Internal) final public func release()
+  @_spi(Internal) @objc deinit
+}
+@_spi(Internal) public enum FTLensActiveModelPinError : Swift.Error, Swift.Sendable {
+  @_spi(Internal) case staleModelPreparation
+  @_spi(Internal) case conflictingActiveModel
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensActiveModelPinError, b: FintechSDKLensData.FTLensActiveModelPinError) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) @_hasMissingDesignatedInitializers final public class FTLensActiveModelPin : @unchecked Swift.Sendable {
+  @_spi(Internal) @_Concurrency.MainActor final public func release()
+  @_spi(Internal) @objc deinit
+}
+@_spi(Internal) public struct FTLensModelRuntimeConfiguration : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public struct FTPreprocessing : Swift.Codable, Swift.Hashable, Swift.Sendable {
+    @_spi(Internal) public let inputLayout: Swift.String
+    @_spi(Internal) public let channelOrder: Swift.String
+    @_spi(Internal) public let pixelScale: Swift.Double
+    @_spi(Internal) public let normalizationMean: [Swift.Double]
+    @_spi(Internal) public let normalizationStandardDeviation: [Swift.Double]
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensModelRuntimeConfiguration.FTPreprocessing, b: FintechSDKLensData.FTLensModelRuntimeConfiguration.FTPreprocessing) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+    @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+    @_spi(Internal) public var hashValue: Swift.Int {
+      @_spi(Internal) get
+    }
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  }
+  @_spi(Internal) public struct FTDecoder : Swift.Codable, Swift.Hashable, Swift.Sendable {
+    @_spi(Internal) public let family: Swift.String
+    @_spi(Internal) public let scoreActivation: Swift.String
+    @_spi(Internal) public let boxFormat: Swift.String
+    @_spi(Internal) public let boxCoordinateScale: Swift.String
+    @_spi(Internal) public let boxCoordinateOrigin: Swift.String
+    @_spi(Internal) public let maximumCandidates: Swift.Int
+    @_spi(Internal) public let maximumDetections: Swift.Int
+    @_spi(Internal) public let nmsIouThreshold: Swift.Double
+    @_spi(Internal) public let maskLogitThreshold: Swift.Double
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensModelRuntimeConfiguration.FTDecoder, b: FintechSDKLensData.FTLensModelRuntimeConfiguration.FTDecoder) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+    @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+    @_spi(Internal) public var hashValue: Swift.Int {
+      @_spi(Internal) get
+    }
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  }
+  @_spi(Internal) public struct FTAndroidExecution : Swift.Codable, Swift.Hashable, Swift.Sendable {
+    @_spi(Internal) public let intraOpThreads: Swift.Int
+    @_spi(Internal) public let graphOptimization: Swift.String
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensModelRuntimeConfiguration.FTAndroidExecution, b: FintechSDKLensData.FTLensModelRuntimeConfiguration.FTAndroidExecution) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+    @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+    @_spi(Internal) public var hashValue: Swift.Int {
+      @_spi(Internal) get
+    }
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  }
+  @_spi(Internal) public let androidExecution: FintechSDKLensData.FTLensModelRuntimeConfiguration.FTAndroidExecution?
+  @_spi(Internal) public var iosInferenceConfiguration: FintechSDKLensData.FTLensModelRuntimeConfiguration {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public let schemaVersion: Swift.Int
+  @_spi(Internal) public let preprocessing: FintechSDKLensData.FTLensModelRuntimeConfiguration.FTPreprocessing
+  @_spi(Internal) public let decoder: FintechSDKLensData.FTLensModelRuntimeConfiguration.FTDecoder
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public func validate() throws
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensModelRuntimeConfiguration, b: FintechSDKLensData.FTLensModelRuntimeConfiguration) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) extension FintechSDKLensData.FTLensNativeUIConfiguration {
+  @_spi(Internal) public struct FTAssets : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let schemaVersion: Swift.Int
+    @_spi(Internal) public let revision: Swift.String
+    @_spi(Internal) public let images: [Swift.String : FintechSDKLensData.FTLensNativeUIConfiguration.FTAsset]
+    @_spi(Internal) public let catalog: FintechSDKLensData.FTLensNativeUIConfiguration.FTCatalog?
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+    @_spi(Internal) public static func isApprovedURL(_ value: Swift.String) -> Swift.Bool
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTAssets, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTAssets) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  }
+  @_spi(Internal) public struct FTCatalog : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let url: Swift.String
+    @_spi(Internal) public let sha256: Swift.String
+    @_spi(Internal) public let size: Swift.Int
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTCatalog, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTCatalog) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  }
+  @_spi(Internal) public struct FTCatalogManifest : Swift.Decodable, Swift.Sendable {
+    @_spi(Internal) public let schemaVersion: Swift.Int
+    @_spi(Internal) public let images: [Swift.String : FintechSDKLensData.FTLensNativeUIConfiguration.FTAsset]
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  }
+  @_spi(Internal) public struct FTAsset : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let url: Swift.String
+    @_spi(Internal) public let sha256: Swift.String
+    @_spi(Internal) public let size: Swift.Int
+    @_spi(Internal) public let width: Swift.Int
+    @_spi(Internal) public let height: Swift.Int
+    @_spi(Internal) public let scale: Swift.Double
+    @_spi(Internal) public let format: Swift.String
+    @_spi(Internal) public let renderingMode: Swift.String
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTAsset, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTAsset) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  }
+}
+@_spi(Internal) public struct FTLensNativeUIConfiguration : Swift.Codable, Swift.Equatable, Swift.Sendable {
+  @_spi(Internal) public let schemaVersion: Swift.Int
+  @_spi(Internal) public let welcome: FintechSDKLensData.FTLensNativeUIConfiguration.FTWelcome
+  @_spi(Internal) public let camera: FintechSDKLensData.FTLensNativeUIConfiguration.FTCamera
+  @_spi(Internal) public let guide: FintechSDKLensData.FTLensNativeUIConfiguration.FTGuide
+  @_spi(Internal) public let loading: FintechSDKLensData.FTLensNativeUIConfiguration.FTLoading
+  @_spi(Internal) public let details: FintechSDKLensData.FTLensNativeUIConfiguration.FTDetails
+  @_spi(Internal) public let errors: FintechSDKLensData.FTLensNativeUIConfiguration.FTErrors
+  @_spi(Internal) public let faq: FintechSDKLensData.FTLensNativeUIConfiguration.FTFAQ
+  @_spi(Internal) public let appearance: FintechSDKLensData.FTLensNativeUIConfiguration.FTAppearance
+  @_spi(Internal) public let controls: FintechSDKLensData.FTLensNativeUIConfiguration.FTControls
+  @_spi(Internal) public let copy: FintechSDKLensData.FTLensNativeUIConfiguration.FTNativeCopy?
+  @_spi(Internal) public let platformContent: FintechSDKLensData.FTLensNativeUIConfiguration.FTPlatformContent?
+  @_spi(Internal) public let assets: FintechSDKLensData.FTLensNativeUIConfiguration.FTAssets?
+  @_spi(Internal) public static let `default`: FintechSDKLensData.FTLensNativeUIConfiguration
+  @_spi(Internal) public init()
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public struct FTPlatformContent : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let android: FintechSDKLensData.FTLensNativeUIConfiguration.FTPlatformSurfaceContent
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTPlatformContent, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTPlatformContent) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  }
+  @_spi(Internal) public struct FTPlatformSurfaceContent : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let welcome: FintechSDKLensData.FTLensNativeUIConfiguration.FTWelcome
+    @_spi(Internal) public let camera: FintechSDKLensData.FTLensNativeUIConfiguration.FTCamera
+    @_spi(Internal) public let guide: FintechSDKLensData.FTLensNativeUIConfiguration.FTGuide
+    @_spi(Internal) public let loading: FintechSDKLensData.FTLensNativeUIConfiguration.FTLoading
+    @_spi(Internal) public let copy: FintechSDKLensData.FTLensNativeUIConfiguration.FTNativeCopy?
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTPlatformSurfaceContent, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTPlatformSurfaceContent) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  }
+  @_spi(Internal) public struct FTNativeCopy : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let recommendationTitle: Swift.String?
+    @_spi(Internal) public let scan: FintechSDKLensData.FTLensNativeUIConfiguration.FTScanCopy?
+    @_spi(Internal) public let progress: FintechSDKLensData.FTLensNativeUIConfiguration.FTProgressCopy?
+    @_spi(Internal) public let payment: FintechSDKLensData.FTLensNativeUIConfiguration.FTPaymentCopy?
+    @_spi(Internal) public let details: FintechSDKLensData.FTLensNativeUIConfiguration.FTDetailsCopy?
+    @_spi(Internal) public let errors: FintechSDKLensData.FTLensNativeUIConfiguration.FTErrorCopy?
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTNativeCopy, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTNativeCopy) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  }
+  @_spi(Internal) public struct FTScanCopy : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let finishingText: Swift.String?
+    @_spi(Internal) public let nothingFoundTitle: Swift.String?
+    @_spi(Internal) public let nothingFoundText: Swift.String?
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTScanCopy, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTScanCopy) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  }
+  @_spi(Internal) public struct FTProgressCopy : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let processedPrefix: Swift.String?
+    @_spi(Internal) public let bottleOne: Swift.String?
+    @_spi(Internal) public let bottleFew: Swift.String?
+    @_spi(Internal) public let bottleMany: Swift.String?
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTProgressCopy, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTProgressCopy) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  }
+  @_spi(Internal) public struct FTPaymentCopy : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let cashbackLabel: Swift.String?
+    @_spi(Internal) public let cashbackPaymentPrefix: Swift.String?
+    @_spi(Internal) public let compactQrText: Swift.String?
+    @_spi(Internal) public let detailQrText: Swift.String?
+    @_spi(Internal) public let compactPaymentTitle: Swift.String?
+    @_spi(Internal) public let detailPaymentTitle: Swift.String?
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTPaymentCopy, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTPaymentCopy) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  }
+  @_spi(Internal) public struct FTDetailsCopy : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let tasteTitle: Swift.String?
+    @_spi(Internal) public let pairingTitle: Swift.String?
+    @_spi(Internal) public let producerTitle: Swift.String?
+    @_spi(Internal) public let emptyTitle: Swift.String?
+    @_spi(Internal) public let emptyText: Swift.String?
+    @_spi(Internal) public let moreTitle: Swift.String?
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTDetailsCopy, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTDetailsCopy) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  }
+  @_spi(Internal) public struct FTErrorCopy : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let settingsAction: Swift.String?
+    @_spi(Internal) public let backAction: Swift.String?
+    @_spi(Internal) public let retryHint: Swift.String?
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTErrorCopy, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTErrorCopy) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  }
+  @_spi(Internal) public struct FTWelcome : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let title: Swift.String
+    @_spi(Internal) public let subtitle: Swift.String
+    @_spi(Internal) public let primaryAction: Swift.String
+    @_spi(Internal) public let imageUrl: Swift.String
+    @_spi(Internal) public let pages: [FintechSDKLensData.FTLensNativeUIConfiguration.FTPage]
+    @_spi(Internal) public let legal: FintechSDKLensData.FTLensNativeUIConfiguration.FTLegal?
+    @_spi(Internal) public init()
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTWelcome, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTWelcome) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  }
+  @_spi(Internal) public struct FTLegal : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let segments: [FintechSDKLensData.FTLensNativeUIConfiguration.FTLegalSegment]
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTLegal, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTLegal) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  }
+  @_spi(Internal) public struct FTLegalSegment : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let text: Swift.String
+    @_spi(Internal) public let url: Swift.String?
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTLegalSegment, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTLegalSegment) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  }
+  @_spi(Internal) public struct FTCamera : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let title: Swift.String
+    @_spi(Internal) public let scanHint: Swift.String
+    @_spi(Internal) public let recognizingText: Swift.String
+    @_spi(Internal) public let emptyShelfText: Swift.String
+    @_spi(Internal) public let selectionHint: Swift.String
+    @_spi(Internal) public init()
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTCamera, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTCamera) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  }
+  @_spi(Internal) public struct FTGuide : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let title: Swift.String
+    @_spi(Internal) public let text: Swift.String
+    @_spi(Internal) public let primaryAction: Swift.String
+    @_spi(Internal) public let imageUrl: Swift.String
+    @_spi(Internal) public init()
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTGuide, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTGuide) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  }
+  @_spi(Internal) public struct FTLoading : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let title: Swift.String
+    @_spi(Internal) public let text: Swift.String
+    @_spi(Internal) public let imageUrl: Swift.String
+    @_spi(Internal) public let androidVideoUrl: Swift.String
+    @_spi(Internal) public let iosVideoUrl: Swift.String
+    @_spi(Internal) public init()
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTLoading, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTLoading) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  }
+  @_spi(Internal) public struct FTDetails : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let aboutTitle: Swift.String
+    @_spi(Internal) public let characteristicsTitle: Swift.String
+    @_spi(Internal) public let addOfferAction: Swift.String
+    @_spi(Internal) public let buyAction: Swift.String
+    @_spi(Internal) public let offerActivatedText: Swift.String
+    @_spi(Internal) public init()
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTDetails, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTDetails) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  }
+  @_spi(Internal) public struct FTErrors : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let unavailableTitle: Swift.String
+    @_spi(Internal) public let unavailableText: Swift.String
+    @_spi(Internal) public let closeAction: Swift.String
+    @_spi(Internal) public let cameraPermissionTitle: Swift.String
+    @_spi(Internal) public let cameraPermissionText: Swift.String
+    @_spi(Internal) public let networkText: Swift.String
+    @_spi(Internal) public let recognitionTitle: Swift.String
+    @_spi(Internal) public let recognitionText: Swift.String
+    @_spi(Internal) public let retryAction: Swift.String
+    @_spi(Internal) public init()
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTErrors, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTErrors) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  }
+  @_spi(Internal) public struct FTFAQ : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let title: Swift.String
+    @_spi(Internal) public let items: [FintechSDKLensData.FTLensNativeUIConfiguration.FTItem]
+    @_spi(Internal) public init()
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTFAQ, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTFAQ) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  }
+  @_spi(Internal) public struct FTAppearance : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let backgroundColor: Swift.String
+    @_spi(Internal) public let surfaceColor: Swift.String
+    @_spi(Internal) public let textColor: Swift.String
+    @_spi(Internal) public let secondaryTextColor: Swift.String
+    @_spi(Internal) public let accentColor: Swift.String
+    @_spi(Internal) public let onAccentColor: Swift.String
+    @_spi(Internal) public let cardCornerRadius: Swift.Double
+    @_spi(Internal) public let buttonCornerRadius: Swift.Double
+    @_spi(Internal) public let cardWidth: Swift.Double
+    @_spi(Internal) public let cardSpacing: Swift.Double
+    @_spi(Internal) public let detailsCornerRadius: Swift.Double
+    @_spi(Internal) public init()
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTAppearance, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTAppearance) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  }
+  @_spi(Internal) public struct FTControls : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let hintDurationMs: Swift.Int
+    @_spi(Internal) public let recognitionFeedbackDurationMs: Swift.Int
+    @_spi(Internal) public let toastDurationMs: Swift.Int
+    @_spi(Internal) public let guideDurationMs: Swift.Int
+    @_spi(Internal) public init()
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTControls, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTControls) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  }
+  @_spi(Internal) public struct FTPage : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let title: Swift.String
+    @_spi(Internal) public let text: Swift.String
+    @_spi(Internal) public let imageUrl: Swift.String
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTPage, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTPage) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  }
+  @_spi(Internal) public struct FTItem : Swift.Codable, Swift.Equatable, Swift.Sendable {
+    @_spi(Internal) public let question: Swift.String
+    @_spi(Internal) public let answer: Swift.String
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration.FTItem, b: FintechSDKLensData.FTLensNativeUIConfiguration.FTItem) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  }
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensNativeUIConfiguration, b: FintechSDKLensData.FTLensNativeUIConfiguration) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+}
+@_spi(Internal) public struct FTLensObservationCorrelation : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let inputKey: FintechSDKLensData.FTLensContentKey
+  @_spi(Internal) public let trackID: Swift.String
+  @_spi(Internal) public let frameID: Swift.UInt64
+  @_spi(Internal) public init(inputKey: FintechSDKLensData.FTLensContentKey, trackID: Swift.String, frameID: Swift.UInt64)
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensObservationCorrelation, b: FintechSDKLensData.FTLensObservationCorrelation) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+}
+@_spi(Internal) public struct FTLensOperationID : Swift.RawRepresentable, Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let rawValue: Swift.String
+  @_spi(Internal) public init(rawValue: Swift.String)
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public typealias RawValue = Swift.String
+}
+@_spi(Internal) public struct FTLensPurchaseConfiguration : Swift.Codable, Swift.Equatable, Swift.Sendable {
+  @_spi(Internal) public let enabled: Swift.Bool
+  @_spi(Internal) public let cpqrDeeplink: Swift.String
+  @_spi(Internal) public init(enabled: Swift.Bool, cpqrDeeplink: Swift.String = "") throws
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public static func isValidRoute(_ route: Swift.String, enabled: Swift.Bool = true) -> Swift.Bool
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensPurchaseConfiguration, b: FintechSDKLensData.FTLensPurchaseConfiguration) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+}
+@_spi(Internal) public struct FTLensPurchasePolicySnapshot : Swift.Sendable {
+  @_spi(Internal) public let purchase: FintechSDKLensData.FTLensPurchaseConfiguration?
+  @_spi(Internal) public let configurationRevision: Swift.String
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(purchase: FintechSDKLensData.FTLensPurchaseConfiguration?, configurationRevision: Swift.String)
+  #endif
+}
+@_spi(Internal) public struct FTLensPurchaseError : Swift.Error, Swift.Decodable, Swift.Sendable {
+  @_spi(Internal) public let code: Swift.String
+  @_spi(Internal) public let retryable: Swift.Bool
+  @_spi(Internal) public init(code: Swift.String, retryable: Swift.Bool)
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+}
+@_spi(Internal) @_Concurrency.MainActor public protocol FTLensPurchaseProviding {
+  @_spi(Internal) @_Concurrency.MainActor func refreshPurchasePolicy() async throws -> FintechSDKLensData.FTLensPurchasePolicySnapshot
+}
+@_spi(Internal) public struct FTLensProductOffer : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let offerID: Swift.String, revision: Swift.String, recognitionID: Swift.String, benefitKind: Swift.String, displayLabel: Swift.String, shortLabel: Swift.String, termsText: Swift.String
+  @_spi(Internal) public let termsURL: Swift.String?
+  @_spi(Internal) public let validFrom: Swift.String, validUntil: Swift.String
+  @_spi(Internal) public func isValid(now: Foundation.Date = Date()) -> Swift.Bool
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public static func date(_ string: Swift.String) -> Foundation.Date?
+  #endif
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensProductOffer, b: FintechSDKLensData.FTLensProductOffer) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+}
+@_spi(Internal) public struct FTLensRecognitionContext : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public struct TrackMap : Swift.Codable, Swift.Hashable, Swift.Sendable {
+    @_spi(Internal) public let inputKey: FintechSDKLensData.FTLensContentKey
+    @_spi(Internal) public let trackID: Swift.String
+    @_spi(Internal) public let frameID: Swift.UInt64
+    @_spi(Internal) public let modelTrackID: Swift.Int
+    @_spi(Internal) public var correlation: FintechSDKLensData.FTLensObservationCorrelation {
+      @_spi(Internal) get
+    }
+    @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensRecognitionContext.TrackMap, b: FintechSDKLensData.FTLensRecognitionContext.TrackMap) -> Swift.Bool
+    @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+    @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+    @_spi(Internal) public var hashValue: Swift.Int {
+      @_spi(Internal) get
+    }
+    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  }
+  @_spi(Internal) public let raw: FintechSDKLensData.FTLensJSONValue
+  @_spi(Internal) public let modelVersion: Swift.String
+  @_spi(Internal) public let catalogVersion: Swift.String
+  @_spi(Internal) public let requestID: Swift.String?
+  @_spi(Internal) public let results: [FintechSDKLensData.FTLensJSONValue]
+  @_spi(Internal) public let trackMap: [FintechSDKLensData.FTLensRecognitionContext.TrackMap]
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public func isValid(for observations: [FintechSDKLensData.FTLensObservationCorrelation]) -> Swift.Bool
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensRecognitionContext, b: FintechSDKLensData.FTLensRecognitionContext) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public enum FTLensRecognitionError : Swift.Error, Swift.Equatable {
+  @_spi(Internal) case invalidRequest
+  @_spi(Internal) case invalidImage
+  @_spi(Internal) case invalidEndpoint
+  @_spi(Internal) case invalidResponse
+  @_spi(Internal) case foreignResponse
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensRecognitionError, b: FintechSDKLensData.FTLensRecognitionError) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public struct FTLensRecognitionProduct : Swift.Codable, Swift.Sendable, Swift.Hashable {
+  @_spi(Internal) public let fields: [Swift.String : FintechSDKLensData.FTLensJSONValue]
+  @_spi(Internal) public var id: Swift.String {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public var recognitionID: Swift.String {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public var hasRecommendationRank: Swift.Bool {
+    @_spi(Internal) get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public var recommendationRank: Swift.Int? {
+    @_spi(Internal) get
+  }
+  #endif
+  @_spi(Internal) public var catalogVersion: Swift.String {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public var rawRecommended: Swift.Bool {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public func effectiveRecommendation(now: Foundation.Date = Date()) -> Swift.Bool
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public func validSKUOffer(now: Foundation.Date = Date()) -> FintechSDKLensData.FTLensProductOffer?
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public var offerValidityInterval: Swift.Range<Foundation.Date>? {
+    @_spi(Internal) get
+  }
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public var reviewRatingText: Swift.String? {
+    @_spi(Internal) get
+  }
+  #endif
+  @_spi(Internal) public var title: Swift.String {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public var characteristics: Swift.String {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public var price: Swift.String {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public var explanation: Swift.String {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public var description: Swift.String {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public var grapes: Swift.String {
+    @_spi(Internal) get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public var imageAssetKey: Swift.String? {
+    @_spi(Internal) get
+  }
+  #endif
+  @_spi(Internal) public var imageURL: Swift.String {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public var tags: [Swift.String] {
+    @_spi(Internal) get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public var matchPercentage: Swift.Int? {
+    @_spi(Internal) get
+  }
+  #endif
+  @_spi(Internal) public var documentValue: [Swift.String : Any] {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public init(fields: [Swift.String : FintechSDKLensData.FTLensJSONValue]) throws
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(id: Swift.String, title: Swift.String, characteristics: Swift.String = "", price: Swift.String = "", tags: [Swift.String] = [], explanation: Swift.String = "", description: Swift.String = "", grapes: Swift.String = "", imageURL: Swift.String = "", matchPercentage: Swift.Int? = nil)
+  #endif
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public static func == (lhs: FintechSDKLensData.FTLensRecognitionProduct, rhs: FintechSDKLensData.FTLensRecognitionProduct) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public struct FTLensRegisterObjectAction : Swift.Codable, Swift.Sendable {
+  @_spi(Internal) public let inputKey: FintechSDKLensData.FTLensContentKey
+  @_spi(Internal) public let requestID: Swift.String
+  @_spi(Internal) public let content: FintechSDKLensData.FTLensContentTemplate
+  @_spi(Internal) public static let actionType: Swift.String
+  @_spi(Internal) public init(inputKey: FintechSDKLensData.FTLensContentKey, requestID: Swift.String, content: FintechSDKLensData.FTLensContentTemplate)
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+}
+@_spi(Internal) public struct FTLensResponseGuard : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let scannerLeaseToken: Swift.String
+  @_spi(Internal) public let contextID: Swift.String
+  @_spi(Internal) public let requestID: Swift.String
+  @_spi(Internal) public let operationID: FintechSDKLensData.FTLensOperationID
+  @_spi(Internal) public let observations: [FintechSDKLensData.FTLensObservationCorrelation]
+  @_spi(Internal) public init(scannerLeaseToken: Swift.String, contextID: Swift.String, requestID: Swift.String, operationID: FintechSDKLensData.FTLensOperationID, observations: [FintechSDKLensData.FTLensObservationCorrelation])
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensResponseGuard, b: FintechSDKLensData.FTLensResponseGuard) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+}
+@_spi(Internal) public enum FTLensReusePolicy : Swift.String, Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) case reusable
+  @_spi(Internal) case exactInputOnly
+  @_spi(Internal) case noncacheable
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init?(rawValue: Swift.String)
+  #endif
+  @_spi(Internal) public typealias RawValue = Swift.String
+  @_spi(Internal) public var rawValue: Swift.String {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public enum FTLensSemanticDomain : Swift.String, Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) case observationFeedback
+  @_spi(Internal) case identifiedProduct
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init?(rawValue: Swift.String)
+  #endif
+  @_spi(Internal) public typealias RawValue = Swift.String
+  @_spi(Internal) public var rawValue: Swift.String {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public struct FTLensSemanticImage : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let jpegSHA256: Foundation.Data
+  @_spi(Internal) public let byteLength: Swift.UInt64
+  @_spi(Internal) public let pixelWidth: Swift.Int
+  @_spi(Internal) public let pixelHeight: Swift.Int
+  @_spi(Internal) public let preprocessingID: Swift.String
+  @_spi(Internal) public let captureOrientation: Swift.String
+  @_spi(Internal) public let mirrored: Swift.Bool
+  @_spi(Internal) public init(jpegData: Foundation.Data, pixelWidth: Swift.Int, pixelHeight: Swift.Int, preprocessingID: Swift.String, captureOrientation: Swift.String, mirrored: Swift.Bool)
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensSemanticImage, b: FintechSDKLensData.FTLensSemanticImage) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+}
+@_spi(Internal) public struct FTLensSemanticInput : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let domain: FintechSDKLensData.FTLensSemanticDomain
+  @_spi(Internal) public let schemaVersion: Swift.String
+  @_spi(Internal) public let providerIdentity: Swift.String
+  @_spi(Internal) public let providerRevision: Swift.String
+  @_spi(Internal) public let sessionNamespace: Swift.String
+  @_spi(Internal) public let scope: FintechSDKLensData.FTLensSemanticScope
+  @_spi(Internal) public let locale: Swift.String
+  @_spi(Internal) public let policyRevision: Swift.String?
+  @_spi(Internal) public let image: FintechSDKLensData.FTLensSemanticImage?
+  @_spi(Internal) public let product: FintechSDKLensData.FTLensSemanticProductQuery?
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(domain: FintechSDKLensData.FTLensSemanticDomain, schemaVersion: Swift.String, providerIdentity: Swift.String, providerRevision: Swift.String, sessionNamespace: Swift.String, scope: FintechSDKLensData.FTLensSemanticScope, locale: Swift.String, policyRevision: Swift.String?, image: FintechSDKLensData.FTLensSemanticImage?, product: FintechSDKLensData.FTLensSemanticProductQuery?)
+  #endif
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensSemanticInput, b: FintechSDKLensData.FTLensSemanticInput) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+}
+@_spi(Internal) public struct FTLensSemanticProductQuery : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let productID: Swift.String
+  @_spi(Internal) public let options: [Swift.String : Swift.String]
+  @_spi(Internal) public init(productID: Swift.String, options: [Swift.String : Swift.String])
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensSemanticProductQuery, b: FintechSDKLensData.FTLensSemanticProductQuery) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+}
+@_spi(Internal) public struct FTLensSemanticScope : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let merchantID: Swift.String
+  @_spi(Internal) public let environment: Swift.String
+  @_spi(Internal) public let accountScope: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(merchantID: Swift.String, environment: Swift.String, accountScope: Swift.String?)
+  #endif
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensSemanticScope, b: FintechSDKLensData.FTLensSemanticScope) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+}
+@_spi(Internal) public struct FTLensShowExplanationAction : Swift.Codable {
+  @_spi(Internal) public let target: FintechSDKLensData.FTLensActionTarget
+  @_spi(Internal) public static let actionType: Swift.String
+  @_spi(Internal) public init(target: FintechSDKLensData.FTLensActionTarget)
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+}
+@_spi(Internal) public struct FTLensShowProductAction : Swift.Codable {
+  @_spi(Internal) public let target: FintechSDKLensData.FTLensActionTarget
+  @_spi(Internal) public static let actionType: Swift.String
+  @_spi(Internal) public init(target: FintechSDKLensData.FTLensActionTarget)
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+}
+@_spi(Internal) public struct FTLensTopHighlightConfiguration : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let limit: Swift.Int
+  @_spi(Internal) public let minScore: Swift.Double
+  @_spi(Internal) public static let `default`: FintechSDKLensData.FTLensTopHighlightConfiguration
+  @_spi(Internal) public init()
+  @_spi(Internal) public init(limit: Swift.Int, minScore: Swift.Double) throws
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  @_spi(Internal) public func validate() throws
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensTopHighlightConfiguration, b: FintechSDKLensData.FTLensTopHighlightConfiguration) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public enum FTLensTransportOutcome : Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) case accepted(responseData: Foundation.Data)
+  @_spi(Internal) case noAction
+  @_spi(Internal) case pending(inputKeys: [FintechSDKLensData.FTLensContentKey])
+  @_spi(Internal) case partial(responseData: Foundation.Data, pendingInputKeys: [FintechSDKLensData.FTLensContentKey])
+  @_spi(Internal) case malformed(reason: Swift.String)
+  @_spi(Internal) case failure(reason: Swift.String)
+  @_spi(Internal) case cancelled
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensTransportOutcome, b: FintechSDKLensData.FTLensTransportOutcome) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public struct FTLensWidgetObjectAction : Swift.Codable {
+  @_spi(Internal) public let target: FintechSDKLensData.FTLensActionTarget
+  @_spi(Internal) public let enabled: Swift.Bool
+  @_spi(Internal) public static let actionType: Swift.String
+  @_spi(Internal) public init(target: FintechSDKLensData.FTLensActionTarget, enabled: Swift.Bool)
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+}
+@_spi(Internal) public struct FTLensWidgetTemplate : Swift.Codable, Swift.Hashable, Swift.Sendable {
+  @_spi(Internal) public let revision: Swift.String
+  @_spi(Internal) public let layout: FintechSDKLensData.FTLensJSONValue
+  @_spi(Internal) public let document: FintechSDKLensData.FTLensJSONValue
+  @_spi(Internal) public let callbackDescriptors: [Swift.String : FintechSDKLensData.FTLensJSONValue]
+  @_spi(Internal) public let priority: Swift.Int?
+  @_spi(Internal) public let selectedHighlightColor: Swift.String?
+  @_spi(Internal) public let highlightColor: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(revision: Swift.String, layout: FintechSDKLensData.FTLensJSONValue, document: FintechSDKLensData.FTLensJSONValue, callbackDescriptors: [Swift.String : FintechSDKLensData.FTLensJSONValue], priority: Swift.Int? = nil, selectedHighlightColor: Swift.String? = nil, highlightColor: Swift.String? = nil)
+  #endif
+  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public func withSelectedHighlightColor(_ color: Swift.String?) -> FintechSDKLensData.FTLensWidgetTemplate
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public func withHighlightColors(from widget: FintechSDKLensData.FTLensWidgetTemplate?) -> FintechSDKLensData.FTLensWidgetTemplate
+  #endif
+  @_spi(Internal) public static func == (a: FintechSDKLensData.FTLensWidgetTemplate, b: FintechSDKLensData.FTLensWidgetTemplate) -> Swift.Bool
+  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) extension FintechSDKLensData.FTLensResponseGuardViolation : Swift.RawRepresentable {}
+@_spi(Internal) extension FintechSDKLensData.FTLensConfigurationState : Swift.Sendable {}
+@_spi(Internal) extension FintechSDKLensData.FTLensContentStatus : Swift.RawRepresentable {}
+@_spi(Internal) extension FintechSDKLensData.FTLensData : Swift.Sendable {}
+@_spi(Internal) extension FintechSDKLensData.FTLensActiveModelPinError : Swift.Equatable {}
+@_spi(Internal) extension FintechSDKLensData.FTLensActiveModelPinError : Swift.Hashable {}
+@_spi(Internal) extension FintechSDKLensData.FTLensRecognitionError : Swift.Hashable {}
+@_spi(Internal) extension FintechSDKLensData.FTLensReusePolicy : Swift.RawRepresentable {}
+@_spi(Internal) extension FintechSDKLensData.FTLensSemanticDomain : Swift.RawRepresentable {}
