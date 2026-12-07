@@ -424,10 +424,20 @@ public protocol FintechBDUIOverlayManager {
 }
 public protocol FintechBDUIPayloadExtender {
   var payload: [Swift.String : Any] { get }
+  func getFilteredPayload(for filter: FintechSDKBDUICore.FintechBDUIPayloadFilter) -> [Swift.String : Any]
   func extend(payload: [Swift.String : Any])
 }
 extension FintechSDKBDUICore.FintechBDUIPayloadExtender {
+  public func getFilteredPayload(for filter: FintechSDKBDUICore.FintechBDUIPayloadFilter) -> [Swift.String : Any]
   public func updateVariable(path: [Swift.String], value: Any)
+}
+public enum FintechBDUIPayloadFilter {
+  case backend
+  public static func == (a: FintechSDKBDUICore.FintechBDUIPayloadFilter, b: FintechSDKBDUICore.FintechBDUIPayloadFilter) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
 }
 public struct FintechBDUIPopupSettings {
   public let supportsInteractiveDismiss: Swift.Bool
@@ -449,6 +459,11 @@ public struct FintechBDUIRawDataContent : FintechSDKBDUICore.FintechBDUIContent 
     get
   }
   public init(from decoder: any Swift.Decoder) throws
+}
+@_Concurrency.MainActor public protocol FintechBDUIRequestStateProviding : AnyObject {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor var backendStateSnapshot: [Swift.String : Any]? { get }
+  #endif
 }
 public protocol FintechBDUIRouter {
   func push(viewController: UIKit.UIViewController, animated: Swift.Bool)
@@ -605,6 +620,8 @@ extension FintechSDKBDUICore.FintechBDUIFontWeight : Swift.Sendable {}
 extension FintechSDKBDUICore.FintechBDUIFontWeight : Swift.BitwiseCopyable {}
 @_spi(Internal) extension FintechSDKBDUICore.FintechBDUIInitialPreviewSelection.RenderingOutcome : Swift.Hashable {}
 @_spi(Internal) extension FintechSDKBDUICore.FintechBDUIInitialPreviewSelection.Source : Swift.Hashable {}
+extension FintechSDKBDUICore.FintechBDUIPayloadFilter : Swift.Equatable {}
+extension FintechSDKBDUICore.FintechBDUIPayloadFilter : Swift.Hashable {}
 extension FintechSDKBDUICore.FintechBDUIThemeKind : Swift.Equatable {}
 extension FintechSDKBDUICore.FintechBDUIThemeKind : Swift.Hashable {}
 extension FintechSDKBDUICore.FintechDivAction.CodingKeys : Swift.Equatable {}

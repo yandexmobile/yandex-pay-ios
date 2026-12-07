@@ -84,13 +84,26 @@ import _SwiftConcurrencyShims
   @_spi(Internal) public let currency: FintechSDKPayBoxEntity.FTCurrencyCode
   @_spi(Internal) public init(amount: Foundation.Decimal, currency: FintechSDKPayBoxEntity.FTCurrencyCode)
 }
+@_spi(Internal) public enum FTPayWidgetBindingUsage : Swift.String, Swift.Sendable {
+  @_spi(Internal) case unscheduled
+  @_spi(Internal) case recurring
+  @_spi(Internal) case oneTime
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init?(rawValue: Swift.String)
+  #endif
+  @_spi(Internal) public typealias RawValue = Swift.String
+  @_spi(Internal) public var rawValue: Swift.String {
+    @_spi(Internal) get
+  }
+}
 @_spi(Internal) public struct FTPayWidgetModel : Swift.Sendable {
   @_spi(Internal) public var theme: FintechSDKCommonEntity.FintechSDKTheme
   @_spi(Internal) public var paymentInProgress: Swift.Bool
   @_spi(Internal) public var orderAmount: FintechSDKPayWidget.FTPayWidgetOrderAmount?
   @_spi(Internal) public var cart: FintechSDKPayWidget.FTPayWidgetCart?
+  @_spi(Internal) public var bindingRequestUsage: FintechSDKPayWidget.FTPayWidgetBindingUsage?
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(theme: FintechSDKCommonEntity.FintechSDKTheme = .system, paymentInProgress: Swift.Bool = false, orderAmount: FintechSDKPayWidget.FTPayWidgetOrderAmount? = nil, cart: FintechSDKPayWidget.FTPayWidgetCart? = nil)
+  @_spi(Internal) public init(theme: FintechSDKCommonEntity.FintechSDKTheme = .system, paymentInProgress: Swift.Bool = false, orderAmount: FintechSDKPayWidget.FTPayWidgetOrderAmount? = nil, cart: FintechSDKPayWidget.FTPayWidgetCart? = nil, bindingRequestUsage: FintechSDKPayWidget.FTPayWidgetBindingUsage? = nil)
   #endif
 }
 @_spi(Internal) public struct FTPayWidgetOrderPricing : Swift.Sendable, Swift.Equatable {
@@ -107,4 +120,7 @@ import _SwiftConcurrencyShims
   }
   @_spi(Internal) public typealias Body = @_opaqueReturnTypeOf("$s19FintechSDKPayWidget05FTPayC11ShimmerViewV4bodyQrvp", 0) __
 }
+@_spi(Internal) extension FintechSDKPayWidget.FTPayWidgetBindingUsage : Swift.Equatable {}
+@_spi(Internal) extension FintechSDKPayWidget.FTPayWidgetBindingUsage : Swift.Hashable {}
+@_spi(Internal) extension FintechSDKPayWidget.FTPayWidgetBindingUsage : Swift.RawRepresentable {}
 @_spi(Internal) extension FintechSDKPayWidget.FTPayWidgetShimmerView : Swift.Sendable {}

@@ -140,6 +140,7 @@ public enum FTQuickPayPollingModalSize : Swift.Sendable {
   @_spi(Internal) public static let large: FintechSDKQuickPayment.FTQuickPayPromoBannerSize
   @_spi(Internal) public static let slim: FintechSDKQuickPayment.FTQuickPayPromoBannerSize
   @_spi(Internal) public static let card: FintechSDKQuickPayment.FTQuickPayPromoBannerSize
+  @_spi(Internal) public static let tall: FintechSDKQuickPayment.FTQuickPayPromoBannerSize
   @_spi(Internal) public static func == (a: FintechSDKQuickPayment.FTQuickPayPromoBannerSize, b: FintechSDKQuickPayment.FTQuickPayPromoBannerSize) -> Swift.Bool
 }
 public enum FTQuickPayWidgetExpandState : Swift.String {
@@ -287,10 +288,6 @@ extension FintechSDKQuickPayment.FTQuickPaymentStateListener {
 @_spi(Internal) extension FintechSDKQuickPayment.FintechQuickPayHandler {
   @_spi(Internal) @_Concurrency.MainActor final public func update(locale: FintechSDKCoreUI.FintechLocale)
   @_spi(Internal) @_Concurrency.MainActor final public func update(theme: FintechSDKCommonEntity.FintechSDKTheme)
-}
-@_spi(Internal) extension FintechSDKQuickPayment.FintechQuickPayHandler {
-  @_spi(Internal) @_Concurrency.MainActor final public func prepareQuickPayOnOpen(_ id: Swift.String)
-  @_spi(Internal) @_Concurrency.MainActor final public func cancelQuickPayOnOpen(_ id: Swift.String)
 }
 public enum FintechQuickPaymentError : Swift.Error {
   case noAuth

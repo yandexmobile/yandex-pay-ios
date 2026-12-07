@@ -12,6 +12,22 @@ import UIKit
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
+@_spi(Internal) final public class FTAnalyticsDebugEventReporter : FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(flow: Swift.String? = nil, paramsProvider: any FintechSDKCoreAnalytics.FintechAnalyticsParamsProvider, observer: FintechSDKCoreUtils.FTDebugLogsObserver? = nil)
+  #endif
+  @_spi(Internal) final public func reportEvent(name: Swift.String, params: [Swift.String : Swift.String], type: Swift.String)
+  @_spi(Internal) final public func reportSanitizedEvent(_ payload: FintechSDKCoreAnalytics.FTAnalyticsSanitizingReporter.FTPayload, timestamp: Foundation.Date)
+  @_spi(Internal) @objc deinit
+}
+@_spi(Internal) public typealias FTDebugAnalyticsEventReporter = FintechSDKCoreAnalytics.FTAnalyticsDebugEventReporter
+@_spi(Internal) final public class FTDebugAnalyticsErrorReporter : FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter, Swift.Sendable {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(flow: Swift.String, paramsProvider: any FintechSDKCoreAnalytics.FintechAnalyticsParamsProvider, observer: FintechSDKCoreUtils.FTDebugLogsObserver? = nil)
+  #endif
+  @_spi(Internal) final public func reportError(message: Swift.String, params: [Swift.String : Swift.String], type: Swift.String)
+  @_spi(Internal) @objc deinit
+}
 @_spi(Internal) final public class FTAnalyticsRUMReporter : FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter {
   @_spi(Internal) public init(reporter: any FintechSDKAnalyticsInterfaces.FTRUMReporting, paramsProvider: any FintechSDKCoreAnalytics.FintechAnalyticsParamsProvider)
   @_spi(Internal) final public func reportEvent(name: Swift.String, params: [Swift.String : Swift.String], type: Swift.String)
@@ -20,7 +36,7 @@ import _SwiftConcurrencyShims
 }
 @_spi(Internal) final public class FTAnalyticsReporterFactory : Swift.Sendable {
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(environment: FintechSDKCommonEntity.FintechSDKEnvironment, sessionProvider: any FintechSDKNetworkInterfaces.FTSessionProviderServing, metricaAPIKey: Swift.String, appMetricaAdapter: any FintechSDKAnalyticsInterfaces.FintechAppMetricaAdapter, rumFactory: any FintechSDKAnalyticsInterfaces.FTRUMReporterFactory, rtmFactory: any FintechSDKAnalyticsInterfaces.FintechRTMAdapterFactory, appEnvironmentSourceSDK: Swift.String, appEnvironmentType: FintechSDKCoreAnalytics.FTAppEnvironmentType, extraParamsProvider: (any FintechSDKCoreAnalytics.FintechExtraAnalyticsParamsProvider)? = nil)
+  @_spi(Internal) public init(environment: FintechSDKCommonEntity.FintechSDKEnvironment, sessionProvider: any FintechSDKNetworkInterfaces.FTSessionProviderServing, metricaAPIKey: Swift.String, appMetricaAdapter: any FintechSDKAnalyticsInterfaces.FintechAppMetricaAdapter, rumFactory: any FintechSDKAnalyticsInterfaces.FTRUMReporterFactory, rtmFactory: any FintechSDKAnalyticsInterfaces.FintechRTMAdapterFactory, appEnvironmentSourceSDK: Swift.String, appEnvironmentType: FintechSDKCoreAnalytics.FTAppEnvironmentType, extraParamsProvider: (any FintechSDKCoreAnalytics.FintechExtraAnalyticsParamsProvider)? = nil, observer: FintechSDKCoreUtils.FTDebugLogsObserver? = nil)
   #endif
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) final public func makeEventReporter(puid: Foundation.NSNumber?) -> any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter

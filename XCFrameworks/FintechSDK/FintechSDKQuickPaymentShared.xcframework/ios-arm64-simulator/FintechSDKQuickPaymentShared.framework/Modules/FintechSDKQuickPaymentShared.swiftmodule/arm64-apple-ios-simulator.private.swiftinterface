@@ -2,6 +2,7 @@
 // swift-compiler-version: Apple Swift version 6.2 effective-5.10 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)
 // swift-module-flags: -target arm64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name FintechSDKQuickPaymentShared -package-name FintechSDK
 // swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2
+import Combine
 @_spi(Internal) import FintechSDKBDUICore
 @_spi(Internal) import FintechSDKBDUIFeatures
 @_spi(Internal) import FintechSDKCoreUI
@@ -20,6 +21,24 @@ import WebKit
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
+@_spi(Internal) final public class FTCPQRConnectionInteractor : @unchecked Swift.Sendable {
+  @_spi(Internal) public init(now: @escaping @Sendable () -> Swift.UInt64 = { clock_gettime_nsec_np(CLOCK_MONOTONIC) })
+  @_spi(Internal) @objc deinit
+}
+@_spi(Internal) extension FintechSDKQuickPaymentShared.FTCPQRConnectionInteractor : FintechSDKQuickPaymentShared.FTCPQRConnectionUseCase {
+  @_spi(Internal) @discardableResult
+  final public func begin(entryPoint: FintechSDKQuickPaymentShared.FTCPQRConnectionEntryPoint) -> FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) final public func capturedSnapshot() -> FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot?
+  #endif
+  @_spi(Internal) final public func enterAuthorization(_ snapshot: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot)
+  @_spi(Internal) final public func returnFromAuthorization(_ snapshot: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot)
+  @_spi(Internal) final public func bindOnboardingDocument(_ documentID: Swift.String, for snapshot: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot)
+  @_spi(Internal) final public func abandonConnection(_ snapshot: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) final public func signal(_ signal: FintechSDKQuickPaymentShared.FTCPQRConnectionSignal, for snapshot: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot) -> FintechSDKQuickPaymentShared.FTCPQRConnectionEvent?
+  #endif
+}
 @_spi(Internal) public actor FTQPSPollingInteractor {
   @_spi(Internal) public typealias BDUIQueryBuilder = (_ transactionId: Swift.String?, _ paymentUrl: Swift.String?, _ checkoutOrderId: Swift.String?, _ quickpayId: Swift.String?) -> FintechSDKQuickPaymentEntity.FTQPBDUIQuery
   @_spi(Internal) public var isBSTTTLCheckActive: Swift.Bool {
@@ -63,6 +82,63 @@ import _SwiftConcurrencyShims
 @_spi(Internal) extension FintechSDKQuickPaymentShared.FTQPSPollingInteractor : FintechSDKQuickPaymentShared.FTQPSSetOrderResultFail {
   @_spi(Internal) public func handleSetOrderResultFail() async
 }
+@_spi(Internal) public enum FTCPQRConnectionClosingReason : Swift.Sendable {
+  @_spi(Internal) case closeButton
+  @_spi(Internal) case back
+  @_spi(Internal) case systemDismiss
+  @_spi(Internal) case unknown
+  @_spi(Internal) public static func == (a: FintechSDKQuickPaymentShared.FTCPQRConnectionClosingReason, b: FintechSDKQuickPaymentShared.FTCPQRConnectionClosingReason) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public enum FTCPQRConnectionEntryPoint : Swift.Sendable {
+  @_spi(Internal) case mainScreen
+  @_spi(Internal) case profile
+  @_spi(Internal) case qrSheet
+  @_spi(Internal) case promo
+  @_spi(Internal) public static func == (a: FintechSDKQuickPaymentShared.FTCPQRConnectionEntryPoint, b: FintechSDKQuickPaymentShared.FTCPQRConnectionEntryPoint) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) public enum FTCPQRConnectionEvent : Swift.Sendable {
+  @_spi(Internal) case promoTry(snapshot: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot, screenVersion: Swift.String, promoID: Swift.String, isAuthorized: Swift.Bool)
+  @_spi(Internal) case closed(snapshot: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot, screenVersion: Swift.String, stage: FintechSDKQuickPaymentShared.FTCPQRConnectionStage, screenID: Swift.String, reason: FintechSDKQuickPaymentShared.FTCPQRConnectionClosingReason, durationMS: Swift.UInt64)
+}
+@_spi(Internal) public enum FTCPQRConnectionScope {
+  @_spi(Internal) public static let $operation: _Concurrency.TaskLocal<FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot?>
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public static var operation: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot? {
+    @_spi(Internal) get
+  }
+  #endif
+}
+@_spi(Internal) public enum FTCPQRConnectionSignal : Swift.Sendable {
+  @_spi(Internal) case stageVisible(stage: FintechSDKQuickPaymentShared.FTCPQRConnectionStage, screenID: Swift.String, screenVersion: Swift.String)
+  @_spi(Internal) case promoTry(screenID: Swift.String, screenVersion: Swift.String, promoID: Swift.String, isAuthorized: Swift.Bool)
+  @_spi(Internal) case authCompleted(continuesOnboarding: Swift.Bool)
+  @_spi(Internal) case completed(stage: FintechSDKQuickPaymentShared.FTCPQRConnectionStage, screenID: Swift.String, screenVersion: Swift.String)
+  @_spi(Internal) case close(stage: FintechSDKQuickPaymentShared.FTCPQRConnectionStage?, screenID: Swift.String, screenVersion: Swift.String, reason: FintechSDKQuickPaymentShared.FTCPQRConnectionClosingReason)
+}
+@_spi(Internal) public struct FTCPQRConnectionSnapshot : Swift.Sendable, Swift.Equatable {
+  @_spi(Internal) public let flowID: Swift.String
+  @_spi(Internal) public let entryPoint: FintechSDKQuickPaymentShared.FTCPQRConnectionEntryPoint
+  @_spi(Internal) public static func == (a: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot, b: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot) -> Swift.Bool
+}
+@_spi(Internal) public enum FTCPQRConnectionStage : Swift.Sendable {
+  @_spi(Internal) case promo
+  @_spi(Internal) case onboardingComboQR
+  @_spi(Internal) case onboardingManagePayment
+  @_spi(Internal) case onboardingYandexCards
+  @_spi(Internal) public static func == (a: FintechSDKQuickPaymentShared.FTCPQRConnectionStage, b: FintechSDKQuickPaymentShared.FTCPQRConnectionStage) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
 @_spi(Internal) public protocol FTQPSGetOrderAPIService : Swift.Sendable {
   @_spi(Internal) func getActiveOrders() async throws(FintechSDKNetworkInterfaces.NetworkClientError) -> FintechSDKQuickPaymentEntity.FTOrdersPollingResponse
   @_spi(Internal) func getOrderStatus(identifiers: FintechSDKQuickPaymentEntity.FTOrderIdentifiers) async throws(FintechSDKNetworkInterfaces.NetworkClientError) -> FintechSDKQuickPaymentEntity.FTOrderStatusPollingResponse
@@ -89,6 +165,22 @@ import _SwiftConcurrencyShims
 @_spi(Internal) public struct FTQPSDefaultPollingIntervalsProvider : FintechSDKQuickPaymentShared.FTQPSPollingIntervalsProviding {
   @_spi(Internal) public init()
   @_spi(Internal) public func pollingIntervals() async -> FintechSDKQuickPaymentShared.FTQPSPollingIntervals
+}
+@_spi(Internal) public protocol FTCPQRConnectionSnapshotUseCase : Swift.Sendable {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) func capturedSnapshot() -> FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot?
+  #endif
+}
+@_spi(Internal) public protocol FTCPQRConnectionUseCase : FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshotUseCase {
+  @_spi(Internal) @discardableResult
+  func begin(entryPoint: FintechSDKQuickPaymentShared.FTCPQRConnectionEntryPoint) -> FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot
+  @_spi(Internal) func enterAuthorization(_ snapshot: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot)
+  @_spi(Internal) func returnFromAuthorization(_ snapshot: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot)
+  @_spi(Internal) func bindOnboardingDocument(_ documentID: Swift.String, for snapshot: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot)
+  @_spi(Internal) func abandonConnection(_ snapshot: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) func signal(_ signal: FintechSDKQuickPaymentShared.FTCPQRConnectionSignal, for snapshot: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot) -> FintechSDKQuickPaymentShared.FTCPQRConnectionEvent?
+  #endif
 }
 @_spi(Internal) public protocol FTQPSCurrentPaymentVariablesUseCase : Swift.Sendable {
   #if compiler(>=5.3) && $NonescapableTypes
@@ -165,6 +257,39 @@ import _SwiftConcurrencyShims
   @_spi(Internal) public init?(name: Swift.String, params: [Swift.String : Swift.String]?)
   #endif
 }
+@_spi(Internal) public enum FTQPSBiometryUnavailableError : Swift.Int, Foundation.CustomNSError {
+  @_spi(Internal) case unavailable
+  @_spi(Internal) case lockedOut
+  @_spi(Internal) case faceIDSettings
+  @_spi(Internal) case notConfirmed
+  @_spi(Internal) public static let errorDomain: Swift.String
+  @_spi(Internal) public var errorCode: Swift.Int {
+    @_spi(Internal) get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init?(documentError: any Swift.Error)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init?(rawValue: Swift.Int)
+  #endif
+  @_spi(Internal) public typealias RawValue = Swift.Int
+  @_spi(Internal) public var rawValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) extension FintechSDKQuickPaymentShared.FTCPQRConnectionEvent {
+  @_spi(Internal) public var name: Swift.String {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public var params: [Swift.String : any Swift.Sendable] {
+    @_spi(Internal) get
+  }
+}
+@_spi(Internal) extension FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot {
+  @_spi(Internal) public var params: [Swift.String : Swift.String] {
+    @_spi(Internal) get
+  }
+}
 @_spi(Internal) public enum FTQPSPollingAnalyticsConstants {
   @_spi(Internal) public static let quickpayIdPollingErrorKey: Swift.String
 }
@@ -234,33 +359,20 @@ import _SwiftConcurrencyShims
 @_spi(Internal) extension FintechSDKQuickPaymentShared.FTQPSSetOrderResultFailActionHandler : FintechSDKBDUIFeatures.FTSetOrderResultFailHandling {
   @_spi(Internal) final public func handleSetOrderResultFail() async
 }
-@_spi(Internal) public struct FTQPSBDUIErrorContentFactory : FintechSDKBDUICore.FintechBDUIContentFactory {
+@_spi(Internal) public struct FTQPSBDUIErrorContentFactory : @preconcurrency FintechSDKBDUICore.FintechBDUIContentFactory {
   @_spi(Internal) public var contentType: FintechSDKBDUICore.FintechBDUIContentType {
     @_spi(Internal) get
   }
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) public init(sessionProvider: (any FintechSDKNetworkInterfaces.FTSessionProviderServing)?, resourceProvider: any FintechSDKCoreUI.FTResourceProvider, contextProvider: (any FintechSDKCoreUI.FTPresentationContextProviding)?, errorStateReloader: (any FintechSDKQuickPaymentShared.FTQPSErrorStateRegistering)? = nil)
   #endif
-  @_spi(Internal) public func create(actions: FintechSDKBDUICore.FintechBDUIContentActions) -> UIKit.UIViewController
-}
-@_spi(Internal) public enum FTQPSBiometryUnavailableError : Swift.Int, Foundation.CustomNSError {
-  @_spi(Internal) case unavailable
-  @_spi(Internal) case lockedOut
-  @_spi(Internal) public static let errorDomain: Swift.String
-  @_spi(Internal) public var errorCode: Swift.Int {
-    @_spi(Internal) get
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init?(rawValue: Swift.Int)
-  #endif
-  @_spi(Internal) public typealias RawValue = Swift.Int
-  @_spi(Internal) public var rawValue: Swift.Int {
-    @_spi(Internal) get
-  }
+  @_spi(Internal) @_Concurrency.MainActor public func create(actions: FintechSDKBDUICore.FintechBDUIContentActions) -> UIKit.UIViewController
 }
 @_spi(Internal) @_hasMissingDesignatedInitializers @_Concurrency.MainActor @preconcurrency final public class FTQPSErrorHostingController<Content> : SwiftUI.UIHostingController<Content>, FintechSDKBDUICore.FTBDUIDocumentErrorDisplaying where Content : SwiftUICore.View {
   @_spi(Internal) nonisolated(unsafe) final public var onDeinit: (@Sendable () -> Swift.Void)?
   @_spi(Internal) @_Concurrency.MainActor @preconcurrency override public init(rootView: Content)
+  @_spi(Internal) @_Concurrency.MainActor @preconcurrency @objc override final public func viewWillAppear(_ animated: Swift.Bool)
+  @_spi(Internal) @_Concurrency.MainActor @preconcurrency @objc override final public func viewWillDisappear(_ animated: Swift.Bool)
   @_spi(Internal) @_Concurrency.MainActor final public func updateDocumentError(_ error: any Swift.Error)
   @_spi(Internal) @objc deinit
 }
@@ -282,27 +394,28 @@ import _SwiftConcurrencyShims
 @_spi(Internal) extension FintechSDKQuickPaymentShared.FTQPSErrorStateReloader : FintechSDKQuickPaymentShared.FTQPSStatusDocumentReconciling {
   @_spi(Internal) nonisolated final public func reconcileStatusDocument()
 }
-@_spi(Internal) final public class FTQPSErrorViewModel : FintechSDKNativeErrorFeature.FTNativeErrorViewModel {
-  @_spi(Internal) final public var title: Swift.String {
+@_spi(Internal) @_Concurrency.MainActor final public class FTQPSErrorViewModel : @preconcurrency FintechSDKNativeErrorFeature.FTNativeErrorViewModel, Foundation.ObservableObject {
+  @_spi(Internal) @_Concurrency.MainActor final public var title: Swift.String {
     @_spi(Internal) get
   }
-  @_spi(Internal) final public var subtitle: Swift.String {
+  @_spi(Internal) @_Concurrency.MainActor final public var subtitle: Swift.String {
     @_spi(Internal) get
   }
-  @_spi(Internal) final public var image: FintechSDKCoreUI.FTImageProvider {
-    @_spi(Internal) get
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) final public var code: Swift.String? {
-    @_spi(Internal) get
-  }
-  #endif
-  @_spi(Internal) final public var buttonPayload: FintechSDKCoreUI.FTPrimaryButtonData {
+  @_spi(Internal) @_Concurrency.MainActor final public var image: FintechSDKCoreUI.FTImageProvider {
     @_spi(Internal) get
   }
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(sessionProvider: (any FintechSDKNetworkInterfaces.FTSessionProviderServing)?, resourceProvider: any FintechSDKCoreUI.FTResourceProvider, onButtonTap: (() -> Swift.Void)?, onRetry: @escaping () -> Swift.Void = {})
+  @_spi(Internal) @_Concurrency.MainActor final public var code: Swift.String? {
+    @_spi(Internal) get
+  }
   #endif
+  @_spi(Internal) @_Concurrency.MainActor final public var buttonPayload: FintechSDKCoreUI.FTPrimaryButtonData {
+    @_spi(Internal) get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor public init(sessionProvider: (any FintechSDKNetworkInterfaces.FTSessionProviderServing)?, resourceProvider: any FintechSDKCoreUI.FTResourceProvider, onButtonTap: (() -> Swift.Void)?, onRetry: @escaping () -> Swift.Void = {}, openAppSettings: @escaping () -> Swift.Void = {})
+  #endif
+  @_spi(Internal) public typealias ObjectWillChangePublisher = Combine.ObservableObjectPublisher
   @_spi(Internal) @objc deinit
 }
 @_spi(Internal) final public class FTQPSBDUIWebViewConfiguration : FintechSDKBDUIFeatures.FintechWebViewConfiguration {
@@ -316,9 +429,16 @@ import _SwiftConcurrencyShims
   #endif
   @_spi(Internal) @objc deinit
 }
+@_spi(Internal) extension FintechSDKQuickPaymentShared.FTCPQRConnectionClosingReason : Swift.Equatable {}
+@_spi(Internal) extension FintechSDKQuickPaymentShared.FTCPQRConnectionClosingReason : Swift.Hashable {}
+@_spi(Internal) extension FintechSDKQuickPaymentShared.FTCPQRConnectionEntryPoint : Swift.Equatable {}
+@_spi(Internal) extension FintechSDKQuickPaymentShared.FTCPQRConnectionEntryPoint : Swift.Hashable {}
+@_spi(Internal) extension FintechSDKQuickPaymentShared.FTCPQRConnectionStage : Swift.Equatable {}
+@_spi(Internal) extension FintechSDKQuickPaymentShared.FTCPQRConnectionStage : Swift.Hashable {}
 @_spi(Internal) extension FintechSDKQuickPaymentShared.FTQPSMerchantPollingError : Swift.Equatable {}
 @_spi(Internal) extension FintechSDKQuickPaymentShared.FTQPSMerchantPollingError : Swift.Hashable {}
 @_spi(Internal) extension FintechSDKQuickPaymentShared.FTQPSBiometryUnavailableError : Swift.Equatable {}
 @_spi(Internal) extension FintechSDKQuickPaymentShared.FTQPSBiometryUnavailableError : Swift.Hashable {}
 @_spi(Internal) extension FintechSDKQuickPaymentShared.FTQPSBiometryUnavailableError : Swift.RawRepresentable {}
 @_spi(Internal) extension FintechSDKQuickPaymentShared.FTQPSErrorHostingController : Swift.Sendable {}
+@_spi(Internal) extension FintechSDKQuickPaymentShared.FTQPSErrorViewModel : Swift.Sendable {}

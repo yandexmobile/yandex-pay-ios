@@ -97,14 +97,25 @@ public struct YPPayWidgetOrderAmount : Swift.Sendable, Swift.Hashable {
     get
   }
 }
+public enum YPPayWidgetBindingUsage : Swift.Sendable, Swift.Hashable {
+  case unscheduled
+  case recurring
+  case oneTime
+  public static func == (a: YandexPayInApp.YPPayWidgetBindingUsage, b: YandexPayInApp.YPPayWidgetBindingUsage) -> Swift.Bool
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
 public struct YPPayWidgetModel : Swift.Sendable, Swift.Hashable {
   public let orderAmount: YandexPayInApp.YPPayWidgetOrderAmount?
   public let cart: YandexPayConfiguration.YPPayCart?
+  public let bindingRequestUsage: YandexPayInApp.YPPayWidgetBindingUsage?
   #if compiler(>=5.3) && $NonescapableTypes
-  public init(orderAmount: YandexPayInApp.YPPayWidgetOrderAmount? = nil, cart: YandexPayConfiguration.YPPayCart? = nil)
+  public init(orderAmount: YandexPayInApp.YPPayWidgetOrderAmount? = nil, cart: YandexPayConfiguration.YPPayCart? = nil, bindingRequestUsage: YandexPayInApp.YPPayWidgetBindingUsage? = nil)
   #endif
   #if compiler(>=5.3) && $NonescapableTypes
-  public init(amount: Foundation.Decimal, currency: YandexPayConfiguration.YPCurrencyCode, cart: YandexPayConfiguration.YPPayCart? = nil)
+  public init(amount: Foundation.Decimal, currency: YandexPayConfiguration.YPCurrencyCode, cart: YandexPayConfiguration.YPPayCart? = nil, bindingRequestUsage: YandexPayInApp.YPPayWidgetBindingUsage? = nil)
   #endif
   public static func == (a: YandexPayInApp.YPPayWidgetModel, b: YandexPayInApp.YPPayWidgetModel) -> Swift.Bool
   public func hash(into hasher: inout Swift.Hasher)

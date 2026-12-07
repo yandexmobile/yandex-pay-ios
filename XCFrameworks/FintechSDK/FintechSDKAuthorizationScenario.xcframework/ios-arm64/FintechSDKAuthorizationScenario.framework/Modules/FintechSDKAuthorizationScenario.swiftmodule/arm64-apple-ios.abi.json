@@ -4304,7 +4304,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(authType:bstStateStore:checkHasOAuth:loginService:oauthCacheInvalidator:sessionStores:userAuthUseCase:analytics:clearIDFactory:)",
+            "printedName": "init(authType:bstStateStore:checkHasOAuth:loginService:oauthCacheInvalidator:sessionStores:userAuthUseCase:analytics:readOAuth:clearIDFactory:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -4389,6 +4389,21 @@
                 "usr": "s:31FintechSDKAuthorizationScenario21FTOAuthClearReportingP"
               },
               {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(any FintechSDKAuthorizationScenario.FTReadCurrentOAuthUseCase)?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FTReadCurrentOAuthUseCase",
+                    "printedName": "any FintechSDKAuthorizationScenario.FTReadCurrentOAuthUseCase",
+                    "usr": "s:31FintechSDKAuthorizationScenario25FTReadCurrentOAuthUseCaseP"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
                 "kind": "TypeFunc",
                 "name": "Function",
                 "printedName": "() -> Swift.String",
@@ -4409,8 +4424,8 @@
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:31FintechSDKAuthorizationScenario22FTClearOAuthInteractorC8authType13bstStateStore08checkHasE012loginService21oauthCacheInvalidator13sessionStores15userAuthUseCase9analytics14clearIDFactoryAC0A17SDKAuthInterfaces0avH0O_AA05FTBstjK0_pAA07FTCheckmewX0_pAM0a5LoginO0_pAA012FTInvalidateeqwX0_pSgSayAA016FTAuthSessionSetwX0_pGAA06FTUserv5TokenwX0_pSgAA21FTOAuthClearReporting_pSSyYbctcfc",
-            "mangledName": "$s31FintechSDKAuthorizationScenario22FTClearOAuthInteractorC8authType13bstStateStore08checkHasE012loginService21oauthCacheInvalidator13sessionStores15userAuthUseCase9analytics14clearIDFactoryAC0A17SDKAuthInterfaces0avH0O_AA05FTBstjK0_pAA07FTCheckmewX0_pAM0a5LoginO0_pAA012FTInvalidateeqwX0_pSgSayAA016FTAuthSessionSetwX0_pGAA06FTUserv5TokenwX0_pSgAA21FTOAuthClearReporting_pSSyYbctcfc",
+            "usr": "s:31FintechSDKAuthorizationScenario22FTClearOAuthInteractorC8authType13bstStateStore08checkHasE012loginService21oauthCacheInvalidator13sessionStores15userAuthUseCase9analytics04readE014clearIDFactoryAC0A17SDKAuthInterfaces0avH0O_AA05FTBstjK0_pAA07FTCheckmewX0_pAN0a5LoginO0_pAA012FTInvalidateeqwX0_pSgSayAA016FTAuthSessionSetwX0_pGAA06FTUserv5TokenwX0_pSgAA21FTOAuthClearReporting_pAA013FTReadCurrentewX0_pSgSSyYbctcfc",
+            "mangledName": "$s31FintechSDKAuthorizationScenario22FTClearOAuthInteractorC8authType13bstStateStore08checkHasE012loginService21oauthCacheInvalidator13sessionStores15userAuthUseCase9analytics04readE014clearIDFactoryAC0A17SDKAuthInterfaces0avH0O_AA05FTBstjK0_pAA07FTCheckmewX0_pAN0a5LoginO0_pAA012FTInvalidateeqwX0_pSgSayAA016FTAuthSessionSetwX0_pGAA06FTUserv5TokenwX0_pSgAA21FTOAuthClearReporting_pAA013FTReadCurrentewX0_pSgSSyYbctcfc",
             "moduleName": "FintechSDKAuthorizationScenario",
             "declAttributes": [
               "AccessControl"
@@ -7665,6 +7680,39 @@
           },
           {
             "kind": "Function",
+            "name": "bindBiometricKeyPreservingAuth",
+            "printedName": "bindBiometricKeyPreservingAuth(mode:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTAuthSessionAcquisitionMode",
+                "printedName": "FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode",
+                "usr": "s:31FintechSDKAuthorizationScenario28FTAuthSessionAcquisitionModeO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:31FintechSDKAuthorizationScenario06FTAuthC4ImplC30bindBiometricKeyPreservingAuth4modeyAA0D22SessionAcquisitionModeO_tYaAA14FTSessionErrorOYKF",
+            "mangledName": "$s31FintechSDKAuthorizationScenario06FTAuthC4ImplC30bindBiometricKeyPreservingAuth4modeyAA0D22SessionAcquisitionModeO_tYaAA14FTSessionErrorOYKF",
+            "moduleName": "FintechSDKAuthorizationScenario",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "SPIAccessControl",
+              "Custom"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "runExternalAuth",
             "printedName": "runExternalAuth(with:strategy:)",
             "children": [
@@ -7866,6 +7914,53 @@
             ],
             "throwing": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "logout",
+            "printedName": "logout(initiator:expectedOAuth:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTOAuthClearInitiator",
+                "printedName": "FintechSDKAuthorizationScenario.FTOAuthClearInitiator",
+                "usr": "s:31FintechSDKAuthorizationScenario21FTOAuthClearInitiatorO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:31FintechSDKAuthorizationScenario06FTAuthC4ImplC6logout9initiator13expectedOAuthyAA21FTOAuthClearInitiatorO_SSSgtYaKF",
+            "mangledName": "$s31FintechSDKAuthorizationScenario06FTAuthC4ImplC6logout9initiator13expectedOAuthyAA21FTOAuthClearInitiatorO_SSSgtYaKF",
+            "moduleName": "FintechSDKAuthorizationScenario",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "Custom"
+            ],
+            "isFromExtension": true,
+            "spi_group_names": [
+              "Internal"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Class",
@@ -7933,6 +8028,13 @@
           },
           {
             "kind": "Conformance",
+            "name": "FTBindBiometricKeyPreservingAuthUseCase",
+            "printedName": "FTBindBiometricKeyPreservingAuthUseCase",
+            "usr": "s:31FintechSDKAuthorizationScenario39FTBindBiometricKeyPreservingAuthUseCaseP",
+            "mangledName": "$s31FintechSDKAuthorizationScenario39FTBindBiometricKeyPreservingAuthUseCaseP"
+          },
+          {
+            "kind": "Conformance",
             "name": "Sendable",
             "printedName": "Sendable",
             "usr": "s:s8SendableP",
@@ -7958,6 +8060,13 @@
             "printedName": "FTLogoutPassportAuthUseCase",
             "usr": "s:31FintechSDKAuthorizationScenario27FTLogoutPassportAuthUseCaseP",
             "mangledName": "$s31FintechSDKAuthorizationScenario27FTLogoutPassportAuthUseCaseP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "FTLogoutOAuthSessionUseCase",
+            "printedName": "FTLogoutOAuthSessionUseCase",
+            "usr": "s:31FintechSDKAuthorizationScenario27FTLogoutOAuthSessionUseCaseP",
+            "mangledName": "$s31FintechSDKAuthorizationScenario27FTLogoutOAuthSessionUseCaseP"
           }
         ]
       },
@@ -15329,6 +15438,138 @@
           },
           {
             "kind": "Var",
+            "name": "backendErrorCode",
+            "printedName": "backendErrorCode",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:31FintechSDKAuthorizationScenario19FTOAuthClearRequestV16backendErrorCodeSSSgvp",
+            "mangledName": "$s31FintechSDKAuthorizationScenario19FTOAuthClearRequestV16backendErrorCodeSSSgvp",
+            "moduleName": "FintechSDKAuthorizationScenario",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:31FintechSDKAuthorizationScenario19FTOAuthClearRequestV16backendErrorCodeSSSgvg",
+                "mangledName": "$s31FintechSDKAuthorizationScenario19FTOAuthClearRequestV16backendErrorCodeSSSgvg",
+                "moduleName": "FintechSDKAuthorizationScenario",
+                "implicit": true,
+                "spi_group_names": [
+                  "Internal"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "requestId",
+            "printedName": "requestId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:31FintechSDKAuthorizationScenario19FTOAuthClearRequestV9requestIdSSSgvp",
+            "mangledName": "$s31FintechSDKAuthorizationScenario19FTOAuthClearRequestV9requestIdSSSgvp",
+            "moduleName": "FintechSDKAuthorizationScenario",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:31FintechSDKAuthorizationScenario19FTOAuthClearRequestV9requestIdSSSgvg",
+                "mangledName": "$s31FintechSDKAuthorizationScenario19FTOAuthClearRequestV9requestIdSSSgvg",
+                "moduleName": "FintechSDKAuthorizationScenario",
+                "implicit": true,
+                "spi_group_names": [
+                  "Internal"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
             "name": "triggerStage",
             "printedName": "triggerStage",
             "children": [
@@ -15380,7 +15621,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(initiator:reason:revokeOutcome:httpStatus:triggerStage:)",
+            "printedName": "init(initiator:reason:revokeOutcome:httpStatus:backendErrorCode:requestId:triggerStage:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -15424,14 +15665,44 @@
               },
               {
                 "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
                 "name": "FTOAuthClearTriggerStage",
                 "printedName": "FintechSDKAuthorizationScenario.FTOAuthClearTriggerStage",
                 "usr": "s:31FintechSDKAuthorizationScenario24FTOAuthClearTriggerStageO"
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:31FintechSDKAuthorizationScenario19FTOAuthClearRequestV9initiator6reason13revokeOutcome10httpStatus12triggerStageAcA0dE9InitiatorO_AA0dE6ReasonOAA013FTTokenRevokeJ0OSiSgAA0de7TriggerN0Otcfc",
-            "mangledName": "$s31FintechSDKAuthorizationScenario19FTOAuthClearRequestV9initiator6reason13revokeOutcome10httpStatus12triggerStageAcA0dE9InitiatorO_AA0dE6ReasonOAA013FTTokenRevokeJ0OSiSgAA0de7TriggerN0Otcfc",
+            "usr": "s:31FintechSDKAuthorizationScenario19FTOAuthClearRequestV9initiator6reason13revokeOutcome10httpStatus16backendErrorCode9requestId12triggerStageAcA0dE9InitiatorO_AA0dE6ReasonOAA013FTTokenRevokeJ0OSiSgSSSgArA0de7TriggerS0Otcfc",
+            "mangledName": "$s31FintechSDKAuthorizationScenario19FTOAuthClearRequestV9initiator6reason13revokeOutcome10httpStatus16backendErrorCode9requestId12triggerStageAcA0dE9InitiatorO_AA0dE6ReasonOAA013FTTokenRevokeJ0OSiSgSSSgArA0de7TriggerS0Otcfc",
             "moduleName": "FintechSDKAuthorizationScenario",
             "declAttributes": [
               "AccessControl"
@@ -15561,6 +15832,52 @@
             "declKind": "Func",
             "usr": "s:31FintechSDKAuthorizationScenario19FTOAuthClearRequestV11authFailureyAcA14FTSessionErrorOFZ",
             "mangledName": "$s31FintechSDKAuthorizationScenario19FTOAuthClearRequestV11authFailureyAcA14FTSessionErrorOFZ",
+            "moduleName": "FintechSDKAuthorizationScenario",
+            "static": true,
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "spi_group_names": [
+              "Internal"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "authFailure",
+            "printedName": "authFailure(_:backendError:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FTOAuthClearRequest",
+                "printedName": "FintechSDKAuthorizationScenario.FTOAuthClearRequest",
+                "usr": "s:31FintechSDKAuthorizationScenario19FTOAuthClearRequestV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTSessionError",
+                "printedName": "FintechSDKAuthorizationScenario.FTSessionError",
+                "usr": "s:31FintechSDKAuthorizationScenario14FTSessionErrorO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FintechSDKAuthorizationScenario.FTBackendErrorDetails?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FTBackendErrorDetails",
+                    "printedName": "FintechSDKAuthorizationScenario.FTBackendErrorDetails",
+                    "usr": "s:31FintechSDKAuthorizationScenario21FTBackendErrorDetailsV"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:31FintechSDKAuthorizationScenario19FTOAuthClearRequestV11authFailure_12backendErrorAcA09FTSessionJ0O_AA09FTBackendJ7DetailsVSgtFZ",
+            "mangledName": "$s31FintechSDKAuthorizationScenario19FTOAuthClearRequestV11authFailure_12backendErrorAcA09FTSessionJ0O_AA09FTBackendJ7DetailsVSgtFZ",
             "moduleName": "FintechSDKAuthorizationScenario",
             "static": true,
             "declAttributes": [
@@ -20408,6 +20725,119 @@
             "throwing": true,
             "reqNewWitnessTableEntry": true,
             "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "obtainOAuthAndBst",
+            "printedName": "obtainOAuthAndBst(mode:cancelPending:keyBindingRecoveryConflictPolicy:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Tuple",
+                "printedName": "(auth: FintechSDKAuthInterfaces.FintechAuthModel, session: FintechSDKAuthInterfaces.FintechAuthSession)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FintechAuthModel",
+                    "printedName": "FintechSDKAuthInterfaces.FintechAuthModel",
+                    "usr": "s:24FintechSDKAuthInterfaces0A9AuthModelV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FintechAuthSession",
+                    "printedName": "FintechSDKAuthInterfaces.FintechAuthSession",
+                    "usr": "s:24FintechSDKAuthInterfaces0A11AuthSessionV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTAuthSessionAcquisitionMode",
+                "printedName": "FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode",
+                "usr": "s:31FintechSDKAuthorizationScenario28FTAuthSessionAcquisitionModeO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTDPoPKeyBindingConflictPolicy",
+                "printedName": "FintechSDKAuthorizationScenario.FTDPoPKeyBindingConflictPolicy",
+                "usr": "s:31FintechSDKAuthorizationScenario30FTDPoPKeyBindingConflictPolicyO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:31FintechSDKAuthorizationScenario26FTObtainOAuthAndBstUseCaseP06obtainefG04mode13cancelPending32keyBindingRecoveryConflictPolicy0A17SDKAuthInterfaces0A9AuthModelV4auth_AH0aU7SessionV7sessiontAA06FTAuthX15AcquisitionModeO_SbAA09FTDPoPKeyoqR0OtYaKF",
+            "mangledName": "$s31FintechSDKAuthorizationScenario26FTObtainOAuthAndBstUseCaseP06obtainefG04mode13cancelPending32keyBindingRecoveryConflictPolicy0A17SDKAuthInterfaces0A9AuthModelV4auth_AH0aU7SessionV7sessiontAA06FTAuthX15AcquisitionModeO_SbAA09FTDPoPKeyoqR0OtYaKF",
+            "moduleName": "FintechSDKAuthorizationScenario",
+            "genericSig": "<τ_0_0 where τ_0_0 : FintechSDKAuthorizationScenario.FTObtainOAuthAndBstUseCase>",
+            "sugared_genericSig": "<Self where Self : FintechSDKAuthorizationScenario.FTObtainOAuthAndBstUseCase>",
+            "protocolReq": true,
+            "spi_group_names": [
+              "Internal"
+            ],
+            "throwing": true,
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "obtainOAuthAndBst",
+            "printedName": "obtainOAuthAndBst(mode:cancelPending:keyBindingRecoveryConflictPolicy:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Tuple",
+                "printedName": "(auth: FintechSDKAuthInterfaces.FintechAuthModel, session: FintechSDKAuthInterfaces.FintechAuthSession)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FintechAuthModel",
+                    "printedName": "FintechSDKAuthInterfaces.FintechAuthModel",
+                    "usr": "s:24FintechSDKAuthInterfaces0A9AuthModelV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FintechAuthSession",
+                    "printedName": "FintechSDKAuthInterfaces.FintechAuthSession",
+                    "usr": "s:24FintechSDKAuthInterfaces0A11AuthSessionV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTAuthSessionAcquisitionMode",
+                "printedName": "FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode",
+                "usr": "s:31FintechSDKAuthorizationScenario28FTAuthSessionAcquisitionModeO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTDPoPKeyBindingConflictPolicy",
+                "printedName": "FintechSDKAuthorizationScenario.FTDPoPKeyBindingConflictPolicy",
+                "usr": "s:31FintechSDKAuthorizationScenario30FTDPoPKeyBindingConflictPolicyO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:31FintechSDKAuthorizationScenario26FTObtainOAuthAndBstUseCasePAAE06obtainefG04mode13cancelPending32keyBindingRecoveryConflictPolicy0A17SDKAuthInterfaces0A9AuthModelV4auth_AH0aU7SessionV7sessiontAA06FTAuthX15AcquisitionModeO_SbAA09FTDPoPKeyoqR0OtYaKF",
+            "mangledName": "$s31FintechSDKAuthorizationScenario26FTObtainOAuthAndBstUseCasePAAE06obtainefG04mode13cancelPending32keyBindingRecoveryConflictPolicy0A17SDKAuthInterfaces0A9AuthModelV4auth_AH0aU7SessionV7sessiontAA06FTAuthX15AcquisitionModeO_SbAA09FTDPoPKeyoqR0OtYaKF",
+            "moduleName": "FintechSDKAuthorizationScenario",
+            "genericSig": "<τ_0_0 where τ_0_0 : FintechSDKAuthorizationScenario.FTObtainOAuthAndBstUseCase>",
+            "sugared_genericSig": "<Self where Self : FintechSDKAuthorizationScenario.FTObtainOAuthAndBstUseCase>",
+            "isFromExtension": true,
+            "spi_group_names": [
+              "Internal"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
           }
         ],
         "declKind": "Protocol",
@@ -21104,6 +21534,87 @@
       },
       {
         "kind": "TypeDecl",
+        "name": "FTBindBiometricKeyPreservingAuthUseCase",
+        "printedName": "FTBindBiometricKeyPreservingAuthUseCase",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "bindBiometricKeyPreservingAuth",
+            "printedName": "bindBiometricKeyPreservingAuth(mode:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTAuthSessionAcquisitionMode",
+                "printedName": "FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode",
+                "usr": "s:31FintechSDKAuthorizationScenario28FTAuthSessionAcquisitionModeO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:31FintechSDKAuthorizationScenario39FTBindBiometricKeyPreservingAuthUseCaseP04bindefgH04modeyAA28FTAuthSessionAcquisitionModeO_tYaKF",
+            "mangledName": "$s31FintechSDKAuthorizationScenario39FTBindBiometricKeyPreservingAuthUseCaseP04bindefgH04modeyAA28FTAuthSessionAcquisitionModeO_tYaKF",
+            "moduleName": "FintechSDKAuthorizationScenario",
+            "genericSig": "<τ_0_0 where τ_0_0 : FintechSDKAuthorizationScenario.FTBindBiometricKeyPreservingAuthUseCase>",
+            "sugared_genericSig": "<Self where Self : FintechSDKAuthorizationScenario.FTBindBiometricKeyPreservingAuthUseCase>",
+            "protocolReq": true,
+            "spi_group_names": [
+              "Internal"
+            ],
+            "throwing": true,
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:31FintechSDKAuthorizationScenario39FTBindBiometricKeyPreservingAuthUseCaseP",
+        "mangledName": "$s31FintechSDKAuthorizationScenario39FTBindBiometricKeyPreservingAuthUseCaseP",
+        "moduleName": "FintechSDKAuthorizationScenario",
+        "genericSig": "<τ_0_0 : Swift.Sendable>",
+        "sugared_genericSig": "<Self : Swift.Sendable>",
+        "declAttributes": [
+          "AccessControl",
+          "SPIAccessControl"
+        ],
+        "spi_group_names": [
+          "Internal"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
         "name": "FTObtainOAuthUseCase",
         "printedName": "FTObtainOAuthUseCase",
         "children": [
@@ -21285,6 +21796,104 @@
         "declKind": "Protocol",
         "usr": "s:31FintechSDKAuthorizationScenario27FTLogoutPassportAuthUseCaseP",
         "mangledName": "$s31FintechSDKAuthorizationScenario27FTLogoutPassportAuthUseCaseP",
+        "moduleName": "FintechSDKAuthorizationScenario",
+        "genericSig": "<τ_0_0 : Swift.Sendable>",
+        "sugared_genericSig": "<Self : Swift.Sendable>",
+        "declAttributes": [
+          "AccessControl",
+          "SPIAccessControl"
+        ],
+        "spi_group_names": [
+          "Internal"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FTLogoutOAuthSessionUseCase",
+        "printedName": "FTLogoutOAuthSessionUseCase",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "logout",
+            "printedName": "logout(initiator:expectedOAuth:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTOAuthClearInitiator",
+                "printedName": "FintechSDKAuthorizationScenario.FTOAuthClearInitiator",
+                "usr": "s:31FintechSDKAuthorizationScenario21FTOAuthClearInitiatorO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:31FintechSDKAuthorizationScenario27FTLogoutOAuthSessionUseCaseP6logout9initiator08expectedE0yAA21FTOAuthClearInitiatorO_SSSgtYaKF",
+            "mangledName": "$s31FintechSDKAuthorizationScenario27FTLogoutOAuthSessionUseCaseP6logout9initiator08expectedE0yAA21FTOAuthClearInitiatorO_SSSgtYaKF",
+            "moduleName": "FintechSDKAuthorizationScenario",
+            "genericSig": "<τ_0_0 where τ_0_0 : FintechSDKAuthorizationScenario.FTLogoutOAuthSessionUseCase>",
+            "sugared_genericSig": "<Self where Self : FintechSDKAuthorizationScenario.FTLogoutOAuthSessionUseCase>",
+            "protocolReq": true,
+            "declAttributes": [
+              "Custom"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "throwing": true,
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:31FintechSDKAuthorizationScenario27FTLogoutOAuthSessionUseCaseP",
+        "mangledName": "$s31FintechSDKAuthorizationScenario27FTLogoutOAuthSessionUseCaseP",
         "moduleName": "FintechSDKAuthorizationScenario",
         "genericSig": "<τ_0_0 : Swift.Sendable>",
         "sugared_genericSig": "<Self : Swift.Sendable>",
@@ -23850,7 +24459,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(presentationContextProvider:clearAuthData:sessionDataInteractions:biometricSessionDataInteractions:handleRetriableAuthUseCase:authScenario:analyticsService:bstStateStore:authStateNotifiable:logoutPolicy:explicitLogout:)",
+            "printedName": "init(presentationContextProvider:clearAuthData:sessionDataInteractions:biometricSessionDataInteractions:handleRetriableAuthUseCase:authScenario:analyticsService:bstStateStore:authStateNotifiable:logoutPolicy:explicitLogout:logoutInteractor:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -23959,11 +24568,26 @@
                 ],
                 "hasDefaultArg": true,
                 "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FintechSDKAuthorizationScenario.FTAuthLogoutInteractor?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FTAuthLogoutInteractor",
+                    "printedName": "FintechSDKAuthorizationScenario.FTAuthLogoutInteractor",
+                    "usr": "s:31FintechSDKAuthorizationScenario22FTAuthLogoutInteractorC"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:31FintechSDKAuthorizationScenario20FTAuthFlowInteractorC27presentationContextProvider13clearAuthData07sessionL12Interactions016biometricSessionlN0015handleRetriableK7UseCase04authC016analyticsService13bstStateStore0uY10Notifiable12logoutPolicy14explicitLogoutAC0A9SDKCoreUI014FTPresentationH9Providing_pSg_AA022FTInvalidateOAuthCachesT0_pAA0dpZ0_pAA0dp3GetsT0_AA0dp3SetsT0pSgAA011FTRetriablek15ErrorProcessingsT0_pAA0dC0_pAA14FTSessionErrorOAyaXPRts_XPAA0dE18AnalyticsReporting_pAA05FTBstyZ0_pAA0dcY9Observing_pSgAA0D12LogoutPolicyVAA016FTLogoutPassportksT0_pSgtcfc",
-            "mangledName": "$s31FintechSDKAuthorizationScenario20FTAuthFlowInteractorC27presentationContextProvider13clearAuthData07sessionL12Interactions016biometricSessionlN0015handleRetriableK7UseCase04authC016analyticsService13bstStateStore0uY10Notifiable12logoutPolicy14explicitLogoutAC0A9SDKCoreUI014FTPresentationH9Providing_pSg_AA022FTInvalidateOAuthCachesT0_pAA0dpZ0_pAA0dp3GetsT0_AA0dp3SetsT0pSgAA011FTRetriablek15ErrorProcessingsT0_pAA0dC0_pAA14FTSessionErrorOAyaXPRts_XPAA0dE18AnalyticsReporting_pAA05FTBstyZ0_pAA0dcY9Observing_pSgAA0D12LogoutPolicyVAA016FTLogoutPassportksT0_pSgtcfc",
+            "usr": "s:31FintechSDKAuthorizationScenario20FTAuthFlowInteractorC27presentationContextProvider13clearAuthData07sessionL12Interactions016biometricSessionlN0015handleRetriableK7UseCase04authC016analyticsService13bstStateStore0uY10Notifiable12logoutPolicy14explicitLogout06logoutF0AC0A9SDKCoreUI014FTPresentationH9Providing_pSg_AA022FTInvalidateOAuthCachesT0_pAA0dpZ0_pAA0dp3GetsT0_AA0dp3SetsT0pSgAA011FTRetriablek15ErrorProcessingsT0_pAA0dC0_pAA14FTSessionErrorOAzaYPRts_XPAA0dE18AnalyticsReporting_pAA05FTBstyZ0_pAA0dcY9Observing_pSgAA0D12LogoutPolicyVAA016FTLogoutPassportksT0_pSgAA0d6LogoutF0CSgtcfc",
+            "mangledName": "$s31FintechSDKAuthorizationScenario20FTAuthFlowInteractorC27presentationContextProvider13clearAuthData07sessionL12Interactions016biometricSessionlN0015handleRetriableK7UseCase04authC016analyticsService13bstStateStore0uY10Notifiable12logoutPolicy14explicitLogout06logoutF0AC0A9SDKCoreUI014FTPresentationH9Providing_pSg_AA022FTInvalidateOAuthCachesT0_pAA0dpZ0_pAA0dp3GetsT0_AA0dp3SetsT0pSgAA011FTRetriablek15ErrorProcessingsT0_pAA0dC0_pAA14FTSessionErrorOAzaYPRts_XPAA0dE18AnalyticsReporting_pAA05FTBstyZ0_pAA0dcY9Observing_pSgAA0D12LogoutPolicyVAA016FTLogoutPassportksT0_pSgAA0d6LogoutF0CSgtcfc",
             "moduleName": "FintechSDKAuthorizationScenario",
             "declAttributes": [
               "AccessControl",
@@ -24642,6 +25266,63 @@
           },
           {
             "kind": "Function",
+            "name": "obtainOAuthAndBst",
+            "printedName": "obtainOAuthAndBst(mode:cancelPending:keyBindingRecoveryConflictPolicy:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Tuple",
+                "printedName": "(auth: FintechSDKAuthInterfaces.FintechAuthModel, session: FintechSDKAuthInterfaces.FintechAuthSession)",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FintechAuthModel",
+                    "printedName": "FintechSDKAuthInterfaces.FintechAuthModel",
+                    "usr": "s:24FintechSDKAuthInterfaces0A9AuthModelV"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FintechAuthSession",
+                    "printedName": "FintechSDKAuthInterfaces.FintechAuthSession",
+                    "usr": "s:24FintechSDKAuthInterfaces0A11AuthSessionV"
+                  }
+                ]
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTAuthSessionAcquisitionMode",
+                "printedName": "FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode",
+                "usr": "s:31FintechSDKAuthorizationScenario28FTAuthSessionAcquisitionModeO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTDPoPKeyBindingConflictPolicy",
+                "printedName": "FintechSDKAuthorizationScenario.FTDPoPKeyBindingConflictPolicy",
+                "usr": "s:31FintechSDKAuthorizationScenario30FTDPoPKeyBindingConflictPolicyO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:31FintechSDKAuthorizationScenario20FTAuthFlowInteractorC17obtainOAuthAndBst4mode13cancelPending32keyBindingRecoveryConflictPolicy0A17SDKAuthInterfaces0A9AuthModelV4auth_AH0aU7SessionV7sessiontAA0dX15AcquisitionModeO_SbAA09FTDPoPKeyoqR0OtYaKF",
+            "mangledName": "$s31FintechSDKAuthorizationScenario20FTAuthFlowInteractorC17obtainOAuthAndBst4mode13cancelPending32keyBindingRecoveryConflictPolicy0A17SDKAuthInterfaces0A9AuthModelV4auth_AH0aU7SessionV7sessiontAA0dX15AcquisitionModeO_SbAA09FTDPoPKeyoqR0OtYaKF",
+            "moduleName": "FintechSDKAuthorizationScenario",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "spi_group_names": [
+              "Internal"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "refreshBst",
             "printedName": "refreshBst(mode:cancelPending:)",
             "children": [
@@ -25020,6 +25701,37 @@
           },
           {
             "kind": "Function",
+            "name": "bindBiometricKeyPreservingAuth",
+            "printedName": "bindBiometricKeyPreservingAuth(mode:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTAuthSessionAcquisitionMode",
+                "printedName": "FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode",
+                "usr": "s:31FintechSDKAuthorizationScenario28FTAuthSessionAcquisitionModeO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:31FintechSDKAuthorizationScenario20FTAuthFlowInteractorC30bindBiometricKeyPreservingAuth4modeyAA0D22SessionAcquisitionModeO_tYaKF",
+            "mangledName": "$s31FintechSDKAuthorizationScenario20FTAuthFlowInteractorC30bindBiometricKeyPreservingAuth4modeyAA0D22SessionAcquisitionModeO_tYaKF",
+            "moduleName": "FintechSDKAuthorizationScenario",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "isFromExtension": true,
+            "spi_group_names": [
+              "Internal"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "obtainOAuth",
             "printedName": "obtainOAuth(cancelPending:performDeviceBind:)",
             "children": [
@@ -25198,10 +25910,152 @@
           },
           {
             "kind": "Conformance",
+            "name": "FTBindBiometricKeyPreservingAuthUseCase",
+            "printedName": "FTBindBiometricKeyPreservingAuthUseCase",
+            "usr": "s:31FintechSDKAuthorizationScenario39FTBindBiometricKeyPreservingAuthUseCaseP",
+            "mangledName": "$s31FintechSDKAuthorizationScenario39FTBindBiometricKeyPreservingAuthUseCaseP"
+          },
+          {
+            "kind": "Conformance",
             "name": "FTObtainOAuthUseCase",
             "printedName": "FTObtainOAuthUseCase",
             "usr": "s:31FintechSDKAuthorizationScenario20FTObtainOAuthUseCaseP",
             "mangledName": "$s31FintechSDKAuthorizationScenario20FTObtainOAuthUseCaseP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "FintechSDKAuthorizationScenario"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FTAuthLogoutInteractor",
+        "printedName": "FTAuthLogoutInteractor",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(readOAuth:logoutSession:analytics:finishCleanup:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FTAuthLogoutInteractor",
+                "printedName": "FintechSDKAuthorizationScenario.FTAuthLogoutInteractor",
+                "usr": "s:31FintechSDKAuthorizationScenario22FTAuthLogoutInteractorC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTReadCurrentOAuthUseCase",
+                "printedName": "any FintechSDKAuthorizationScenario.FTReadCurrentOAuthUseCase",
+                "usr": "s:31FintechSDKAuthorizationScenario25FTReadCurrentOAuthUseCaseP"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTLogoutOAuthSessionUseCase",
+                "printedName": "any FintechSDKAuthorizationScenario.FTLogoutOAuthSessionUseCase",
+                "usr": "s:31FintechSDKAuthorizationScenario27FTLogoutOAuthSessionUseCaseP"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTAuthFlowAnalyticsReporting",
+                "printedName": "any FintechSDKAuthorizationScenario.FTAuthFlowAnalyticsReporting",
+                "usr": "s:31FintechSDKAuthorizationScenario28FTAuthFlowAnalyticsReportingP"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() async -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:31FintechSDKAuthorizationScenario22FTAuthLogoutInteractorC9readOAuth13logoutSession9analytics13finishCleanupAcA013FTReadCurrentH7UseCase_p_AA08FTLogouthjpQ0_pAA0D22FlowAnalyticsReporting_pyyYaScMYcctcfc",
+            "mangledName": "$s31FintechSDKAuthorizationScenario22FTAuthLogoutInteractorC9readOAuth13logoutSession9analytics13finishCleanupAcA013FTReadCurrentH7UseCase_p_AA08FTLogouthjpQ0_pAA0D22FlowAnalyticsReporting_pyyYaScMYcctcfc",
+            "moduleName": "FintechSDKAuthorizationScenario",
+            "declAttributes": [
+              "Custom",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "logout",
+            "printedName": "logout()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:31FintechSDKAuthorizationScenario22FTAuthLogoutInteractorC6logoutyyYaF",
+            "mangledName": "$s31FintechSDKAuthorizationScenario22FTAuthLogoutInteractorC6logoutyyYaF",
+            "moduleName": "FintechSDKAuthorizationScenario",
+            "declAttributes": [
+              "Custom",
+              "Final",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "s:31FintechSDKAuthorizationScenario22FTAuthLogoutInteractorC",
+        "mangledName": "$s31FintechSDKAuthorizationScenario22FTAuthLogoutInteractorC",
+        "moduleName": "FintechSDKAuthorizationScenario",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "SPIAccessControl",
+          "Custom"
+        ],
+        "spi_group_names": [
+          "Internal"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
           }
         ]
       },
@@ -26236,6 +27090,46 @@
             "declKind": "EnumElement",
             "usr": "s:31FintechSDKAuthorizationScenario30FTDPoPKeyBindingConflictPolicyO12preserveAuthyA2CmF",
             "mangledName": "$s31FintechSDKAuthorizationScenario30FTDPoPKeyBindingConflictPolicyO12preserveAuthyA2CmF",
+            "moduleName": "FintechSDKAuthorizationScenario",
+            "spi_group_names": [
+              "Internal"
+            ]
+          },
+          {
+            "kind": "Var",
+            "name": "preserveAuthOnMigrationConflict",
+            "printedName": "preserveAuthOnMigrationConflict",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(FintechSDKAuthorizationScenario.FTDPoPKeyBindingConflictPolicy.Type) -> FintechSDKAuthorizationScenario.FTDPoPKeyBindingConflictPolicy",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FTDPoPKeyBindingConflictPolicy",
+                    "printedName": "FintechSDKAuthorizationScenario.FTDPoPKeyBindingConflictPolicy",
+                    "usr": "s:31FintechSDKAuthorizationScenario30FTDPoPKeyBindingConflictPolicyO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "FintechSDKAuthorizationScenario.FTDPoPKeyBindingConflictPolicy.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FTDPoPKeyBindingConflictPolicy",
+                        "printedName": "FintechSDKAuthorizationScenario.FTDPoPKeyBindingConflictPolicy",
+                        "usr": "s:31FintechSDKAuthorizationScenario30FTDPoPKeyBindingConflictPolicyO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:31FintechSDKAuthorizationScenario30FTDPoPKeyBindingConflictPolicyO023preserveAuthOnMigrationG0yA2CmF",
+            "mangledName": "$s31FintechSDKAuthorizationScenario30FTDPoPKeyBindingConflictPolicyO023preserveAuthOnMigrationG0yA2CmF",
             "moduleName": "FintechSDKAuthorizationScenario",
             "spi_group_names": [
               "Internal"
@@ -30263,1323 +31157,1337 @@
   },
   "ConstValues": [
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTAuthFlowAnalyticsReporting.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTAuthFlowAnalyticsReporting.swift",
       "kind": "StringLiteral",
       "offset": 1631,
       "length": 16,
       "value": "\"token_conflict\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTAuthFlowAnalyticsReporting.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTAuthFlowAnalyticsReporting.swift",
       "kind": "StringLiteral",
       "offset": 1683,
       "length": 15,
       "value": "\"non_retryable\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTAuthFlowAnalyticsReporting.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTAuthFlowAnalyticsReporting.swift",
       "kind": "StringLiteral",
       "offset": 1736,
       "length": 18,
       "value": "\"no_biometric_key\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTAuthFlowAnalyticsReporting.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTAuthFlowAnalyticsReporting.swift",
       "kind": "StringLiteral",
       "offset": 1799,
       "length": 25,
       "value": "\"not_migration_candidate\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTAuthFlowAnalyticsReporting.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTAuthFlowAnalyticsReporting.swift",
       "kind": "StringLiteral",
       "offset": 1934,
       "length": 33,
       "value": "\"biometric_bst_generation_failed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTBstKind.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTBstKind.swift",
       "kind": "StringLiteral",
       "offset": 98,
       "length": 15,
       "value": "\"first_per_app\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTBstKind.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTBstKind.swift",
       "kind": "StringLiteral",
       "offset": 139,
       "length": 19,
       "value": "\"first_per_session\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTOAuthTokenSource.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTOAuthTokenSource.swift",
       "kind": "StringLiteral",
       "offset": 128,
       "length": 17,
       "value": "\"login_sdk_cache\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTOAuthTokenSource.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Analytics\/FTOAuthTokenSource.swift",
       "kind": "StringLiteral",
       "offset": 166,
       "length": 13,
       "value": "\"sdk_storage\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/ApplicationLayer\/Interactors\/KeyBinding\/FTExecuteWithBoundDPoPKeyInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/ApplicationLayer\/Interactors\/KeyBinding\/FTExecuteWithBoundDPoPKeyInteractor.swift",
       "kind": "IntegerLiteral",
       "offset": 3599,
       "length": 3,
       "value": "409"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/ApplicationLayer\/Interactors\/OAuthClear\/FTClearOAuthInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/ApplicationLayer\/Interactors\/OAuthClear\/FTClearOAuthInteractor.swift",
       "kind": "Array",
-      "offset": 975,
+      "offset": 1030,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl+Bst.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl+Bst.swift",
       "kind": "BooleanLiteral",
-      "offset": 5624,
+      "offset": 5851,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl.swift",
       "kind": "BooleanLiteral",
-      "offset": 6575,
+      "offset": 6619,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl.swift",
       "kind": "BooleanLiteral",
-      "offset": 9270,
+      "offset": 9374,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl.swift",
       "kind": "BooleanLiteral",
-      "offset": 11244,
+      "offset": 11349,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl.swift",
       "kind": "BooleanLiteral",
-      "offset": 22873,
+      "offset": 23999,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl.swift",
       "kind": "BooleanLiteral",
-      "offset": 22908,
+      "offset": 24034,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl.swift",
       "kind": "BooleanLiteral",
-      "offset": 23790,
+      "offset": 24916,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl.swift",
       "kind": "BooleanLiteral",
-      "offset": 28354,
+      "offset": 29480,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTAuthScenarioImpl.swift",
       "kind": "IntegerLiteral",
-      "offset": 30808,
+      "offset": 31934,
       "length": 13,
       "value": "5000000000"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTBindMigrationRetry.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTBindMigrationRetry.swift",
       "kind": "IntegerLiteral",
       "offset": 3381,
       "length": 3,
       "value": "401"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTBindMigrationRetry.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTBindMigrationRetry.swift",
       "kind": "IntegerLiteral",
       "offset": 3416,
       "length": 3,
       "value": "403"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTBindMigrationRetry.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTBindMigrationRetry.swift",
       "kind": "IntegerLiteral",
       "offset": 3453,
       "length": 3,
       "value": "409"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTBstStateStore.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTBstStateStore.swift",
       "kind": "BooleanLiteral",
       "offset": 454,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTBstStateStore.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTBstStateStore.swift",
       "kind": "StringLiteral",
       "offset": 1106,
       "length": 39,
       "value": "\"com.yandex.fintech.bst_ever_generated\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTOAuthInFlightStore.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTOAuthInFlightStore.swift",
       "kind": "StringLiteral",
       "offset": 7155,
       "length": 36,
       "value": "\"com.yandex.fintech.oauth_in_flight\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTOAuthInFlightStore.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/FTOAuthInFlightStore.swift",
       "kind": "StringLiteral",
       "offset": 7223,
       "length": 43,
       "value": "\"com.yandex.fintech.double_oauth_in_flight\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/UIViewController+AsyncPresentation.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/UIViewController+AsyncPresentation.swift",
       "kind": "BooleanLiteral",
       "offset": 152,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/UIViewController+AsyncPresentation.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/BST\/UIViewController+AsyncPresentation.swift",
       "kind": "BooleanLiteral",
       "offset": 369,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearContext.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearContext.swift",
       "kind": "StringLiteral",
       "offset": 722,
       "length": 18,
       "value": "\"backend_response\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearContext.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearContext.swift",
       "kind": "StringLiteral",
       "offset": 870,
       "length": 17,
       "value": "\"explicit_logout\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearContext.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearContext.swift",
       "kind": "StringLiteral",
       "offset": 912,
       "length": 17,
       "value": "\"external_logout\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearContext.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearContext.swift",
       "kind": "StringLiteral",
       "offset": 956,
       "length": 20,
       "value": "\"token_conflict_409\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearContext.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearContext.swift",
       "kind": "StringLiteral",
       "offset": 1025,
       "length": 22,
       "value": "\"unauthorized_on_bind\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearContext.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearContext.swift",
       "kind": "StringLiteral",
       "offset": 1080,
       "length": 26,
       "value": "\"unauthorized_on_generate\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearContext.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearContext.swift",
       "kind": "StringLiteral",
       "offset": 1220,
       "length": 18,
       "value": "\"business_request\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearContext.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearContext.swift",
       "kind": "StringLiteral",
       "offset": 1263,
       "length": 17,
       "value": "\"explicit_logout\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearResult.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearResult.swift",
       "kind": "StringLiteral",
       "offset": 944,
       "length": 13,
       "value": "\"bst_storage\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearResult.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearResult.swift",
       "kind": "StringLiteral",
       "offset": 982,
       "length": 18,
       "value": "\"login_sdk_logout\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearResult.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Domain\/OAuthClear\/FTOAuthClearResult.swift",
       "kind": "StringLiteral",
       "offset": 1037,
       "length": 15,
       "value": "\"token_storage\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 224,
       "length": 11,
       "value": "\"cancelled\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 273,
       "length": 17,
       "value": "\"scope_cancelled\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 329,
       "length": 18,
       "value": "\"scope_superseded\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 380,
       "length": 12,
       "value": "\"scope_busy\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 423,
       "length": 9,
       "value": "\"unknown\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 467,
       "length": 13,
       "value": "\"concurrency\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 517,
       "length": 16,
       "value": "\"auth_forbidden\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 575,
       "length": 21,
       "value": "\"process_interrupted\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 639,
       "length": 23,
       "value": "\"pending_owner_unknown\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 693,
       "length": 10,
       "value": "\"no_oauth\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 742,
       "length": 19,
       "value": "\"client_id_not_set\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 815,
       "length": 35,
       "value": "\"presentation_context_not_provided\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 900,
       "length": 30,
       "value": "\"presentation_context_invalid\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 971,
       "length": 19,
       "value": "\"bind_unauthorized\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 1027,
       "length": 16,
       "value": "\"bind_forbidden\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 1082,
       "length": 19,
       "value": "\"bind_conflict_409\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 1135,
       "length": 13,
       "value": "\"bind_failed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 1193,
       "length": 23,
       "value": "\"generate_unauthorized\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 1257,
       "length": 20,
       "value": "\"generate_forbidden\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 1315,
       "length": 17,
       "value": "\"generate_failed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 1383,
       "length": 31,
       "value": "\"crypto_biometry_not_available\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 1455,
       "length": 21,
       "value": "\"crypto_key_creation\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 1516,
       "length": 20,
       "value": "\"crypto_key_loading\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 1579,
       "length": 22,
       "value": "\"crypto_serialization\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 1640,
       "length": 18,
       "value": "\"crypto_signature\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 1702,
       "length": 24,
       "value": "\"crypto_key_invalidated\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 1771,
       "length": 25,
       "value": "\"crypto_system_cancelled\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 1840,
       "length": 24,
       "value": "\"crypto_not_interactive\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 1913,
       "length": 29,
       "value": "\"network_invalid_request_url\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 1991,
       "length": 30,
       "value": "\"network_invalid_request_body\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 2067,
       "length": 26,
       "value": "\"network_invalid_response\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 2130,
       "length": 16,
       "value": "\"network_decode\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 2191,
       "length": 25,
       "value": "\"network_process_request\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 2262,
       "length": 26,
       "value": "\"network_process_response\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 2325,
       "length": 16,
       "value": "\"network_silent\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 2379,
       "length": 17,
       "value": "\"network_timeout\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 2434,
       "length": 17,
       "value": "\"network_offline\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 2492,
       "length": 21,
       "value": "\"network_dns_failure\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 2558,
       "length": 25,
       "value": "\"network_connection_lost\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 2617,
       "length": 13,
       "value": "\"network_tls\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 2672,
       "length": 22,
       "value": "\"network_bad_response\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 2728,
       "length": 13,
       "value": "\"network_url\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 2777,
       "length": 15,
       "value": "\"network_other\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 2830,
       "length": 17,
       "value": "\"network_unknown\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 2895,
       "length": 30,
       "value": "\"network_no_token_for_account\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 3010,
       "length": 20,
       "value": "\"token_conflict_409\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 3066,
       "length": 14,
       "value": "\"unauthorized\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 3122,
       "length": 22,
       "value": "\"unauthorized_on_bind\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 3190,
       "length": 26,
       "value": "\"unauthorized_on_generate\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 3269,
       "length": 34,
       "value": "\"unauthorized_on_business_request\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/FTAuthFailureReasons.swift",
       "kind": "StringLiteral",
       "offset": 3341,
       "length": 17,
       "value": "\"explicit_logout\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
       "kind": "Dictionary",
-      "offset": 1160,
+      "offset": 1162,
       "length": 3,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
       "kind": "Dictionary",
-      "offset": 1256,
+      "offset": 1242,
       "length": 3,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
       "kind": "Dictionary",
-      "offset": 1425,
+      "offset": 1345,
       "length": 3,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
       "kind": "Dictionary",
-      "offset": 1521,
+      "offset": 1509,
       "length": 3,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
+      "kind": "Dictionary",
+      "offset": 1605,
+      "length": 3,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
       "kind": "Array",
-      "offset": 1692,
+      "offset": 1776,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
       "kind": "BooleanLiteral",
-      "offset": 12460,
+      "offset": 14267,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
       "kind": "BooleanLiteral",
-      "offset": 12907,
+      "offset": 14714,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
       "kind": "BooleanLiteral",
-      "offset": 12977,
+      "offset": 14784,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
       "kind": "BooleanLiteral",
-      "offset": 26281,
+      "offset": 29219,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthFlowInteractor.swift",
       "kind": "IntegerLiteral",
-      "offset": 28568,
+      "offset": 31506,
       "length": 1,
       "value": "2"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthOperationFence.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthLogoutInteractor.swift",
+      "kind": "Array",
+      "offset": 700,
+      "length": 2,
+      "value": "[]"
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthOperationFence.swift",
       "kind": "IntegerLiteral",
       "offset": 147,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthOperationFence.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTAuthOperationFence.swift",
       "kind": "IntegerLiteral",
       "offset": 182,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTRetriableAuthAlertInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTRetriableAuthAlertInteractor.swift",
       "kind": "BooleanLiteral",
       "offset": 392,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTRetriableAuthAlertInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTRetriableAuthAlertInteractor.swift",
       "kind": "IntegerLiteral",
       "offset": 1993,
       "length": 3,
       "value": "409"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTSessionDataInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTSessionDataInteractor.swift",
       "kind": "IntegerLiteral",
       "offset": 441,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTSessionDataInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTSessionDataInteractor.swift",
       "kind": "IntegerLiteral",
       "offset": 483,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTUserAuthTokenInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Interactors\/FTUserAuthTokenInteractor.swift",
       "kind": "StringLiteral",
       "offset": 164,
       "length": 17,
       "value": "\"fintechsdk.auth\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/KeyBinding\/FTDPoPKeyBindingRegistry.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/KeyBinding\/FTDPoPKeyBindingRegistry.swift",
       "kind": "Dictionary",
       "offset": 298,
       "length": 3,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/KeyBinding\/FTDPoPKeyBindingRegistry.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/KeyBinding\/FTDPoPKeyBindingRegistry.swift",
       "kind": "Array",
       "offset": 1777,
       "length": 24,
       "value": "[\"crv\", \"kty\", \"x\", \"y\"]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/KeyBinding\/FTDPoPKeyNotBoundError.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/KeyBinding\/FTDPoPKeyNotBoundError.swift",
       "kind": "IntegerLiteral",
       "offset": 245,
       "length": 3,
       "value": "403"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/KeyBinding\/FTDPoPKeyNotBoundError.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/KeyBinding\/FTDPoPKeyNotBoundError.swift",
       "kind": "Array",
       "offset": 1200,
       "length": 38,
       "value": "[\"KEY_MISMATCH\", \"DPOP_KEY_NOT_FOUND\"]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTAuthAPIServiceImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTAuthAPIServiceImpl.swift",
       "kind": "Array",
       "offset": 1585,
       "length": 5,
       "value": "[401]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTAuthAPIServiceImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTAuthAPIServiceImpl.swift",
       "kind": "IntegerLiteral",
       "offset": 1626,
       "length": 3,
       "value": "403"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTAuthServiceError.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTAuthServiceError.swift",
       "kind": "IntegerLiteral",
       "offset": 159,
       "length": 3,
       "value": "409"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTBackendErrorBody.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTBackendErrorBody.swift",
       "kind": "StringLiteral",
       "offset": 957,
       "length": 6,
       "value": "\"data\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTBackendErrorBody.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTBackendErrorBody.swift",
       "kind": "StringLiteral",
       "offset": 989,
       "length": 8,
       "value": "\"params\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTBackendErrorBody.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTBackendErrorBody.swift",
       "kind": "StringLiteral",
       "offset": 1026,
       "length": 12,
       "value": "\"error_code\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTBackendErrorBody.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTBackendErrorBody.swift",
       "kind": "StringLiteral",
       "offset": 1062,
       "length": 6,
       "value": "\"code\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTBackendErrorDetails+Response.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTBackendErrorDetails+Response.swift",
       "kind": "StringLiteral",
       "offset": 882,
       "length": 14,
       "value": "\"X-Request-Id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTBindEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTBindEndpoint.swift",
       "kind": "IntegerLiteral",
       "offset": 539,
       "length": 2,
       "value": "10"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTBindEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTBindEndpoint.swift",
       "kind": "StringLiteral",
       "offset": 1286,
       "length": 28,
       "value": "\"\/api\/v1\/authenticator\/bind\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTBindEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTBindEndpoint.swift",
       "kind": "StringLiteral",
       "offset": 1348,
       "length": 7,
       "value": "\"X-BST\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTGenerateSessionEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTGenerateSessionEndpoint.swift",
       "kind": "IntegerLiteral",
       "offset": 663,
       "length": 2,
       "value": "10"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTGenerateSessionEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTGenerateSessionEndpoint.swift",
       "kind": "StringLiteral",
       "offset": 1125,
       "length": 41,
       "value": "\"\/api\/v1\/authenticator\/sessions\/generate\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
       "kind": "IntegerLiteral",
       "offset": 844,
       "length": 2,
       "value": "10"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
       "kind": "StringLiteral",
       "offset": 875,
       "length": 30,
       "value": "\"\/pay\/v1\/partner_tokens\/issue\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
       "kind": "StringLiteral",
       "offset": 1309,
       "length": 22,
       "value": "\"MASTER_TOKEN_EXPIRED\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
       "kind": "StringLiteral",
       "offset": 1365,
       "length": 26,
       "value": "\"SDK_TOKEN_SCOPE_REQUIRED\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
       "kind": "StringLiteral",
       "offset": 1431,
       "length": 23,
       "value": "\"DIRECTION_NOT_ALLOWED\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
       "kind": "StringLiteral",
       "offset": 1491,
       "length": 19,
       "value": "\"EXCHANGE_DISABLED\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
       "kind": "IntegerLiteral",
       "offset": 1550,
       "length": 4,
       "value": "1004"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
       "kind": "IntegerLiteral",
       "offset": 1600,
       "length": 1,
       "value": "3"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
       "kind": "StringLiteral",
       "offset": 2937,
       "length": 6,
       "value": "\"code\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
       "kind": "StringLiteral",
       "offset": 2972,
       "length": 12,
       "value": "\"error_code\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTIssuePartnerTokenEndpoint.swift",
       "kind": "StringLiteral",
       "offset": 3011,
       "length": 9,
       "value": "\"subcode\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTMerchAuthConfigEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTMerchAuthConfigEndpoint.swift",
       "kind": "StringLiteral",
       "offset": 397,
       "length": 41,
       "value": "\"\/pay\/v1\/public\/configuration\/merch-auth\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTMerchAuthConfigEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTMerchAuthConfigEndpoint.swift",
       "kind": "IntegerLiteral",
       "offset": 518,
       "length": 2,
       "value": "10"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTMerchAuthConfigEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTMerchAuthConfigEndpoint.swift",
       "kind": "StringLiteral",
       "offset": 877,
       "length": 10,
       "value": "\"web_only\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTRevokeTokenEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTRevokeTokenEndpoint.swift",
       "kind": "StringLiteral",
       "offset": 300,
       "length": 37,
       "value": "\"\/api\/v1\/authenticator\/tokens\/revoke\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTRevokeTokenEndpoint.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/Network\/FTRevokeTokenEndpoint.swift",
       "kind": "FloatLiteral",
       "offset": 471,
       "length": 4,
       "value": "30.0"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "Dictionary",
       "offset": 7843,
       "length": 3,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "BooleanLiteral",
       "offset": 7864,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 9544,
       "length": 15,
       "value": "\"OAuth_Started\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 9590,
       "length": 17,
       "value": "\"OAuth_Completed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 9635,
       "length": 14,
       "value": "\"OAuth_Failed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 9684,
       "length": 21,
       "value": "\"DoubleOAuth_Started\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 9742,
       "length": 23,
       "value": "\"DoubleOAuth_Completed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 9799,
       "length": 20,
       "value": "\"DoubleOAuth_Failed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 9846,
       "length": 13,
       "value": "\"Bst_Started\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 9888,
       "length": 15,
       "value": "\"Bst_Completed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 9929,
       "length": 12,
       "value": "\"Bst_Failed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 9968,
       "length": 13,
       "value": "\"OAuth_Flush\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10006,
       "length": 11,
       "value": "\"Bst_Flush\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10051,
       "length": 21,
       "value": "\"OAuth_Clear_Started\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10108,
       "length": 23,
       "value": "\"OAuth_Clear_Completed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10164,
       "length": 20,
       "value": "\"OAuth_Clear_Failed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10219,
       "length": 22,
       "value": "\"Bind_Retry_Triggered\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10287,
       "length": 35,
       "value": "\"Bind_Retry_Biometric_Bst_Acquired\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10355,
       "length": 20,
       "value": "\"Bind_Retry_Skipped\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10407,
       "length": 19,
       "value": "\"Bind_Retry_Failed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10476,
       "length": 8,
       "value": "\"source\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10507,
       "length": 8,
       "value": "\"reason\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10539,
       "length": 10,
       "value": "\"bst_kind\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10576,
       "length": 13,
       "value": "\"duration_ms\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10615,
       "length": 11,
       "value": "\"exception\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10661,
       "length": 21,
       "value": "\"process_interrupted\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10713,
       "length": 18,
       "value": "\"saved_session_id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10758,
       "length": 13,
       "value": "\"oauth_state\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10804,
       "length": 20,
       "value": "\"oauth_token_source\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10855,
       "length": 19,
       "value": "\"oauth_token_age_s\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10898,
       "length": 10,
       "value": "\"clear_id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10934,
       "length": 11,
       "value": "\"initiator\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 10974,
       "length": 15,
       "value": "\"trigger_stage\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 11016,
       "length": 13,
       "value": "\"http_status\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 11055,
       "length": 12,
       "value": "\"request_id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 11100,
       "length": 20,
       "value": "\"backend_error_code\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 11152,
       "length": 19,
       "value": "\"oauth_was_present\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 11205,
       "length": 21,
       "value": "\"oauth_present_after\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 11266,
       "length": 28,
       "value": "\"login_sdk_logout_attempted\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 11334,
       "length": 28,
       "value": "\"login_sdk_logout_succeeded\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 11396,
       "length": 21,
       "value": "\"local_token_removed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 11444,
       "length": 13,
       "value": "\"bst_cleared\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 11494,
       "length": 24,
       "value": "\"token_revoke_attempted\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 11555,
       "length": 24,
       "value": "\"token_revoke_succeeded\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 11608,
       "length": 15,
       "value": "\"failure_stage\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 11645,
       "length": 7,
       "value": "\"error\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 11678,
       "length": 12,
       "value": "\"session_id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/Authorization\/SDK\/Analytics\/ReporterImpl\/FTAuthFlowAnalyticsImpl.swift",
       "kind": "StringLiteral",
       "offset": 11743,
       "length": 9,

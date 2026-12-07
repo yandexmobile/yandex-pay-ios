@@ -288,6 +288,7 @@ import _WebKit_SwiftUI
 }
 @_spi(Internal) public enum FTRemoteResource : Swift.String, Swift.CaseIterable {
   @_spi(Internal) case cassaNew
+  @_spi(Internal) case deviceProtection
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) public init?(rawValue: Swift.String)
   #endif
@@ -314,7 +315,10 @@ import _WebKit_SwiftUI
 }
 @_spi(Internal) public struct FTRemoteResourcesModel {
   @_spi(Internal) public let cassaNew: Swift.String
-  @_spi(Internal) public init(cassaNew: Swift.String)
+  @_spi(Internal) public let deviceProtection: Swift.String?
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(cassaNew: Swift.String, deviceProtection: Swift.String? = nil)
+  #endif
 }
 @_spi(Internal) public protocol FTRemoteResourceProvideUseCase {
   @_spi(Internal) func execute() async throws -> FintechSDKCoreUI.FTRemoteResourcesModel
@@ -376,6 +380,14 @@ import _WebKit_SwiftUI
     @_spi(Internal) case biometryUnavailable
     @_spi(Internal) case checkBiometrySettings
     @_spi(Internal) case unlockDeviceWithPasscode
+    @_spi(Internal) case enableDeviceProtection
+    @_spi(Internal) case configureProtection
+    @_spi(Internal) case protectSplitLimit
+    @_spi(Internal) case allowFaceIDForSplitLimit
+    @_spi(Internal) case deviceProtectionSettingsPath
+    @_spi(Internal) case appFaceIDSettingsPath
+    @_spi(Internal) case identityNotConfirmed
+    @_spi(Internal) case confirmToViewSplitLimit
     @_spi(Internal) public static func == (a: FintechSDKCoreUI.FTLocaleProviderService.LocalizedString, b: FintechSDKCoreUI.FTLocaleProviderService.LocalizedString) -> Swift.Bool
     @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
     @_spi(Internal) public var hashValue: Swift.Int {

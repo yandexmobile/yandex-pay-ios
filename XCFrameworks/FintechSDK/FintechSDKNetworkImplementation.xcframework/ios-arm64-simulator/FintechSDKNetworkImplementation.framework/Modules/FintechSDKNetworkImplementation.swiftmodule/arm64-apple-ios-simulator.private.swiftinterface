@@ -50,6 +50,7 @@ final public class DiehardNetworkClientFactoryImpl : FintechSDKNetworkInterfaces
   @_spi(Internal) public static let sdkSessionId: Swift.String
   @_spi(Internal) public static let platformWrapper: Swift.String
   @_spi(Internal) public static let idempotencyToken: Swift.String
+  @_spi(Internal) public static let requestId: Swift.String
   @_spi(Internal) public static let retryAfter: Swift.String
   @_spi(Internal) public static let sourceSDK: Swift.String
 }
@@ -198,6 +199,10 @@ extension FintechSDKCommonEntity.FintechSDKEnvironment : FintechSDKNetworkImplem
   #endif
   @_spi(Internal) public func process(request: Foundation.URLRequest) throws -> Foundation.URLRequest
 }
+@_spi(Internal) public struct FTRequestIDRequestMiddleware : FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware {
+  @_spi(Internal) public init()
+  @_spi(Internal) public func process(request: Foundation.URLRequest) async throws -> Foundation.URLRequest
+}
 @_spi(Internal) public struct FTRequestServiceTokenMiddleware : FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware {
   @_spi(Internal) public init(serviceToken: Swift.String)
   @_spi(Internal) public func process(request: Foundation.URLRequest) throws -> Foundation.URLRequest
@@ -208,10 +213,6 @@ extension FintechSDKCommonEntity.FintechSDKEnvironment : FintechSDKNetworkImplem
 }
 @_spi(Internal) public struct FTSourceSDKRequestMiddleware : FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware {
   @_spi(Internal) public init(sourceSDK: Swift.String)
-  @_spi(Internal) public func process(request: Foundation.URLRequest) throws -> Foundation.URLRequest
-}
-@_spi(Internal) public struct FTStatePayloadRequestMiddleware : FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware {
-  @_spi(Internal) public init(stateProvider: @escaping @Sendable () -> [Swift.String : Any])
   @_spi(Internal) public func process(request: Foundation.URLRequest) throws -> Foundation.URLRequest
 }
 @_spi(Internal) public enum FTAuthHeaderType {

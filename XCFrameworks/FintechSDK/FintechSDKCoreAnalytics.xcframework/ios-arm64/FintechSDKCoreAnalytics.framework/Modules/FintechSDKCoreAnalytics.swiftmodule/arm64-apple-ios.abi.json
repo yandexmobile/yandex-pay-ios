@@ -6,6 +6,435 @@
     "children": [
       {
         "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "FintechSDKCoreAnalytics"
+      },
+      {
+        "kind": "Import",
+        "name": "FintechSDKAnalyticsInterfaces",
+        "printedName": "FintechSDKAnalyticsInterfaces",
+        "declKind": "Import",
+        "moduleName": "FintechSDKCoreAnalytics"
+      },
+      {
+        "kind": "Import",
+        "name": "FintechSDKCoreUtils",
+        "printedName": "FintechSDKCoreUtils",
+        "declKind": "Import",
+        "moduleName": "FintechSDKCoreAnalytics",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FTAnalyticsDebugEventReporter",
+        "printedName": "FTAnalyticsDebugEventReporter",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(flow:paramsProvider:observer:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FTAnalyticsDebugEventReporter",
+                "printedName": "FintechSDKCoreAnalytics.FTAnalyticsDebugEventReporter",
+                "usr": "s:23FintechSDKCoreAnalytics29FTAnalyticsDebugEventReporterC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FintechAnalyticsParamsProvider",
+                "printedName": "any FintechSDKCoreAnalytics.FintechAnalyticsParamsProvider",
+                "usr": "s:23FintechSDKCoreAnalytics0aC14ParamsProviderP"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FintechSDKCoreUtils.FTDebugLogsObserver?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FTDebugLogsObserver",
+                    "printedName": "FintechSDKCoreUtils.FTDebugLogsObserver",
+                    "usr": "s:19FintechSDKCoreUtils19FTDebugLogsObserverC"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:23FintechSDKCoreAnalytics29FTAnalyticsDebugEventReporterC4flow14paramsProvider8observerACSSSg_AA0ac6ParamsJ0_p0aB5Utils19FTDebugLogsObserverCSgtcfc",
+            "mangledName": "$s23FintechSDKCoreAnalytics29FTAnalyticsDebugEventReporterC4flow14paramsProvider8observerACSSSg_AA0ac6ParamsJ0_p0aB5Utils19FTDebugLogsObserverCSgtcfc",
+            "moduleName": "FintechSDKCoreAnalytics",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "reportEvent",
+            "printedName": "reportEvent(name:params:type:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : Swift.String]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:SD"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23FintechSDKCoreAnalytics29FTAnalyticsDebugEventReporterC06reportF04name6params4typeySS_SDyS2SGSStF",
+            "mangledName": "$s23FintechSDKCoreAnalytics29FTAnalyticsDebugEventReporterC06reportF04name6params4typeySS_SDyS2SGSStF",
+            "moduleName": "FintechSDKCoreAnalytics",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "reportSanitizedEvent",
+            "printedName": "reportSanitizedEvent(_:timestamp:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTPayload",
+                "printedName": "FintechSDKCoreAnalytics.FTAnalyticsSanitizingReporter.FTPayload",
+                "usr": "s:23FintechSDKCoreAnalytics29FTAnalyticsSanitizingReporterV9FTPayloadV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Date",
+                "printedName": "Foundation.Date",
+                "usr": "s:10Foundation4DateV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23FintechSDKCoreAnalytics29FTAnalyticsDebugEventReporterC015reportSanitizedF0_9timestampyAA0d10SanitizingG0V9FTPayloadV_10Foundation4DateVtF",
+            "mangledName": "$s23FintechSDKCoreAnalytics29FTAnalyticsDebugEventReporterC015reportSanitizedF0_9timestampyAA0d10SanitizingG0V9FTPayloadV_10Foundation4DateVtF",
+            "moduleName": "FintechSDKCoreAnalytics",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "s:23FintechSDKCoreAnalytics29FTAnalyticsDebugEventReporterC",
+        "mangledName": "$s23FintechSDKCoreAnalytics29FTAnalyticsDebugEventReporterC",
+        "moduleName": "FintechSDKCoreAnalytics",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "SPIAccessControl"
+        ],
+        "spi_group_names": [
+          "Internal"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "FintechAnalyticsEventReporter",
+            "printedName": "FintechAnalyticsEventReporter",
+            "usr": "s:29FintechSDKAnalyticsInterfaces0A22AnalyticsEventReporterP",
+            "mangledName": "$s29FintechSDKAnalyticsInterfaces0A22AnalyticsEventReporterP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "FintechSDKCoreUtils",
+        "printedName": "FintechSDKCoreUtils",
+        "declKind": "Import",
+        "moduleName": "FintechSDKCoreAnalytics",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "FintechSDKCoreAnalytics"
+      },
+      {
+        "kind": "Import",
+        "name": "FintechSDKAnalyticsInterfaces",
+        "printedName": "FintechSDKAnalyticsInterfaces",
+        "declKind": "Import",
+        "moduleName": "FintechSDKCoreAnalytics"
+      },
+      {
+        "kind": "Import",
+        "name": "FintechSDKCoreUtils",
+        "printedName": "FintechSDKCoreUtils",
+        "declKind": "Import",
+        "moduleName": "FintechSDKCoreAnalytics",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FTDebugAnalyticsErrorReporter",
+        "printedName": "FTDebugAnalyticsErrorReporter",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(flow:paramsProvider:observer:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FTDebugAnalyticsErrorReporter",
+                "printedName": "FintechSDKCoreAnalytics.FTDebugAnalyticsErrorReporter",
+                "usr": "s:23FintechSDKCoreAnalytics07FTDebugC13ErrorReporterC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FintechAnalyticsParamsProvider",
+                "printedName": "any FintechSDKCoreAnalytics.FintechAnalyticsParamsProvider",
+                "usr": "s:23FintechSDKCoreAnalytics0aC14ParamsProviderP"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FintechSDKCoreUtils.FTDebugLogsObserver?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FTDebugLogsObserver",
+                    "printedName": "FintechSDKCoreUtils.FTDebugLogsObserver",
+                    "usr": "s:19FintechSDKCoreUtils19FTDebugLogsObserverC"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:23FintechSDKCoreAnalytics07FTDebugC13ErrorReporterC4flow14paramsProvider8observerACSS_AA0ac6ParamsI0_p0aB5Utils0D12LogsObserverCSgtcfc",
+            "mangledName": "$s23FintechSDKCoreAnalytics07FTDebugC13ErrorReporterC4flow14paramsProvider8observerACSS_AA0ac6ParamsI0_p0aB5Utils0D12LogsObserverCSgtcfc",
+            "moduleName": "FintechSDKCoreAnalytics",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "reportError",
+            "printedName": "reportError(message:params:type:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : Swift.String]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:SD"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:23FintechSDKCoreAnalytics07FTDebugC13ErrorReporterC06reportE07message6params4typeySS_SDyS2SGSStF",
+            "mangledName": "$s23FintechSDKCoreAnalytics07FTDebugC13ErrorReporterC06reportE07message6params4typeySS_SDyS2SGSStF",
+            "moduleName": "FintechSDKCoreAnalytics",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "s:23FintechSDKCoreAnalytics07FTDebugC13ErrorReporterC",
+        "mangledName": "$s23FintechSDKCoreAnalytics07FTDebugC13ErrorReporterC",
+        "moduleName": "FintechSDKCoreAnalytics",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "SPIAccessControl"
+        ],
+        "spi_group_names": [
+          "Internal"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "FintechAnalyticsErrorReporter",
+            "printedName": "FintechAnalyticsErrorReporter",
+            "usr": "s:29FintechSDKAnalyticsInterfaces0A22AnalyticsErrorReporterP",
+            "mangledName": "$s29FintechSDKAnalyticsInterfaces0A22AnalyticsErrorReporterP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
         "name": "FintechSDKAnalyticsInterfaces",
         "printedName": "FintechSDKAnalyticsInterfaces",
         "declKind": "Import",
@@ -228,13 +657,10 @@
       },
       {
         "kind": "Import",
-        "name": "FintechSDKAnalyticsInterfaces",
-        "printedName": "FintechSDKAnalyticsInterfaces",
+        "name": "FintechSDKCommonEntity",
+        "printedName": "FintechSDKCommonEntity",
         "declKind": "Import",
-        "moduleName": "FintechSDKCoreAnalytics",
-        "declAttributes": [
-          "SPIAccessControl"
-        ]
+        "moduleName": "FintechSDKCoreAnalytics"
       },
       {
         "kind": "Import",
@@ -245,17 +671,23 @@
       },
       {
         "kind": "Import",
-        "name": "FintechSDKCommonEntity",
-        "printedName": "FintechSDKCommonEntity",
+        "name": "FintechSDKAnalyticsInterfaces",
+        "printedName": "FintechSDKAnalyticsInterfaces",
         "declKind": "Import",
-        "moduleName": "FintechSDKCoreAnalytics"
+        "moduleName": "FintechSDKCoreAnalytics",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
       },
       {
         "kind": "Import",
         "name": "FintechSDKCoreUtils",
         "printedName": "FintechSDKCoreUtils",
         "declKind": "Import",
-        "moduleName": "FintechSDKCoreAnalytics"
+        "moduleName": "FintechSDKCoreAnalytics",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
       },
       {
         "kind": "Import",
@@ -272,7 +704,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(environment:sessionProvider:metricaAPIKey:appMetricaAdapter:rumFactory:rtmFactory:appEnvironmentSourceSDK:appEnvironmentType:extraParamsProvider:)",
+            "printedName": "init(environment:sessionProvider:metricaAPIKey:appMetricaAdapter:rumFactory:rtmFactory:appEnvironmentSourceSDK:appEnvironmentType:extraParamsProvider:observer:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -342,11 +774,26 @@
                 ],
                 "hasDefaultArg": true,
                 "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FintechSDKCoreUtils.FTDebugLogsObserver?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FTDebugLogsObserver",
+                    "printedName": "FintechSDKCoreUtils.FTDebugLogsObserver",
+                    "usr": "s:19FintechSDKCoreUtils19FTDebugLogsObserverC"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:23FintechSDKCoreAnalytics26FTAnalyticsReporterFactoryC11environment15sessionProvider13metricaAPIKey17appMetricaAdapter03rumF003rtmF00L20EnvironmentSourceSDK0lQ4Type011extraParamsI0AC0A15SDKCommonEntity0A14SDKEnvironmentO_0A20SDKNetworkInterfaces09FTSessionI7Serving_pSS0A22SDKAnalyticsInterfaces0a3AppmN0_pAR013FTRUMReporterF0_pAR0a10RTMAdapterF0_pSSAA05FTAppqT0OAA0a5ExtracvI0_pSgtcfc",
-            "mangledName": "$s23FintechSDKCoreAnalytics26FTAnalyticsReporterFactoryC11environment15sessionProvider13metricaAPIKey17appMetricaAdapter03rumF003rtmF00L20EnvironmentSourceSDK0lQ4Type011extraParamsI0AC0A15SDKCommonEntity0A14SDKEnvironmentO_0A20SDKNetworkInterfaces09FTSessionI7Serving_pSS0A22SDKAnalyticsInterfaces0a3AppmN0_pAR013FTRUMReporterF0_pAR0a10RTMAdapterF0_pSSAA05FTAppqT0OAA0a5ExtracvI0_pSgtcfc",
+            "usr": "s:23FintechSDKCoreAnalytics26FTAnalyticsReporterFactoryC11environment15sessionProvider13metricaAPIKey17appMetricaAdapter03rumF003rtmF00L20EnvironmentSourceSDK0lQ4Type011extraParamsI08observerAC0A15SDKCommonEntity0A14SDKEnvironmentO_0A20SDKNetworkInterfaces09FTSessionI7Serving_pSS0A22SDKAnalyticsInterfaces0a3AppmN0_pAS013FTRUMReporterF0_pAS0a10RTMAdapterF0_pSSAA05FTAppqT0OAA0a5ExtracvI0_pSg0aB5Utils19FTDebugLogsObserverCSgtcfc",
+            "mangledName": "$s23FintechSDKCoreAnalytics26FTAnalyticsReporterFactoryC11environment15sessionProvider13metricaAPIKey17appMetricaAdapter03rumF003rtmF00L20EnvironmentSourceSDK0lQ4Type011extraParamsI08observerAC0A15SDKCommonEntity0A14SDKEnvironmentO_0A20SDKNetworkInterfaces09FTSessionI7Serving_pSS0A22SDKAnalyticsInterfaces0a3AppmN0_pAS013FTRUMReporterF0_pAS0a10RTMAdapterF0_pSSAA05FTAppqT0OAA0a5ExtracvI0_pSg0aB5Utils19FTDebugLogsObserverCSgtcfc",
             "moduleName": "FintechSDKCoreAnalytics",
             "declAttributes": [
               "AccessControl"
@@ -5386,322 +5833,350 @@
   },
   "ConstValues": [
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsRUMReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Debug\/FTAnalyticsDebugEventReporter.swift",
+      "kind": "StringLiteral",
+      "offset": 1923,
+      "length": 11,
+      "value": "\"analytics\""
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Debug\/FTAnalyticsDebugLogDefaults.swift",
+      "kind": "BooleanLiteral",
+      "offset": 370,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Debug\/FTDebugAnalyticsParameter.swift",
+      "kind": "StringLiteral",
+      "offset": 53,
+      "length": 6,
+      "value": "\"type\""
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Debug\/FTDebugAnalyticsParameter.swift",
+      "kind": "StringLiteral",
+      "offset": 85,
+      "length": 12,
+      "value": "\"session_id\""
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsRUMReporter.swift",
       "kind": "StringLiteral",
       "offset": 1981,
       "length": 20,
       "value": "\"fintech_sdk_events\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsRUMReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsRUMReporter.swift",
       "kind": "StringLiteral",
       "offset": 2032,
       "length": 5,
       "value": "\"env\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsRUMReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsRUMReporter.swift",
       "kind": "StringLiteral",
       "offset": 2061,
       "length": 9,
       "value": "\"service\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsRUMReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsRUMReporter.swift",
       "kind": "StringLiteral",
       "offset": 2099,
       "length": 4,
       "value": "\"ts\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsRUMReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsRUMReporter.swift",
       "kind": "StringLiteral",
       "offset": 2133,
       "length": 9,
       "value": "\"version\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsRUMReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsRUMReporter.swift",
       "kind": "StringLiteral",
       "offset": 2163,
       "length": 6,
       "value": "\"type\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsRUMReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsRUMReporter.swift",
       "kind": "StringLiteral",
       "offset": 2196,
       "length": 12,
       "value": "\"additional\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsSanitizingReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsSanitizingReporter.swift",
       "kind": "Dictionary",
       "offset": 739,
       "length": 3,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsSanitizingReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsSanitizingReporter.swift",
       "kind": "Dictionary",
       "offset": 1055,
       "length": 3,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsSanitizingReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FTAnalyticsSanitizingReporter.swift",
       "kind": "BooleanLiteral",
       "offset": 1313,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FintechAnalyticsAppMetricaReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FintechAnalyticsAppMetricaReporter.swift",
       "kind": "BooleanLiteral",
       "offset": 445,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FintechAnalyticsAppMetricaReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FintechAnalyticsAppMetricaReporter.swift",
       "kind": "StringLiteral",
       "offset": 1148,
       "length": 6,
       "value": "\"type\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FintechAnalyticsRTMReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FintechAnalyticsRTMReporter.swift",
       "kind": "StringLiteral",
       "offset": 937,
       "length": 8,
       "value": "\"source\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FintechAnalyticsTelemetryReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FintechAnalyticsTelemetryReporter.swift",
       "kind": "BooleanLiteral",
       "offset": 424,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FintechAnalyticsTelemetryReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/FintechAnalyticsTelemetryReporter.swift",
       "kind": "StringLiteral",
       "offset": 1108,
       "length": 6,
       "value": "\"type\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Observers\/FintechNetworkReportingObserver.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Observers\/FintechNetworkReportingObserver.swift",
       "kind": "BooleanLiteral",
       "offset": 664,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Observers\/FintechNetworkReportingObserver.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Observers\/FintechNetworkReportingObserver.swift",
       "kind": "StringLiteral",
       "offset": 4966,
       "length": 9,
       "value": "\"service\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Observers\/FintechNetworkReportingObserver.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Observers\/FintechNetworkReportingObserver.swift",
       "kind": "StringLiteral",
       "offset": 5004,
       "length": 15,
       "value": "\"endpoint_path\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Observers\/FintechNetworkReportingObserver.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Observers\/FintechNetworkReportingObserver.swift",
       "kind": "StringLiteral",
       "offset": 5050,
       "length": 17,
       "value": "\"endpoint_method\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Observers\/FintechNetworkReportingObserver.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Observers\/FintechNetworkReportingObserver.swift",
       "kind": "StringLiteral",
       "offset": 5099,
       "length": 26,
       "value": "\"endpoint_timeout_seconds\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Observers\/FintechNetworkReportingObserver.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Observers\/FintechNetworkReportingObserver.swift",
       "kind": "StringLiteral",
       "offset": 5152,
       "length": 13,
       "value": "\"duration_ms\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Observers\/FintechNetworkReportingObserver.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Observers\/FintechNetworkReportingObserver.swift",
       "kind": "StringLiteral",
       "offset": 5191,
       "length": 12,
       "value": "\"size_bytes\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Observers\/FintechNetworkReportingObserver.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Observers\/FintechNetworkReportingObserver.swift",
       "kind": "StringLiteral",
       "offset": 5239,
       "length": 24,
       "value": "\"first_byte_duration_ms\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 2589,
       "length": 5,
       "value": "\"env\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 2621,
       "length": 13,
       "value": "\"app_version\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 2661,
       "length": 9,
       "value": "\"version\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 2697,
       "length": 13,
       "value": "\"ios_version\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 2737,
       "length": 13,
       "value": "\"bundle_name\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 2775,
       "length": 11,
       "value": "\"device_id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 2817,
       "length": 6,
       "value": "\"uuid\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 2852,
       "length": 16,
       "value": "\"sdk_session_id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 2892,
       "length": 9,
       "value": "\"service\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 2927,
       "length": 4,
       "value": "\"ts\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 2957,
       "length": 12,
       "value": "\"session_id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 2996,
       "length": 13,
       "value": "\"merchant_id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 3040,
       "length": 17,
       "value": "\"installation_id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
       "kind": "StringLiteral",
       "offset": 170,
       "length": 12,
       "value": "\"source_sdk\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
       "kind": "StringLiteral",
       "offset": 215,
       "length": 9,
       "value": "\"service\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
       "kind": "StringLiteral",
       "offset": 260,
       "length": 13,
       "value": "\"bundle_name\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
       "kind": "StringLiteral",
       "offset": 309,
       "length": 13,
       "value": "\"is_internal\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
       "kind": "StringLiteral",
       "offset": 355,
       "length": 9,
       "value": "\"version\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
       "kind": "StringLiteral",
       "offset": 400,
       "length": 13,
       "value": "\"sdk_version\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
       "kind": "StringLiteral",
       "offset": 449,
       "length": 13,
       "value": "\"app_version\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
       "kind": "StringLiteral",
       "offset": 504,
       "length": 5,
       "value": "\"ios\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTAppEnvironmentParams.swift",
       "kind": "IntegerLiteral",
       "offset": 541,
       "length": 3,
       "value": "100"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/7\/4911922470\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-ef88a3bc-c898-483b-9ea0-acbbd1dc51a5\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTExternalAnalyticsParamsProvider.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/8\/0\/4924790608\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-5833998a-26cc-4bff-9446-d5aac3ce2df0\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Analytics\/Implementation\/Params\/FTExternalAnalyticsParamsProvider.swift",
       "kind": "StringLiteral",
       "offset": 356,
       "length": 18,

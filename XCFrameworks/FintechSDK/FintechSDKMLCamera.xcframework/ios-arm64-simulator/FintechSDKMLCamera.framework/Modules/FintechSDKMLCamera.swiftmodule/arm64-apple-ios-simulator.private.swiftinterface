@@ -2,28 +2,17 @@
 // swift-compiler-version: Apple Swift version 6.2 effective-5.10 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)
 // swift-module-flags: -target arm64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name FintechSDKMLCamera -package-name FintechSDK
 // swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2
-import ARKit
-import AVFoundation
 import Accelerate
 import CoreGraphics
-import CoreImage
 import CoreML
 import CoreVideo
 import CryptoKit
-import Darwin
 import Foundation
-import ImageIO
-import Metal
 import QuartzCore
-import SceneKit
 import Swift
-import UIKit
-import UniformTypeIdentifiers
-import Vision
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
-import simd
 @_spi(Internal) public enum FTMLCameraDetectionError : Foundation.LocalizedError {
   @_spi(Internal) case missingModel
   @_spi(Internal) case unsupportedSystem
@@ -40,76 +29,7 @@ import simd
   }
   #endif
 }
-@_spi(Internal) @objc @_Concurrency.MainActor final public class FTMLCameraView : UIKit.UIView, UIKit.UIGestureRecognizerDelegate {
-  @_spi(Internal) @_Concurrency.MainActor @objc dynamic public init()
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor @objc required dynamic public init?(coder: Foundation.NSCoder)
-  #endif
-  @_spi(Internal) @_Concurrency.MainActor @objc override final public func layoutSubviews()
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor @objc override final public func traitCollectionDidChange(_ previousTraitCollection: UIKit.UITraitCollection?)
-  #endif
-  @_spi(Internal) @_Concurrency.MainActor @objc override final public func didMoveToWindow()
-  @_spi(Internal) @_Concurrency.MainActor final public func update(content: FintechSDKMLCamera.FTMLCameraContent)
-  @_spi(Internal) @_Concurrency.MainActor @preconcurrency @objc final public func gestureRecognizer(_ gestureRecognizer: UIKit.UIGestureRecognizer, shouldReceive touch: UIKit.UITouch) -> Swift.Bool
-  @_spi(Internal) @objc deinit
-}
-@_spi(Internal) public enum FTMLCameraAppearance {
-  @_spi(Internal) public static let currentRevision: Swift.String
-  @_spi(Internal) public static let maximumImageBytes: Swift.Int
-  @_spi(Internal) public static let maximumCandidateCount: Swift.Int
-  @_spi(Internal) public static func descriptor(jpegData: Foundation.Data, cropPreprocessingID: Swift.String) throws -> FintechSDKMLCamera.FTMLCameraAppearanceDescriptor
-  @_spi(Internal) public static func distance(_ lhs: FintechSDKMLCamera.FTMLCameraAppearanceDescriptor, _ rhs: FintechSDKMLCamera.FTMLCameraAppearanceDescriptor) throws -> Swift.Double
-  @_spi(Internal) public static func nearestCandidates<ID>(to query: FintechSDKMLCamera.FTMLCameraAppearanceDescriptor, among candidates: [(id: ID, descriptor: FintechSDKMLCamera.FTMLCameraAppearanceDescriptor)], limit: Swift.Int) throws -> [FintechSDKMLCamera.FTMLCameraAppearanceMatch<ID>] where ID : Swift.Hashable, ID : Swift.Sendable
-}
-@_spi(Internal) public struct FTMLCameraAppearanceDescriptor : Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) public let revision: Swift.String
-  @_spi(Internal) public let cropPreprocessingID: Swift.String
-  @_spi(Internal) public let data: Foundation.Data
-  @_spi(Internal) public var elementCount: Swift.Int {
-    @_spi(Internal) get
-  }
-  @_spi(Internal) public init(revision: Swift.String, cropPreprocessingID: Swift.String, data: Foundation.Data) throws
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraAppearanceDescriptor, b: FintechSDKMLCamera.FTMLCameraAppearanceDescriptor) -> Swift.Bool
-  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
-  @_spi(Internal) public var hashValue: Swift.Int {
-    @_spi(Internal) get
-  }
-}
-@_spi(Internal) public enum FTMLCameraAppearanceError : Swift.Error, Swift.Equatable, Swift.Sendable {
-  @_spi(Internal) case invalidImage
-  @_spi(Internal) case extractionFailed
-  @_spi(Internal) case incompatibleRevision
-  @_spi(Internal) case malformedDescriptor
-  @_spi(Internal) case tooManyCandidates
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraAppearanceError, b: FintechSDKMLCamera.FTMLCameraAppearanceError) -> Swift.Bool
-  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
-  @_spi(Internal) public var hashValue: Swift.Int {
-    @_spi(Internal) get
-  }
-}
-@_spi(Internal) public struct FTMLCameraAppearanceMatch<ID> : Swift.Hashable, Swift.Sendable where ID : Swift.Hashable, ID : Swift.Sendable {
-  @_spi(Internal) public let candidateID: ID
-  @_spi(Internal) public let distance: Swift.Double
-  @_spi(Internal) public init(candidateID: ID, distance: Swift.Double)
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraAppearanceMatch<ID>, b: FintechSDKMLCamera.FTMLCameraAppearanceMatch<ID>) -> Swift.Bool
-  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
-  @_spi(Internal) public var hashValue: Swift.Int {
-    @_spi(Internal) get
-  }
-}
 @_spi(Internal) public struct FTMLCameraCaptureConfiguration : Swift.Codable, Swift.Equatable, Swift.Sendable {
-  @_spi(Internal) public enum Engine : Swift.String, Swift.Codable, Swift.Sendable {
-    @_spi(Internal) case standard
-    @_spi(Internal) case worldTracking
-    #if compiler(>=5.3) && $NonescapableTypes
-    @_spi(Internal) public init?(rawValue: Swift.String)
-    #endif
-    @_spi(Internal) public typealias RawValue = Swift.String
-    @_spi(Internal) public var rawValue: Swift.String {
-      @_spi(Internal) get
-    }
-  }
   @_spi(Internal) public enum Position : Swift.String, Swift.Codable, Swift.Sendable {
     @_spi(Internal) case back
     @_spi(Internal) case front
@@ -176,13 +96,9 @@ import simd
       @_spi(Internal) get
     }
   }
-  @_spi(Internal) public var engine: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Engine
-  @_spi(Internal) public var sceneDepth: Swift.Bool
-  @_spi(Internal) public var sceneMesh: Swift.Bool
   @_spi(Internal) public var position: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Position
   @_spi(Internal) public var device: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Device
   @_spi(Internal) public var preset: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Preset
-  @_spi(Internal) public var fallbackPresets: [FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Preset]
   @_spi(Internal) public var orientation: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Orientation
   @_spi(Internal) public var mirrored: Swift.Bool
   @_spi(Internal) public var zoomFactor: Swift.Double
@@ -190,101 +106,11 @@ import simd
   @_spi(Internal) public var torch: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Torch
   @_spi(Internal) public var torchLevel: Swift.Double
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(engine: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Engine = .standard, sceneMesh: Swift.Bool = true, position: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Position = .back, device: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Device = .wideAngle, preset: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Preset = .hd1920x1080, fallbackPresets: [FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Preset] = [.hd1280x720, .high], orientation: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Orientation = .portrait, mirrored: Swift.Bool = false, zoomFactor: Swift.Double = 1, framesPerSecond: Swift.Double? = nil, torch: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Torch = .off, torchLevel: Swift.Double = 1)
+  @_spi(Internal) public init(position: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Position = .back, device: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Device = .wideAngle, preset: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Preset = .hd1280x720, orientation: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Orientation = .portrait, mirrored: Swift.Bool = false, zoomFactor: Swift.Double = 1, framesPerSecond: Swift.Double? = nil, torch: FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Torch = .off, torchLevel: Swift.Double = 1)
   #endif
   @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
   @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraCaptureConfiguration, b: FintechSDKMLCamera.FTMLCameraCaptureConfiguration) -> Swift.Bool
   @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
-}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraComponent : FintechSDKMLCamera.FTMLCameraObjectPresenting {
-  @_spi(Internal) @_Concurrency.MainActor final public func applyObjectPresentations(_ presentations: [FintechSDKMLCamera.FTMLCameraObjectPresentation])
-}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraComponent : FintechSDKMLCamera.FTMLCameraObjectGeometryProviding {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor final public func objectGeometry(for trackID: Swift.String) -> FintechSDKMLCamera.FTMLCameraObjectGeometry?
-  #endif
-}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraComponent : FintechSDKMLCamera.FTMLCameraObjectWidgetHosting {
-  @_spi(Internal) @_Concurrency.MainActor final public func withObjectWidgetUpdates(_ updates: () -> Swift.Void)
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor final public func setObjectWidget(_ widget: UIKit.UIView, placement: FintechSDKMLCamera.FTMLCameraWidgetPlacement, priority: Swift.Int, stableOrderKey: Swift.String, rasterReuseToken: Swift.String?, rasterValidUntil: Foundation.Date?, for identifier: Swift.String)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor final public func invalidateObjectWidgetSize(for identifier: Swift.String, rasterReuseToken: Swift.String?, rasterValidUntil: Foundation.Date?)
-  #endif
-  @_spi(Internal) @_Concurrency.MainActor final public func removeObjectWidget(for trackID: Swift.String)
-}
-@_spi(Internal) @objc @_Concurrency.MainActor final public class FTMLCameraComponent : ObjectiveC.NSObject {
-  @_spi(Internal) @_Concurrency.MainActor final public let view: FintechSDKMLCamera.FTMLCameraView
-  @_spi(Internal) @_Concurrency.MainActor final public var onEvent: ((Swift.String, [Swift.String : Any]) -> Swift.Void)?
-  @_spi(Internal) @_Concurrency.MainActor final public var onObservations: ((FintechSDKMLCamera.FTMLCameraObservationBatch) -> Swift.Void)?
-  @_spi(Internal) @_Concurrency.MainActor final public var onWidgetGeometryChange: ((_ trackID: Swift.String, _ view: UIKit.UIView, _ anchor: CoreFoundation.CGPoint, _ viewport: CoreFoundation.CGRect) -> Swift.Void)?
-  @_spi(Internal) @_Concurrency.MainActor final public var onWidgetSuppressionChange: ((_ trackID: Swift.String, _ isSuppressed: Swift.Bool) -> Swift.Void)?
-  @_spi(Internal) @_Concurrency.MainActor final public var onActiveChange: ((Swift.Bool) -> Swift.Void)?
-  @_spi(Internal) @_Concurrency.MainActor final public var onAttachmentChange: (() -> Swift.Void)?
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor final public var isOffscreenDirectionAllowed: (() -> Swift.Bool)? {
-    @_spi(Internal) get
-    @_spi(Internal) set
-  }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor final public var offscreenDirectionInsets: (() -> UIKit.UIEdgeInsets)? {
-    @_spi(Internal) get
-    @_spi(Internal) set
-  }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor final public func setOffscreenDirectionWidget(_ widget: UIKit.UIView?)
-  #endif
-  @_spi(Internal) @_Concurrency.MainActor final public func setOffscreenDirectionTargets(_ targets: [[Swift.String : Any]])
-  @_spi(Internal) @_Concurrency.MainActor final public var onViewportChange: (() -> Swift.Void)?
-  @_spi(Internal) @_Concurrency.MainActor final public var processingConfiguration: FintechSDKMLCamera.FTMLCameraProcessingConfiguration {
-    get
-  }
-  @_spi(Internal) @_Concurrency.MainActor final public var captureConfiguration: FintechSDKMLCamera.FTMLCameraCaptureConfiguration {
-    get
-  }
-  @_spi(Internal) @_Concurrency.MainActor final public var interactionConfiguration: FintechSDKMLCamera.FTMLCameraInteractionConfiguration {
-    get
-  }
-  @_spi(Internal) @_Concurrency.MainActor final public var onPresentationResumed: (() -> Swift.Void)?
-  @_spi(Internal) @_Concurrency.MainActor final public var onFrozenFrameReleased: (() -> Swift.Void)?
-  @_spi(Internal) @_Concurrency.MainActor final public var configurationValues: [Swift.String : Any] {
-    @_spi(Internal) get
-  }
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor public init(detectorProvider: (any FintechSDKMLCamera.FTMLCameraDetectorProvider)? = nil, configuration: FintechSDKMLCamera.FTMLCameraProcessingConfiguration = .init(), captureConfiguration: FintechSDKMLCamera.FTMLCameraCaptureConfiguration = .init(), interactionConfiguration: FintechSDKMLCamera.FTMLCameraInteractionConfiguration = .init(), preparesFrozenFrames: Swift.Bool = true, observationExtractionEnabled: Swift.Bool = false, observationConfiguration: FintechSDKMLCamera.FTMLCameraObservationConfiguration = .init())
-  #endif
-  @_spi(Internal) @objc deinit
-  @_spi(Internal) @_Concurrency.MainActor final public func setActive(_ active: Swift.Bool)
-  @_spi(Internal) @_Concurrency.MainActor final public func setPresentationPaused(_ paused: Swift.Bool)
-  @_spi(Internal) @discardableResult
-  @_Concurrency.MainActor final public func publishCurrentFrame() -> Swift.Bool
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor final public func freezeCurrentFrame(captureEpoch: Swift.UInt64, frameSequence: Swift.UInt64) -> FintechSDKMLCamera.FTMLCameraFrozenFrame?
-  #endif
-  @_spi(Internal) @discardableResult
-  @_Concurrency.MainActor final public func resume(freezeID: Foundation.UUID) -> Swift.Bool
-  @_spi(Internal) @_Concurrency.MainActor final public func requestManagerObservations(trackIDs: [Swift.String], frameID: Swift.UInt64, captureGeneration: Swift.UInt64)
-  @_spi(Internal) @_Concurrency.MainActor final public func setManagerPresentation(showMasks: Swift.Bool, arMarkers: Swift.Bool, bottleGlow: Swift.Bool, missedPinDuration: Foundation.TimeInterval = 2)
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor final public func setTrackPresentationPolicies(_ policies: [Swift.String : FintechSDKMLCamera.FTMLCameraTrackPresentationPolicy], defaultPolicy: FintechSDKMLCamera.FTMLCameraTrackPresentationPolicy? = nil)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor final public func prepareObservationConfiguration(_ configuration: FintechSDKMLCamera.FTMLCameraObservationConfiguration, enabled: Swift.Bool? = nil) throws
-  #endif
-  @_spi(Internal) @_Concurrency.MainActor final public func perform(command: Swift.String, parameters: [Swift.String : Any])
-  @_spi(Internal) @_Concurrency.MainActor final public func stop()
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor final public func updateConfiguration(processing: FintechSDKMLCamera.FTMLCameraProcessingConfiguration? = nil, capture: FintechSDKMLCamera.FTMLCameraCaptureConfiguration? = nil, interaction: FintechSDKMLCamera.FTMLCameraInteractionConfiguration? = nil) throws
-  #endif
-}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraComponent : FintechSDKMLCamera.FTMLCameraObjectPreviewSelectionPresenting {
-  @_spi(Internal) @discardableResult
-  @_Concurrency.MainActor final public func applyObjectPresentations(_ presentations: [FintechSDKMLCamera.FTMLCameraObjectPresentation], selectingTrackID trackID: Swift.String) -> Swift.Bool
-  @_spi(Internal) @discardableResult
-  @_Concurrency.MainActor final public func applyPreviewObjectPresentations(_ presentations: [FintechSDKMLCamera.FTMLCameraObjectPresentation], selectingTrackID trackID: Swift.String) -> Swift.Bool
 }
 @_spi(Internal) public enum FTMLCameraComputeUnits : Swift.String, Swift.Codable, Swift.CaseIterable, Swift.Sendable {
   @_spi(Internal) case all
@@ -302,52 +128,6 @@ import simd
   @_spi(Internal) public var rawValue: Swift.String {
     @_spi(Internal) get
   }
-}
-@_spi(Internal) public struct FTMLCameraContent : Swift.Decodable {
-  @_spi(Internal) public let uniqueId: Swift.String
-  @_spi(Internal) public let cameraID: Swift.String?
-  @_spi(Internal) public let style: FintechSDKMLCamera.FTMLCameraStyle?
-  @_spi(Internal) public let accessibilityLabel: Swift.String?
-  @_spi(Internal) public let accessibilityHint: Swift.String?
-  @_spi(Internal) public let accessibilityIdentifier: Swift.String?
-  @_spi(Internal) public let processing: FintechSDKMLCamera.FTMLCameraProcessingConfiguration?
-  @_spi(Internal) public let capture: FintechSDKMLCamera.FTMLCameraCaptureConfiguration?
-  @_spi(Internal) public let interaction: FintechSDKMLCamera.FTMLCameraInteractionConfiguration?
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(uniqueId: Swift.String, cameraID: Swift.String? = nil, style: FintechSDKMLCamera.FTMLCameraStyle? = nil, accessibilityLabel: Swift.String? = nil, accessibilityHint: Swift.String? = nil, accessibilityIdentifier: Swift.String? = nil, processing: FintechSDKMLCamera.FTMLCameraProcessingConfiguration? = nil, capture: FintechSDKMLCamera.FTMLCameraCaptureConfiguration? = nil, interaction: FintechSDKMLCamera.FTMLCameraInteractionConfiguration? = nil)
-  #endif
-  @_spi(Internal) public func validateConfiguration() throws
-  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-}
-@_spi(Internal) public struct FTMLCameraCropConfiguration : Swift.Codable, Swift.Equatable, Swift.Sendable {
-  @_spi(Internal) public var jpegQuality: Swift.Double
-  @_spi(Internal) public var profile: Swift.String
-  @_spi(Internal) public var targetWidth: Swift.Int
-  @_spi(Internal) public var targetHeight: Swift.Int
-  @_spi(Internal) public var marginFraction: Swift.Double
-  @_spi(Internal) public var backgroundRGB: [Swift.Double]
-  @_spi(Internal) public var maskLogitThreshold: Swift.Double
-  @_spi(Internal) public var minimumComponentFraction: Swift.Double
-  @_spi(Internal) public init()
-  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-  @_spi(Internal) public func validate() throws
-  @_spi(Internal) public static let managerProfile: Swift.String
-  @_spi(Internal) public static let managerJPEGProfile: Swift.String
-  @_spi(Internal) public var mimeType: Swift.String {
-    @_spi(Internal) get
-  }
-  @_spi(Internal) public static let legacyProfile: Swift.String
-  @_spi(Internal) public var isLegacy: Swift.Bool {
-    @_spi(Internal) get
-  }
-  @_spi(Internal) public var normalized: FintechSDKMLCamera.FTMLCameraCropConfiguration {
-    @_spi(Internal) get
-  }
-  @_spi(Internal) public var preprocessingID: Swift.String {
-    @_spi(Internal) get
-  }
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraCropConfiguration, b: FintechSDKMLCamera.FTMLCameraCropConfiguration) -> Swift.Bool
-  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
 }
 @_spi(Internal) public struct FTMLCameraDetection : Swift.Sendable {
   @_spi(Internal) public let canonicalRect: CoreFoundation.CGRect
@@ -370,158 +150,6 @@ import simd
 @_spi(Internal) public protocol FTMLCameraDetectorProvider : Swift.Sendable {
   @_spi(Internal) func makeDetector(configuration: FintechSDKMLCamera.FTMLCameraProcessingConfiguration) throws -> any FintechSDKMLCamera.FTMLCameraDetector
 }
-@_spi(Internal) public struct FTMLCameraFrozenFrame : Swift.Equatable {
-  @_spi(Internal) public let freezeID: Foundation.UUID
-  @_spi(Internal) public let captureEpoch: Swift.UInt64
-  @_spi(Internal) public let frameSequence: Swift.UInt64
-  @_spi(Internal) public let geometryRevision: Swift.UInt64
-  @_spi(Internal) public let trackIDs: [Swift.String]
-  @_spi(Internal) public init(freezeID: Foundation.UUID, captureEpoch: Swift.UInt64, frameSequence: Swift.UInt64, geometryRevision: Swift.UInt64, trackIDs: [Swift.String])
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraFrozenFrame, b: FintechSDKMLCamera.FTMLCameraFrozenFrame) -> Swift.Bool
-}
-@_spi(Internal) public struct FTMLCameraGradientStop : Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) public var color: Swift.String
-  @_spi(Internal) public var location: Swift.Double
-  @_spi(Internal) public init(color: Swift.String, location: Swift.Double)
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraGradientStop, b: FintechSDKMLCamera.FTMLCameraGradientStop) -> Swift.Bool
-  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
-  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
-  @_spi(Internal) public var hashValue: Swift.Int {
-    @_spi(Internal) get
-  }
-  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-}
-@_spi(Internal) public struct FTMLCameraHighlightFill : Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) public var enabled: Swift.Bool?
-  @_spi(Internal) public var color: Swift.String?
-  @_spi(Internal) public var opacity: Swift.Double?
-  @_spi(Internal) public var gradient: FintechSDKMLCamera.FTMLCameraHighlightGradient?
-  @_spi(Internal) public init()
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraHighlightFill, b: FintechSDKMLCamera.FTMLCameraHighlightFill) -> Swift.Bool
-  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
-  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
-  @_spi(Internal) public var hashValue: Swift.Int {
-    @_spi(Internal) get
-  }
-  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-}
-@_spi(Internal) public struct FTMLCameraHighlightGlow : Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) public static let radiusRange: Swift.ClosedRange<Swift.Double>
-  @_spi(Internal) public static let spreadRange: Swift.ClosedRange<Swift.Double>
-  @_spi(Internal) public var enabled: Swift.Bool?
-  @_spi(Internal) public var color: Swift.String?
-  @_spi(Internal) public var opacity: Swift.Double?
-  @_spi(Internal) public var radius: Swift.Double?
-  @_spi(Internal) public var spread: Swift.Double?
-  @_spi(Internal) public init()
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraHighlightGlow, b: FintechSDKMLCamera.FTMLCameraHighlightGlow) -> Swift.Bool
-  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
-  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
-  @_spi(Internal) public var hashValue: Swift.Int {
-    @_spi(Internal) get
-  }
-  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-}
-@_spi(Internal) public struct FTMLCameraHighlightGradient : Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) public static let stopCountRange: Swift.ClosedRange<Swift.Int>
-  @_spi(Internal) public var stops: [FintechSDKMLCamera.FTMLCameraGradientStop]
-  @_spi(Internal) public var startX: Swift.Double
-  @_spi(Internal) public var startY: Swift.Double
-  @_spi(Internal) public var endX: Swift.Double
-  @_spi(Internal) public var endY: Swift.Double
-  @_spi(Internal) public init(stops: [FintechSDKMLCamera.FTMLCameraGradientStop], startX: Swift.Double, startY: Swift.Double, endX: Swift.Double, endY: Swift.Double)
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraHighlightGradient, b: FintechSDKMLCamera.FTMLCameraHighlightGradient) -> Swift.Bool
-  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
-  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
-  @_spi(Internal) public var hashValue: Swift.Int {
-    @_spi(Internal) get
-  }
-  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-}
-@_spi(Internal) public struct FTMLCameraHighlightPresentation : Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) public static let opacityRange: Swift.ClosedRange<Swift.Double>
-  @_spi(Internal) public static let priorityRange: Swift.ClosedRange<Swift.Int>
-  @_spi(Internal) public var presentationRevision: Swift.String
-  @_spi(Internal) public var shape: FintechSDKMLCamera.FTMLCameraHighlightShape
-  @_spi(Internal) public var maskUnavailable: FintechSDKMLCamera.FTMLCameraMaskFallback
-  @_spi(Internal) public var priority: Swift.Int
-  @_spi(Internal) public var normal: FintechSDKMLCamera.FTMLCameraHighlightStateStyle
-  @_spi(Internal) public var selected: FintechSDKMLCamera.FTMLCameraHighlightStateStyle?
-  @_spi(Internal) public var unselectedCutoutColor: Swift.String?
-  @_spi(Internal) public var usesUnselectedCutoutColorWhenSelected: Swift.Bool?
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(presentationRevision: Swift.String, shape: FintechSDKMLCamera.FTMLCameraHighlightShape = .silhouette, maskUnavailable: FintechSDKMLCamera.FTMLCameraMaskFallback = .box, priority: Swift.Int = 0, normal: FintechSDKMLCamera.FTMLCameraHighlightStateStyle = .init(), selected: FintechSDKMLCamera.FTMLCameraHighlightStateStyle? = nil, unselectedCutoutColor: Swift.String? = nil)
-  #endif
-  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraHighlightPresentation, b: FintechSDKMLCamera.FTMLCameraHighlightPresentation) -> Swift.Bool
-  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
-  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
-  @_spi(Internal) public var hashValue: Swift.Int {
-    @_spi(Internal) get
-  }
-}
-@_spi(Internal) public enum FTMLCameraHighlightShape : Swift.String, Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) case silhouette
-  @_spi(Internal) case box
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init?(rawValue: Swift.String)
-  #endif
-  @_spi(Internal) public typealias RawValue = Swift.String
-  @_spi(Internal) public var rawValue: Swift.String {
-    @_spi(Internal) get
-  }
-}
-@_spi(Internal) public struct FTMLCameraHighlightStateStyle : Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) public static let boxCornerRadiusRange: Swift.ClosedRange<Swift.Double>
-  @_spi(Internal) public var stroke: FintechSDKMLCamera.FTMLCameraHighlightStroke?
-  @_spi(Internal) public var fill: FintechSDKMLCamera.FTMLCameraHighlightFill?
-  @_spi(Internal) public var boxCornerRadius: Swift.Double?
-  @_spi(Internal) public var glow: FintechSDKMLCamera.FTMLCameraHighlightGlow?
-  @_spi(Internal) public var transition: FintechSDKMLCamera.FTMLCameraHighlightTransition?
-  @_spi(Internal) public init()
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraHighlightStateStyle, b: FintechSDKMLCamera.FTMLCameraHighlightStateStyle) -> Swift.Bool
-  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
-  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
-  @_spi(Internal) public var hashValue: Swift.Int {
-    @_spi(Internal) get
-  }
-  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-}
-@_spi(Internal) public struct FTMLCameraHighlightStroke : Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) public static let widthRange: Swift.ClosedRange<Swift.Double>
-  @_spi(Internal) public static let dashRange: Swift.ClosedRange<Swift.Double>
-  @_spi(Internal) public static let dashPhaseRange: Swift.ClosedRange<Swift.Double>
-  @_spi(Internal) public static let maximumDashCount: Swift.Int
-  @_spi(Internal) public var enabled: Swift.Bool?
-  @_spi(Internal) public var color: Swift.String?
-  @_spi(Internal) public var opacity: Swift.Double?
-  @_spi(Internal) public var width: Swift.Double?
-  @_spi(Internal) public var dash: [Swift.Double]?
-  @_spi(Internal) public var dashPhase: Swift.Double?
-  @_spi(Internal) public var cap: FintechSDKMLCamera.FTMLCameraLineCap?
-  @_spi(Internal) public var join: FintechSDKMLCamera.FTMLCameraLineJoin?
-  @_spi(Internal) public init()
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraHighlightStroke, b: FintechSDKMLCamera.FTMLCameraHighlightStroke) -> Swift.Bool
-  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
-  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
-  @_spi(Internal) public var hashValue: Swift.Int {
-    @_spi(Internal) get
-  }
-  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-}
-@_spi(Internal) public struct FTMLCameraHighlightTransition : Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) public static let durationRange: Swift.ClosedRange<Swift.Double>
-  @_spi(Internal) public var durationMs: Swift.Double?
-  @_spi(Internal) public var curve: FintechSDKMLCamera.FTMLCameraTransitionCurve?
-  @_spi(Internal) public init()
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraHighlightTransition, b: FintechSDKMLCamera.FTMLCameraHighlightTransition) -> Swift.Bool
-  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
-  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
-  @_spi(Internal) public var hashValue: Swift.Int {
-    @_spi(Internal) get
-  }
-  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-}
 @_spi(Internal) public struct FTMLCameraInferenceTimings : Swift.Sendable {
   @_spi(Internal) public let preprocessing: Foundation.TimeInterval
   @_spi(Internal) public let inference: Foundation.TimeInterval
@@ -536,131 +164,7 @@ import simd
   @_spi(Internal) public let height: Swift.Int
   @_spi(Internal) public let pixels: [Swift.UInt8]
   @_spi(Internal) public let logits: [Swift.Float]
-  @_spi(Internal) public let logitThreshold: Swift.Float
-  @_spi(Internal) public init(width: Swift.Int, height: Swift.Int, pixels: [Swift.UInt8], logits: [Swift.Float], logitThreshold: Swift.Float = 0)
-}
-@_spi(Internal) public struct FTMLCameraInteractionConfiguration : Swift.Codable, Swift.Equatable, Swift.Sendable {
-  @_spi(Internal) public enum AmbiguousSelection : Swift.String, Swift.Codable, Swift.Sendable {
-    @_spi(Internal) case reject
-    @_spi(Internal) case smallestArea
-    @_spi(Internal) case highestConfidence
-    #if compiler(>=5.3) && $NonescapableTypes
-    @_spi(Internal) public init?(rawValue: Swift.String)
-    #endif
-    @_spi(Internal) public typealias RawValue = Swift.String
-    @_spi(Internal) public var rawValue: Swift.String {
-      @_spi(Internal) get
-    }
-  }
-  @_spi(Internal) public enum FTDefaults {
-    @_spi(Internal) public static let frameLifetime: Swift.Double
-    @_spi(Internal) public static let selectionMaxAge: Swift.Double
-    @_spi(Internal) public static let publicationInterval: Swift.Double
-    @_spi(Internal) public static let freshnessCheckInterval: Swift.Double
-  }
-  @_spi(Internal) public var frameLifetime: Foundation.TimeInterval
-  @_spi(Internal) public var selectionMaxAge: Foundation.TimeInterval
-  @_spi(Internal) public var publicationInterval: Foundation.TimeInterval
-  @_spi(Internal) public var freshnessCheckInterval: Foundation.TimeInterval
-  @_spi(Internal) public var selectionEnabled: Swift.Bool
-  @_spi(Internal) public var ambiguousSelection: FintechSDKMLCamera.FTMLCameraInteractionConfiguration.AmbiguousSelection
-  @_spi(Internal) public init(frameLifetime: Foundation.TimeInterval = FTDefaults.frameLifetime, selectionMaxAge: Foundation.TimeInterval = FTDefaults.selectionMaxAge, publicationInterval: Foundation.TimeInterval = FTDefaults.publicationInterval, freshnessCheckInterval: Foundation.TimeInterval = FTDefaults.freshnessCheckInterval, selectionEnabled: Swift.Bool = true, ambiguousSelection: FintechSDKMLCamera.FTMLCameraInteractionConfiguration.AmbiguousSelection = .reject)
-  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraInteractionConfiguration, b: FintechSDKMLCamera.FTMLCameraInteractionConfiguration) -> Swift.Bool
-  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
-}
-@_spi(Internal) public enum FTMLCameraLineCap : Swift.String, Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) case butt
-  @_spi(Internal) case round
-  @_spi(Internal) case square
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init?(rawValue: Swift.String)
-  #endif
-  @_spi(Internal) public typealias RawValue = Swift.String
-  @_spi(Internal) public var rawValue: Swift.String {
-    @_spi(Internal) get
-  }
-}
-@_spi(Internal) public enum FTMLCameraLineJoin : Swift.String, Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) case miter
-  @_spi(Internal) case round
-  @_spi(Internal) case bevel
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init?(rawValue: Swift.String)
-  #endif
-  @_spi(Internal) public typealias RawValue = Swift.String
-  @_spi(Internal) public var rawValue: Swift.String {
-    @_spi(Internal) get
-  }
-}
-@_spi(Internal) public enum FTMLCameraMaskFallback : Swift.String, Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) case box
-  @_spi(Internal) case hide
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init?(rawValue: Swift.String)
-  #endif
-  @_spi(Internal) public typealias RawValue = Swift.String
-  @_spi(Internal) public var rawValue: Swift.String {
-    @_spi(Internal) get
-  }
-}
-@_spi(Internal) public struct FTMLCameraObjectGeometry : Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) public let unclippedRect: CoreFoundation.CGRect
-  @_spi(Internal) public let clippedRect: CoreFoundation.CGRect?
-  @_spi(Internal) public let hasFreshMask: Swift.Bool
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(unclippedRect: CoreFoundation.CGRect, clippedRect: CoreFoundation.CGRect?, hasFreshMask: Swift.Bool)
-  #endif
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraObjectGeometry, b: FintechSDKMLCamera.FTMLCameraObjectGeometry) -> Swift.Bool
-  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
-  @_spi(Internal) public var hashValue: Swift.Int {
-    @_spi(Internal) get
-  }
-}
-@_spi(Internal) @_Concurrency.MainActor public protocol FTMLCameraObjectGeometryProviding : AnyObject {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor func objectGeometry(for trackID: Swift.String) -> FintechSDKMLCamera.FTMLCameraObjectGeometry?
-  #endif
-}
-@_spi(Internal) public struct FTMLCameraObjectPresentation : Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) public let trackID: Swift.String
-  @_spi(Internal) public let stableOrderKey: Swift.String
-  @_spi(Internal) public let highlight: FintechSDKMLCamera.FTMLCameraHighlightPresentation?
-  @_spi(Internal) public let isSelected: Swift.Bool
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(trackID: Swift.String, stableOrderKey: Swift.String, highlight: FintechSDKMLCamera.FTMLCameraHighlightPresentation?, isSelected: Swift.Bool)
-  #endif
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraObjectPresentation, b: FintechSDKMLCamera.FTMLCameraObjectPresentation) -> Swift.Bool
-  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
-  @_spi(Internal) public var hashValue: Swift.Int {
-    @_spi(Internal) get
-  }
-}
-@_spi(Internal) @_Concurrency.MainActor public protocol FTMLCameraObjectPresenting : AnyObject {
-  @_spi(Internal) @_Concurrency.MainActor func applyObjectPresentations(_ presentations: [FintechSDKMLCamera.FTMLCameraObjectPresentation])
-}
-@_spi(Internal) @_Concurrency.MainActor public protocol FTMLCameraObjectSelectionPresenting : FintechSDKMLCamera.FTMLCameraObjectPresenting {
-  @_spi(Internal) @discardableResult
-  @_Concurrency.MainActor func applyObjectPresentations(_ presentations: [FintechSDKMLCamera.FTMLCameraObjectPresentation], selectingTrackID: Swift.String) -> Swift.Bool
-}
-@_spi(Internal) @_Concurrency.MainActor public protocol FTMLCameraObjectPreviewSelectionPresenting : FintechSDKMLCamera.FTMLCameraObjectSelectionPresenting {
-  @_spi(Internal) @discardableResult
-  @_Concurrency.MainActor func applyPreviewObjectPresentations(_ presentations: [FintechSDKMLCamera.FTMLCameraObjectPresentation], selectingTrackID: Swift.String) -> Swift.Bool
-}
-@_spi(Internal) @_Concurrency.MainActor public protocol FTMLCameraObjectWidgetHosting : AnyObject {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor var onWidgetGeometryChange: ((_ trackID: Swift.String, _ view: UIKit.UIView, _ anchor: CoreFoundation.CGPoint, _ viewport: CoreFoundation.CGRect) -> Swift.Void)? { get set }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor var onWidgetSuppressionChange: ((_ trackID: Swift.String, _ isSuppressed: Swift.Bool) -> Swift.Void)? { get set }
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor func setObjectWidget(_ view: UIKit.UIView, placement: FintechSDKMLCamera.FTMLCameraWidgetPlacement, priority: Swift.Int, stableOrderKey: Swift.String, rasterReuseToken: Swift.String?, rasterValidUntil: Foundation.Date?, for trackID: Swift.String)
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor func invalidateObjectWidgetSize(for trackID: Swift.String, rasterReuseToken: Swift.String?, rasterValidUntil: Foundation.Date?)
-  #endif
-  @_spi(Internal) @_Concurrency.MainActor func removeObjectWidget(for trackID: Swift.String)
+  @_spi(Internal) public init(width: Swift.Int, height: Swift.Int, pixels: [Swift.UInt8], logits: [Swift.Float])
 }
 @_spi(Internal) public struct FTMLCameraObservation : Swift.Sendable {
   @_spi(Internal) public let trackID: Swift.String
@@ -669,7 +173,6 @@ import simd
   @_spi(Internal) public let pixelHeight: Swift.Int
   @_spi(Internal) public let preprocessingID: Swift.String
   @_spi(Internal) public let sourcePixelRect: CoreFoundation.CGRect
-  @_spi(Internal) public var measuredSharpness: Swift.Double?
 }
 @_spi(Internal) public struct FTMLCameraObservationBatch : Swift.Sendable {
   @_spi(Internal) public let flowID: Swift.String
@@ -683,116 +186,27 @@ import simd
   @_spi(Internal) public let mirrored: Swift.Bool
   @_spi(Internal) public let observations: [FintechSDKMLCamera.FTMLCameraObservation]
   @_spi(Internal) public let skipped: [FintechSDKMLCamera.FTMLCameraSkippedObservation]
-  @_spi(Internal) public var sourceFrame: CoreGraphics.CGImage?
-  @_spi(Internal) public var sourceWorldRevision: Swift.UInt64?
 }
 @_spi(Internal) public struct FTMLCameraObservationConfiguration : Swift.Equatable, Swift.Sendable {
-  @_spi(Internal) public struct DetectionContext {
-    @_spi(Internal) public let quality: FintechSDKMLCamera.FTMLCameraQualityConfiguration
-    @_spi(Internal) public let frameSize: CoreFoundation.CGSize
-    @_spi(Internal) public let minimumComponentFraction: Swift.Double
-    @_spi(Internal) public init(quality: FintechSDKMLCamera.FTMLCameraQualityConfiguration, frameSize: CoreFoundation.CGSize, minimumComponentFraction: Swift.Double)
-  }
-  @_spi(Internal) public struct DetectionPostprocessor : Swift.Equatable, @unchecked Swift.Sendable {
-    @_spi(Internal) public let process: ([FintechSDKMLCamera.FTMLCameraDetection], FintechSDKMLCamera.FTMLCameraObservationConfiguration.DetectionContext) -> [FintechSDKMLCamera.FTMLCameraDetection]
-    @_spi(Internal) public init(_ process: @escaping ([FintechSDKMLCamera.FTMLCameraDetection], FintechSDKMLCamera.FTMLCameraObservationConfiguration.DetectionContext) -> [FintechSDKMLCamera.FTMLCameraDetection])
-    @_spi(Internal) public static func == (lhs: FintechSDKMLCamera.FTMLCameraObservationConfiguration.DetectionPostprocessor, rhs: FintechSDKMLCamera.FTMLCameraObservationConfiguration.DetectionPostprocessor) -> Swift.Bool
-  }
-  @_spi(Internal) public struct DetectionSummary : Swift.Sendable {
-    @_spi(Internal) public let rawCount: Swift.Int
-    @_spi(Internal) public let maximumHeight: Swift.Double
-    @_spi(Internal) public let smallCount: Swift.Int
-    @_spi(Internal) public let keptCount: Swift.Int
-    @_spi(Internal) public let timestamp: Foundation.TimeInterval
-    @_spi(Internal) public let epoch: Swift.UInt64
-  }
-  @_spi(Internal) public struct DetectionSummaryObserver : Swift.Equatable, @unchecked Swift.Sendable {
-    @_spi(Internal) public let minimumHeight: Swift.Double
-    @_spi(Internal) public let receive: (FintechSDKMLCamera.FTMLCameraObservationConfiguration.DetectionSummary) -> Swift.Void
-    @_spi(Internal) public init(minimumHeight: Swift.Double, receive: @escaping (FintechSDKMLCamera.FTMLCameraObservationConfiguration.DetectionSummary) -> Swift.Void)
-    @_spi(Internal) public static func == (lhs: FintechSDKMLCamera.FTMLCameraObservationConfiguration.DetectionSummaryObserver, rhs: FintechSDKMLCamera.FTMLCameraObservationConfiguration.DetectionSummaryObserver) -> Swift.Bool
-  }
-  @_spi(Internal) public var detectionSummaryObserver: FintechSDKMLCamera.FTMLCameraObservationConfiguration.DetectionSummaryObserver?
-  @_spi(Internal) public var detectionPostprocessor: FintechSDKMLCamera.FTMLCameraObservationConfiguration.DetectionPostprocessor?
-  @_spi(Internal) public var crop: FintechSDKMLCamera.FTMLCameraCropConfiguration
-  @_spi(Internal) public var sourceFrameEnabled: Swift.Bool
-  @_spi(Internal) public var quality: FintechSDKMLCamera.FTMLCameraQualityConfiguration
-  @_spi(Internal) public var preprocessingID: Swift.String {
-    @_spi(Internal) get
-  }
-  @_spi(Internal) public enum FTDefaults {
-    @_spi(Internal) public static let maximumObservationCount: Swift.Int
-    @_spi(Internal) public static let maximumImageBytes: Swift.Int
-    @_spi(Internal) public static let maximumImageDimension: Swift.Int
-    @_spi(Internal) public static let jpegCompressionQualities: [Swift.Double]
-  }
   @_spi(Internal) public let maximumObservationCount: Swift.Int
   @_spi(Internal) public let maximumImageBytes: Swift.Int
   @_spi(Internal) public let maximumImageDimension: Swift.Int
   @_spi(Internal) public let jpegCompressionQualities: [Swift.Double]
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(maximumObservationCount: Swift.Int = FTDefaults.maximumObservationCount, maximumImageBytes: Swift.Int = FTDefaults.maximumImageBytes, maximumImageDimension: Swift.Int = FTDefaults.maximumImageDimension, jpegCompressionQualities: [Swift.Double] = FTDefaults.jpegCompressionQualities, crop: FintechSDKMLCamera.FTMLCameraCropConfiguration = .init(), quality: FintechSDKMLCamera.FTMLCameraQualityConfiguration = .disabled, detectionPostprocessor: FintechSDKMLCamera.FTMLCameraObservationConfiguration.DetectionPostprocessor? = nil, sourceFrameEnabled: Swift.Bool = false)
-  #endif
+  @_spi(Internal) public init(maximumObservationCount: Swift.Int = 4, maximumImageBytes: Swift.Int = 256 * 1_024, maximumImageDimension: Swift.Int = 512, jpegCompressionQualities: [Swift.Double] = [0.85, 0.65, 0.45])
   @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraObservationConfiguration, b: FintechSDKMLCamera.FTMLCameraObservationConfiguration) -> Swift.Bool
 }
 @_spi(Internal) public struct FTMLCameraProcessingConfiguration : Swift.Codable, Swift.Equatable, Swift.Sendable {
-  @_spi(Internal) public enum OutputCompatibility : Swift.String, Swift.Codable, Swift.Sendable {
-    @_spi(Internal) case strict, reference
-    #if compiler(>=5.3) && $NonescapableTypes
-    @_spi(Internal) public init?(rawValue: Swift.String)
-    #endif
-    @_spi(Internal) public typealias RawValue = Swift.String
-    @_spi(Internal) public var rawValue: Swift.String {
-      @_spi(Internal) get
-    }
-  }
-  @_spi(Internal) public var outputCompatibility: FintechSDKMLCamera.FTMLCameraProcessingConfiguration.OutputCompatibility
   @_spi(Internal) public var computeUnits: FintechSDKMLCamera.FTMLCameraComputeUnits
   @_spi(Internal) public var scoreThreshold: Swift.Float
   @_spi(Internal) public var targetHz: Swift.Double
-  @_spi(Internal) public var thermalTargetHz: Swift.Double?
   @_spi(Internal) public var producesMasks: Swift.Bool
   @_spi(Internal) public var tracking: FintechSDKMLCamera.FTMLCameraTrackingConfiguration
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(computeUnits: FintechSDKMLCamera.FTMLCameraComputeUnits = .all, scoreThreshold: Swift.Float = 0.5, targetHz: Swift.Double = 5, thermalTargetHz: Swift.Double? = nil, producesMasks: Swift.Bool = true, tracking: FintechSDKMLCamera.FTMLCameraTrackingConfiguration = .init(), outputCompatibility: FintechSDKMLCamera.FTMLCameraProcessingConfiguration.OutputCompatibility = .strict)
-  #endif
+  @_spi(Internal) public init(computeUnits: FintechSDKMLCamera.FTMLCameraComputeUnits = .all, scoreThreshold: Swift.Float = 0.5, targetHz: Swift.Double = 5, producesMasks: Swift.Bool = true, tracking: FintechSDKMLCamera.FTMLCameraTrackingConfiguration = .init())
   @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
   @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraProcessingConfiguration, b: FintechSDKMLCamera.FTMLCameraProcessingConfiguration) -> Swift.Bool
   @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
 }
-@_spi(Internal) public struct FTMLCameraQualityConfiguration : Swift.Codable, Swift.Equatable, Swift.Sendable {
-  @_spi(Internal) public static let disabled: FintechSDKMLCamera.FTMLCameraQualityConfiguration
-  @_spi(Internal) public var enabled: Swift.Bool
-  @_spi(Internal) public var minimumHeightFraction: Swift.Double
-  @_spi(Internal) public var viewportInsets: FintechSDKMLCamera.FTMLCameraViewportInsets
-  @_spi(Internal) public var minimumFillRatio: Swift.Double
-  @_spi(Internal) public var maximumAspectRatio: Swift.Double
-  @_spi(Internal) public var minimumBodyRatio: Swift.Double
-  @_spi(Internal) public var minimumSharpness: Swift.Double
-  @_spi(Internal) public var sliver: FintechSDKMLCamera.FTMLCameraSliverConfiguration
-  @_spi(Internal) public init()
-  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-  @_spi(Internal) public func validate() throws
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraQualityConfiguration, b: FintechSDKMLCamera.FTMLCameraQualityConfiguration) -> Swift.Bool
-  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
-}
 @_spi(Internal) public struct FTMLCameraRFDETRConfiguration : Swift.Equatable, Swift.Sendable {
-  @_spi(Internal) public enum FTDefaults {
-    @_spi(Internal) public static let pixelScale: Swift.Float
-    @_spi(Internal) public static let normalizationMean: [Swift.Float]
-    @_spi(Internal) public static let normalizationStandardDeviation: [Swift.Float]
-    @_spi(Internal) public static let maskLogitThreshold: Swift.Float
-  }
-  @_spi(Internal) public enum FTOutputFormat : Swift.String, Swift.Sendable {
-    @_spi(Internal) case rfDETR, rtmDet, modelSchema
-    #if compiler(>=5.3) && $NonescapableTypes
-    @_spi(Internal) public init?(rawValue: Swift.String)
-    #endif
-    @_spi(Internal) public typealias RawValue = Swift.String
-    @_spi(Internal) public var rawValue: Swift.String {
-      @_spi(Internal) get
-    }
-  }
   @_spi(Internal) public enum FTInputLayout : Swift.String, Swift.Sendable {
     @_spi(Internal) case nchw, nhwc
     #if compiler(>=5.3) && $NonescapableTypes
@@ -853,7 +267,6 @@ import simd
       @_spi(Internal) get
     }
   }
-  @_spi(Internal) public var outputFormat: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTOutputFormat
   @_spi(Internal) public var inputName: Swift.String?
   @_spi(Internal) public var logitsOutputName: Swift.String?
   @_spi(Internal) public var boxesOutputName: Swift.String?
@@ -870,23 +283,18 @@ import simd
   @_spi(Internal) public var includedClassIDs: Swift.Set<Swift.Int>?
   @_spi(Internal) public var excludedClassIDs: Swift.Set<Swift.Int>
   @_spi(Internal) public var maximumDetections: Swift.Int?
-  @_spi(Internal) public var maximumCandidates: Swift.Int
-  @_spi(Internal) public var nmsIouThreshold: Swift.Double
   @_spi(Internal) public var maskLogitThreshold: Swift.Float
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(outputFormat: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTOutputFormat = .rfDETR, inputName: Swift.String? = nil, logitsOutputName: Swift.String? = nil, boxesOutputName: Swift.String? = nil, masksOutputName: Swift.String? = nil, inputLayout: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTInputLayout = .nchw, channelOrder: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTChannelOrder = .rgb, pixelScale: Swift.Float = FTDefaults.pixelScale, normalizationMean: [Swift.Float] = FTDefaults.normalizationMean, normalizationStandardDeviation: [Swift.Float] = FTDefaults.normalizationStandardDeviation, scoreActivation: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTScoreActivation = .sigmoid, boxFormat: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTBoxFormat = .centerSize, boxCoordinateScale: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTCoordinateScale = .normalized, boxCoordinateOrigin: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTCoordinateOrigin = .topLeft, includedClassIDs: Swift.Set<Swift.Int>? = nil, excludedClassIDs: Swift.Set<Swift.Int> = [], maximumDetections: Swift.Int? = nil, maximumCandidates: Swift.Int = 1000, nmsIouThreshold: Swift.Double = 0.6, maskLogitThreshold: Swift.Float = FTDefaults.maskLogitThreshold)
+  @_spi(Internal) public init(inputName: Swift.String? = nil, logitsOutputName: Swift.String? = nil, boxesOutputName: Swift.String? = nil, masksOutputName: Swift.String? = nil, inputLayout: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTInputLayout = .nchw, channelOrder: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTChannelOrder = .rgb, pixelScale: Swift.Float = 1 / 255, normalizationMean: [Swift.Float] = [0.485, 0.456, 0.406], normalizationStandardDeviation: [Swift.Float] = [0.229, 0.224, 0.225], scoreActivation: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTScoreActivation = .sigmoid, boxFormat: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTBoxFormat = .centerSize, boxCoordinateScale: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTCoordinateScale = .normalized, boxCoordinateOrigin: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTCoordinateOrigin = .topLeft, includedClassIDs: Swift.Set<Swift.Int>? = nil, excludedClassIDs: Swift.Set<Swift.Int> = [], maximumDetections: Swift.Int? = nil, maskLogitThreshold: Swift.Float = 0)
   #endif
   @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration, b: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration) -> Swift.Bool
 }
 @_spi(Internal) public struct FTMLCameraRFDETRDetectorProvider : FintechSDKMLCamera.FTMLCameraDetectorProvider {
   @_spi(Internal) public let modelURL: Foundation.URL?
   @_spi(Internal) public let modelConfiguration: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration
-  @_spi(Internal) public let compiledInactiveLimit: Swift.Int
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(modelURL: Foundation.URL?, modelConfiguration: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration = .init(), compiledInactiveLimit: Swift.Int = 2, lifetime: Swift.AnyObject? = nil)
+  @_spi(Internal) public init(modelURL: Foundation.URL?, modelConfiguration: FintechSDKMLCamera.FTMLCameraRFDETRConfiguration = .init())
   #endif
-  @_spi(Internal) public static func trimCompiledCache(inactiveLimit: Swift.Int)
-  @_spi(Internal) public func applyCompiledCachePolicy()
   @_spi(Internal) public func preload(configuration: FintechSDKMLCamera.FTMLCameraProcessingConfiguration = .init()) async throws
   @_spi(Internal) public func makeDetector(configuration: FintechSDKMLCamera.FTMLCameraProcessingConfiguration) throws -> any FintechSDKMLCamera.FTMLCameraDetector
 }
@@ -913,7 +321,6 @@ import simd
     @_spi(Internal) case invalidImage
     @_spi(Internal) case emptyMask
     @_spi(Internal) case tooSmall
-    @_spi(Internal) case qualityRejected
     @_spi(Internal) case encodingFailed
     #if compiler(>=5.3) && $NonescapableTypes
     @_spi(Internal) public init?(rawValue: Swift.String)
@@ -925,144 +332,6 @@ import simd
   }
   @_spi(Internal) public let trackID: Swift.String
   @_spi(Internal) public let reason: FintechSDKMLCamera.FTMLCameraSkippedObservation.FTReason
-}
-@_spi(Internal) public struct FTMLCameraSliverConfiguration : Swift.Codable, Swift.Equatable, Swift.Sendable {
-  @_spi(Internal) public var enabled: Swift.Bool
-  @_spi(Internal) public var minimumRelativeWidth: Swift.Double
-  @_spi(Internal) public var flagRelativeWidth: Swift.Double
-  @_spi(Internal) public var minimumSolidity: Swift.Double
-  @_spi(Internal) public var minimumBody: Swift.Double
-  @_spi(Internal) public var minimumRotatedAspect: Swift.Double
-  @_spi(Internal) public var maximumFlags: Swift.Int
-  @_spi(Internal) public init()
-  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-  @_spi(Internal) public func validate() throws
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraSliverConfiguration, b: FintechSDKMLCamera.FTMLCameraSliverConfiguration) -> Swift.Bool
-  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
-}
-@_spi(Internal) public struct FTMLCameraStyle : Swift.Decodable, Swift.Equatable {
-  @_spi(Internal) public enum PreviewGravity : Swift.String, Swift.Decodable, Swift.Sendable {
-    @_spi(Internal) case aspectFill
-    @_spi(Internal) case aspectFit
-    @_spi(Internal) case stretch
-    #if compiler(>=5.3) && $NonescapableTypes
-    @_spi(Internal) public init?(rawValue: Swift.String)
-    #endif
-    @_spi(Internal) public typealias RawValue = Swift.String
-    @_spi(Internal) public var rawValue: Swift.String {
-      @_spi(Internal) get
-    }
-  }
-  @_spi(Internal) public enum MaskDisplayMode : Swift.String, Swift.Decodable, Swift.Sendable {
-    @_spi(Internal) case automatic
-    @_spi(Internal) case contours
-    @_spi(Internal) case fill
-    @_spi(Internal) case hidden
-    #if compiler(>=5.3) && $NonescapableTypes
-    @_spi(Internal) public init?(rawValue: Swift.String)
-    #endif
-    @_spi(Internal) public typealias RawValue = Swift.String
-    @_spi(Internal) public var rawValue: Swift.String {
-      @_spi(Internal) get
-    }
-  }
-  @_spi(Internal) public enum BadgePlacement : Swift.String, Swift.Decodable, Swift.Sendable {
-    @_spi(Internal) case top
-    @_spi(Internal) case center
-    @_spi(Internal) case bottom
-    #if compiler(>=5.3) && $NonescapableTypes
-    @_spi(Internal) public init?(rawValue: Swift.String)
-    #endif
-    @_spi(Internal) public typealias RawValue = Swift.String
-    @_spi(Internal) public var rawValue: Swift.String {
-      @_spi(Internal) get
-    }
-  }
-  @_spi(Internal) public enum BadgeAlignment : Swift.String, Swift.Decodable, Swift.Sendable {
-    @_spi(Internal) case left
-    @_spi(Internal) case center
-    @_spi(Internal) case right
-    #if compiler(>=5.3) && $NonescapableTypes
-    @_spi(Internal) public init?(rawValue: Swift.String)
-    #endif
-    @_spi(Internal) public typealias RawValue = Swift.String
-    @_spi(Internal) public var rawValue: Swift.String {
-      @_spi(Internal) get
-    }
-  }
-  @_spi(Internal) public struct CutoutEffectConfiguration : Swift.Decodable, Swift.Equatable, Swift.Sendable {
-    @_spi(Internal) public var enabled: Swift.Bool
-    @_spi(Internal) public var glowEnabled: Swift.Bool
-    @_spi(Internal) public var glowColor: [Swift.Double]
-    @_spi(Internal) public var haloColor: [Swift.Double]
-    @_spi(Internal) public var glowOpacity: Swift.Double
-    @_spi(Internal) public var glowRadius: Swift.Double
-    @_spi(Internal) public var haloRadius: Swift.Double
-    @_spi(Internal) public var haloWidth: Swift.Double
-    @_spi(Internal) public var haloOffset: Swift.Double
-    @_spi(Internal) public var haloIntensity: Swift.Double
-    @_spi(Internal) public var edgeFeather: Swift.Double
-    @_spi(Internal) public var revealDuration: Swift.Double
-    @_spi(Internal) public var cutoutTimeConstant: Swift.Double
-    @_spi(Internal) public var dimTimeConstant: Swift.Double
-    @_spi(Internal) public var planeDepth: Swift.Double
-    @_spi(Internal) public var viewMargin: Swift.Double
-    @_spi(Internal) public var maxMasks: Swift.Int
-    @_spi(Internal) public var gridWidth: Swift.Int
-    @_spi(Internal) public var gridHeight: Swift.Int
-    @_spi(Internal) public var horizontalMargin: Swift.Double
-    @_spi(Internal) public var verticalMargin: Swift.Double
-    @_spi(Internal) public var previousWeight: Swift.Double
-    @_spi(Internal) public init()
-    @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-    @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraStyle.CutoutEffectConfiguration, b: FintechSDKMLCamera.FTMLCameraStyle.CutoutEffectConfiguration) -> Swift.Bool
-  }
-  @_spi(Internal) public var cutoutEffect: FintechSDKMLCamera.FTMLCameraStyle.CutoutEffectConfiguration?
-  @_spi(Internal) public var strokeColor: Swift.String?
-  @_spi(Internal) public var selectedStrokeColor: Swift.String?
-  @_spi(Internal) public var lineWidth: Swift.Double?
-  @_spi(Internal) public var selectedLineWidth: Swift.Double?
-  @_spi(Internal) public var contourLineWidth: Swift.Double?
-  @_spi(Internal) public var selectedContourLineWidth: Swift.Double?
-  @_spi(Internal) public var previewCornerRadius: Swift.Double?
-  @_spi(Internal) public var previewBackgroundColor: Swift.String?
-  @_spi(Internal) public var cornerRadius: Swift.Double?
-  @_spi(Internal) public var badgeTextColor: Swift.String?
-  @_spi(Internal) public var badgeBackgroundColor: Swift.String?
-  @_spi(Internal) public var badgeFontSize: Swift.Double?
-  @_spi(Internal) public var badgeFontName: Swift.String?
-  @_spi(Internal) public var badgeCornerRadius: Swift.Double?
-  @_spi(Internal) public var badgeWidth: Swift.Double?
-  @_spi(Internal) public var badgeHeight: Swift.Double?
-  @_spi(Internal) public var badgeBorderWidth: Swift.Double?
-  @_spi(Internal) public var selectedBadgeBorderWidth: Swift.Double?
-  @_spi(Internal) public var badgeHorizontalPadding: Swift.Double?
-  @_spi(Internal) public var badgeVerticalPadding: Swift.Double?
-  @_spi(Internal) public var showsBadges: Swift.Bool?
-  @_spi(Internal) public var previewShadeOpacity: Swift.Double?
-  @_spi(Internal) public var dimmingOpacity: Swift.Double?
-  @_spi(Internal) public var dimmingTransitionDuration: Swift.Double?
-  @_spi(Internal) public var maskOpacity: Swift.Double?
-  @_spi(Internal) public var maskColors: [Swift.String]?
-  @_spi(Internal) public var previewGravity: FintechSDKMLCamera.FTMLCameraStyle.PreviewGravity?
-  @_spi(Internal) public var clipsPreviewToBounds: Swift.Bool?
-  @_spi(Internal) public var showsOutlines: Swift.Bool?
-  @_spi(Internal) public var selectedOnly: Swift.Bool?
-  @_spi(Internal) public var minimumObjectSize: Swift.Double?
-  @_spi(Internal) public var minimumPreviewSize: Swift.Double?
-  @_spi(Internal) public var outlineOpacity: Swift.Double?
-  @_spi(Internal) public var outlineDashPattern: [Swift.Double]?
-  @_spi(Internal) public var maskDisplayMode: FintechSDKMLCamera.FTMLCameraStyle.MaskDisplayMode?
-  @_spi(Internal) public var badgePlacement: FintechSDKMLCamera.FTMLCameraStyle.BadgePlacement?
-  @_spi(Internal) public var badgeSpacing: Swift.Double?
-  @_spi(Internal) public var badgeViewportInset: Swift.Double?
-  @_spi(Internal) public var badgeFontWeight: Swift.Double?
-  @_spi(Internal) public var badgeScalesWithDynamicType: Swift.Bool?
-  @_spi(Internal) public var badgeMaximumFontSize: Swift.Double?
-  @_spi(Internal) public var badgeAlignment: FintechSDKMLCamera.FTMLCameraStyle.BadgeAlignment?
-  @_spi(Internal) public init()
-  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraStyle, b: FintechSDKMLCamera.FTMLCameraStyle) -> Swift.Bool
 }
 @_spi(Internal) public enum FTMLCameraSubmissionStatus : Swift.Sendable {
   @_spi(Internal) case accepted
@@ -1076,54 +345,7 @@ import simd
     @_spi(Internal) get
   }
 }
-@_spi(Internal) public struct FTMLCameraTrackPresentationPolicy : Swift.Equatable, Swift.Sendable {
-  @_spi(Internal) public let requiresEstablishment: Swift.Bool
-  @_spi(Internal) public let restrictsToSendRegion: Swift.Bool
-  @_spi(Internal) public let missedRetention: Foundation.TimeInterval?
-  @_spi(Internal) public let isSelectable: Swift.Bool
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(requiresEstablishment: Swift.Bool = false, restrictsToSendRegion: Swift.Bool = false, missedRetention: Foundation.TimeInterval? = nil, isSelectable: Swift.Bool = true)
-  #endif
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraTrackPresentationPolicy, b: FintechSDKMLCamera.FTMLCameraTrackPresentationPolicy) -> Swift.Bool
-}
 @_spi(Internal) public struct FTMLCameraTrackingConfiguration : Swift.Codable, Swift.Equatable, Swift.Sendable {
-  @_spi(Internal) public enum AnchoredExpirationMode : Swift.String, Swift.Codable, Swift.Sendable {
-    @_spi(Internal) case capacityOnly
-    @_spi(Internal) case time
-    #if compiler(>=5.3) && $NonescapableTypes
-    @_spi(Internal) public init?(rawValue: Swift.String)
-    #endif
-    @_spi(Internal) public typealias RawValue = Swift.String
-    @_spi(Internal) public var rawValue: Swift.String {
-      @_spi(Internal) get
-    }
-  }
-  @_spi(Internal) public enum FTDefaults {
-    @_spi(Internal) public static let targetHz: Swift.Double
-    @_spi(Internal) public static let confirmationLifetime: Swift.Double
-    @_spi(Internal) public static let detectorCadenceMultiplier: Swift.Double
-    @_spi(Internal) public static let minimumConfirmations: Swift.Int
-    @_spi(Internal) public static let trackerConfidence: Swift.Float
-    @_spi(Internal) public static let associationOverlap: Swift.Double
-    @_spi(Internal) public static let ambiguityMargin: Swift.Double
-    @_spi(Internal) public static let collisionOverlap: Swift.Double
-    @_spi(Internal) public static let minimumRectangleSize: Swift.Double
-    @_spi(Internal) public static let minimumAreaRatio: Swift.Double
-    @_spi(Internal) public static let maximumAreaRatio: Swift.Double
-    @_spi(Internal) public static let maximumCenterDisplacement: Swift.Double
-    @_spi(Internal) public static let maskMaximumAge: Swift.Double
-  }
-  @_spi(Internal) public var assumedObjectHeightMeters: Swift.Double?
-  @_spi(Internal) public var imageRetentionSeconds: Swift.Double
-  @_spi(Internal) public var anchoredExpirationMode: FintechSDKMLCamera.FTMLCameraTrackingConfiguration.AnchoredExpirationMode
-  @_spi(Internal) public var anchoredRetentionSeconds: Swift.Double
-  @_spi(Internal) public var maximumTracks: Swift.Int
-  @_spi(Internal) public var spatialMemoryLimit: Swift.Int
-  @_spi(Internal) public var spatialRecallRadius: Swift.Double
-  @_spi(Internal) public var establishmentHits: Swift.Int
-  @_spi(Internal) public var establishmentWindow: Swift.Int
-  @_spi(Internal) public var minimumBirthHeight: Swift.Double
-  @_spi(Internal) public var maximumFrameGapSeconds: Swift.Double
   @_spi(Internal) public var targetHz: Swift.Double
   @_spi(Internal) public var confirmationLifetime: Foundation.TimeInterval
   @_spi(Internal) public var detectorCadenceMultiplier: Swift.Double
@@ -1142,102 +364,15 @@ import simd
   @_spi(Internal) public var maximumVisionTrackers: Swift.Int?
   @_spi(Internal) public var requiresMatchingClassIDs: Swift.Bool
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(targetHz: Swift.Double = FTDefaults.targetHz, maximumFrameGapSeconds: Foundation.TimeInterval = 0.8, confirmationLifetime: Foundation.TimeInterval = FTDefaults.confirmationLifetime, detectorCadenceMultiplier: Swift.Double = FTDefaults.detectorCadenceMultiplier, minimumConfirmations: Swift.Int = FTDefaults.minimumConfirmations, trackerConfidence: Swift.Float = FTDefaults.trackerConfidence, associationOverlap: Swift.Double = FTDefaults.associationOverlap, ambiguityMargin: Swift.Double = FTDefaults.ambiguityMargin, collisionOverlap: Swift.Double = FTDefaults.collisionOverlap, minimumRectangleSize: Swift.Double = FTDefaults.minimumRectangleSize, minimumAreaRatio: Swift.Double = FTDefaults.minimumAreaRatio, maximumAreaRatio: Swift.Double = FTDefaults.maximumAreaRatio, maximumCenterDisplacement: Swift.Double = FTDefaults.maximumCenterDisplacement, maskMaximumAge: Foundation.TimeInterval = FTDefaults.maskMaximumAge, usesAccurateTracking: Swift.Bool = false, usesVisionTracking: Swift.Bool = true, maximumVisionTrackers: Swift.Int? = nil, requiresMatchingClassIDs: Swift.Bool = true, imageRetentionSeconds: Foundation.TimeInterval = 0.65, anchoredExpirationMode: FintechSDKMLCamera.FTMLCameraTrackingConfiguration.AnchoredExpirationMode = .time, anchoredRetentionSeconds: Foundation.TimeInterval = 90, maximumTracks: Swift.Int = 128)
+  @_spi(Internal) public init(targetHz: Swift.Double = 12, confirmationLifetime: Foundation.TimeInterval = 0.75, detectorCadenceMultiplier: Swift.Double = 1.5, minimumConfirmations: Swift.Int = 2, trackerConfidence: Swift.Float = 0.4, associationOverlap: Swift.Double = 0.25, ambiguityMargin: Swift.Double = 0.12, collisionOverlap: Swift.Double = 0.65, minimumRectangleSize: Swift.Double = 0.005, minimumAreaRatio: Swift.Double = 0.5, maximumAreaRatio: Swift.Double = 2, maximumCenterDisplacement: Swift.Double = 0.5, maskMaximumAge: Foundation.TimeInterval = 0.45, usesAccurateTracking: Swift.Bool = false, usesVisionTracking: Swift.Bool = true, maximumVisionTrackers: Swift.Int? = nil, requiresMatchingClassIDs: Swift.Bool = true)
   #endif
   @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
   @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraTrackingConfiguration, b: FintechSDKMLCamera.FTMLCameraTrackingConfiguration) -> Swift.Bool
   @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
 }
-@_spi(Internal) public enum FTMLCameraTransitionCurve : Swift.String, Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) case linear
-  @_spi(Internal) case easeIn
-  @_spi(Internal) case easeOut
-  @_spi(Internal) case easeInOut
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init?(rawValue: Swift.String)
-  #endif
-  @_spi(Internal) public typealias RawValue = Swift.String
-  @_spi(Internal) public var rawValue: Swift.String {
-    @_spi(Internal) get
-  }
-}
-@_spi(Internal) public struct FTMLCameraViewportInsets : Swift.Codable, Swift.Equatable, Swift.Sendable {
-  @_spi(Internal) public var left: Swift.Double
-  @_spi(Internal) public var right: Swift.Double
-  @_spi(Internal) public var top: Swift.Double
-  @_spi(Internal) public var bottom: Swift.Double
-  @_spi(Internal) public init()
-  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-  @_spi(Internal) public func validate() throws
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraViewportInsets, b: FintechSDKMLCamera.FTMLCameraViewportInsets) -> Swift.Bool
-  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
-}
-@_spi(Internal) public enum FTMLCameraWidgetAnchor : Swift.String, Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) case top
-  @_spi(Internal) case bottom
-  @_spi(Internal) case leading
-  @_spi(Internal) case trailing
-  @_spi(Internal) case topLeading
-  @_spi(Internal) case topTrailing
-  @_spi(Internal) case bottomLeading
-  @_spi(Internal) case bottomTrailing
-  @_spi(Internal) case center
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init?(rawValue: Swift.String)
-  #endif
-  @_spi(Internal) public typealias RawValue = Swift.String
-  @_spi(Internal) public var rawValue: Swift.String {
-    @_spi(Internal) get
-  }
-}
-@_spi(Internal) public enum FTMLCameraWidgetCollisionPolicy : Swift.String, Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) case alternateThenSuppress
-  @_spi(Internal) case suppress
-  @_spi(Internal) case allow
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init?(rawValue: Swift.String)
-  #endif
-  @_spi(Internal) public typealias RawValue = Swift.String
-  @_spi(Internal) public var rawValue: Swift.String {
-    @_spi(Internal) get
-  }
-}
-@_spi(Internal) public enum FTMLCameraWidgetOffscreenPolicy : Swift.String, Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) case clamp
-  @_spi(Internal) case hide
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init?(rawValue: Swift.String)
-  #endif
-  @_spi(Internal) public typealias RawValue = Swift.String
-  @_spi(Internal) public var rawValue: Swift.String {
-    @_spi(Internal) get
-  }
-}
-@_spi(Internal) public struct FTMLCameraWidgetPlacement : Swift.Codable, Swift.Hashable, Swift.Sendable {
-  @_spi(Internal) public static let gapRange: Swift.ClosedRange<Swift.Double>
-  @_spi(Internal) public static let offsetRange: Swift.ClosedRange<Swift.Double>
-  @_spi(Internal) public static let viewportInsetRange: Swift.ClosedRange<Swift.Double>
-  @_spi(Internal) public var anchors: [FintechSDKMLCamera.FTMLCameraWidgetAnchor]
-  @_spi(Internal) public var gap: Swift.Double
-  @_spi(Internal) public var offsetX: Swift.Double
-  @_spi(Internal) public var offsetY: Swift.Double
-  @_spi(Internal) public var viewportInset: Swift.Double
-  @_spi(Internal) public var minimumSize: CoreFoundation.CGSize?
-  @_spi(Internal) public var interactionSize: CoreFoundation.CGSize?
-  @_spi(Internal) public var maximumSize: CoreFoundation.CGSize
-  @_spi(Internal) public var offscreen: FintechSDKMLCamera.FTMLCameraWidgetOffscreenPolicy
-  @_spi(Internal) public var collision: FintechSDKMLCamera.FTMLCameraWidgetCollisionPolicy
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(anchors: [FintechSDKMLCamera.FTMLCameraWidgetAnchor], gap: Swift.Double, offsetX: Swift.Double, offsetY: Swift.Double, viewportInset: Swift.Double, minimumSize: CoreFoundation.CGSize?, maximumSize: CoreFoundation.CGSize, offscreen: FintechSDKMLCamera.FTMLCameraWidgetOffscreenPolicy, collision: FintechSDKMLCamera.FTMLCameraWidgetCollisionPolicy, interactionSize: CoreFoundation.CGSize? = nil)
-  #endif
-  @_spi(Internal) public static func == (a: FintechSDKMLCamera.FTMLCameraWidgetPlacement, b: FintechSDKMLCamera.FTMLCameraWidgetPlacement) -> Swift.Bool
-  @_spi(Internal) public func encode(to encoder: any Swift.Encoder) throws
-  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
-  @_spi(Internal) public var hashValue: Swift.Int {
-    @_spi(Internal) get
-  }
-  @_spi(Internal) public init(from decoder: any Swift.Decoder) throws
-}
+@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTInputLayout : Swift.Equatable {}
+@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTInputLayout : Swift.Hashable {}
+@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTInputLayout : Swift.RawRepresentable {}
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Position : Swift.Equatable {}
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Position : Swift.Hashable {}
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Position : Swift.RawRepresentable {}
@@ -1253,30 +388,9 @@ import simd
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Torch : Swift.Equatable {}
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Torch : Swift.Hashable {}
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Torch : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTInputLayout : Swift.Equatable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTInputLayout : Swift.Hashable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTInputLayout : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraAppearanceError : Swift.Hashable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Engine : Swift.Equatable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Engine : Swift.Hashable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraCaptureConfiguration.Engine : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraComponent : Swift.Sendable {}
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraComputeUnits : Swift.Equatable {}
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraComputeUnits : Swift.Hashable {}
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraComputeUnits : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraHighlightShape : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraInteractionConfiguration.AmbiguousSelection : Swift.Equatable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraInteractionConfiguration.AmbiguousSelection : Swift.Hashable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraInteractionConfiguration.AmbiguousSelection : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraLineCap : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraLineJoin : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraMaskFallback : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraProcessingConfiguration.OutputCompatibility : Swift.Equatable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraProcessingConfiguration.OutputCompatibility : Swift.Hashable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraProcessingConfiguration.OutputCompatibility : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTOutputFormat : Swift.Equatable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTOutputFormat : Swift.Hashable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTOutputFormat : Swift.RawRepresentable {}
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTChannelOrder : Swift.Equatable {}
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTChannelOrder : Swift.Hashable {}
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraRFDETRConfiguration.FTChannelOrder : Swift.RawRepresentable {}
@@ -1295,24 +409,5 @@ import simd
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraSkippedObservation.FTReason : Swift.Equatable {}
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraSkippedObservation.FTReason : Swift.Hashable {}
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraSkippedObservation.FTReason : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraStyle.PreviewGravity : Swift.Equatable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraStyle.PreviewGravity : Swift.Hashable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraStyle.PreviewGravity : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraStyle.MaskDisplayMode : Swift.Equatable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraStyle.MaskDisplayMode : Swift.Hashable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraStyle.MaskDisplayMode : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraStyle.BadgePlacement : Swift.Equatable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraStyle.BadgePlacement : Swift.Hashable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraStyle.BadgePlacement : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraStyle.BadgeAlignment : Swift.Equatable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraStyle.BadgeAlignment : Swift.Hashable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraStyle.BadgeAlignment : Swift.RawRepresentable {}
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraSubmissionStatus : Swift.Equatable {}
 @_spi(Internal) extension FintechSDKMLCamera.FTMLCameraSubmissionStatus : Swift.Hashable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraTrackingConfiguration.AnchoredExpirationMode : Swift.Equatable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraTrackingConfiguration.AnchoredExpirationMode : Swift.Hashable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraTrackingConfiguration.AnchoredExpirationMode : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraTransitionCurve : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraWidgetAnchor : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraWidgetCollisionPolicy : Swift.RawRepresentable {}
-@_spi(Internal) extension FintechSDKMLCamera.FTMLCameraWidgetOffscreenPolicy : Swift.RawRepresentable {}

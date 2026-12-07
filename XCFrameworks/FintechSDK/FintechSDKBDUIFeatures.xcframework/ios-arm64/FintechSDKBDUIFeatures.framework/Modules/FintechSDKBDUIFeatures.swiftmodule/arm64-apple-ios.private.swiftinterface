@@ -171,7 +171,7 @@ public struct FintechSDKAuthorizationDependencies {
 }
 @_spi(Internal) final public class FTDivUrlHandlersFactory {
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(authorizeHandler: (any FintechSDKBDUIFeatures.FTAuthorizeActionHandling)? = nil, refreshBstHandler: FintechSDKBDUIFeatures.FTRefreshBstDivUrlHandler? = nil, stateHandler: FintechSDKBDUIFeatures.FTSetStateDivUrlHandler? = nil, eventHandler: (any FintechSDKBDUIFeatures.ExternalEventHandlerApi)? = nil, analyticsEventReporter: (any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter)? = nil, screenRouter: (any FintechSDKBDUIFeatures.FTFlexScreenRouting)? = nil, presentationContextProvider: (any FintechSDKCoreUI.FTPresentationContextProviding)? = nil)
+  @_spi(Internal) public init(authorizeHandler: (any FintechSDKBDUIFeatures.FTAuthorizeActionHandling)? = nil, refreshBstHandler: FintechSDKBDUIFeatures.FTRefreshBstDivUrlHandler? = nil, eventHandler: (any FintechSDKBDUIFeatures.ExternalEventHandlerApi)? = nil, analyticsEventReporter: (any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter)? = nil, screenRouter: (any FintechSDKBDUIFeatures.FTFlexScreenRouting)? = nil, presentationContextProvider: (any FintechSDKCoreUI.FTPresentationContextProviding)? = nil)
   #endif
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) final public func make(bduiAdapter: any FintechSDKBDUICore.FintechBDUIAdapter, networkClient: any FintechSDKNetworkInterfaces.FintechNetworkClient, cardId: Swift.String? = nil, additionalHandlers: [any FintechSDKBDUICore.FintechDivUrlHandler] = []) -> [any FintechSDKBDUICore.FintechDivUrlHandler]
@@ -217,7 +217,7 @@ public struct FintechSDKAuthorizationDependencies {
 }
 @_spi(Internal) final public class FTSetStateDivUrlHandler : @preconcurrency FintechSDKBDUICore.FintechDivUrlHandler {
   @_spi(Internal) final public let actionName: Swift.String?
-  @_spi(Internal) public init(write: @escaping @Sendable ([Swift.String : Any]) -> Swift.Void)
+  @_spi(Internal) public init(bduiAdapter: any FintechSDKBDUICore.FintechBDUIAdapter)
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) @_Concurrency.MainActor final public func handle(_ url: Foundation.URL, payload: [Swift.String : Any]?, path: Any?, sender: Swift.AnyObject?)
   #endif
@@ -333,12 +333,15 @@ final public class FTRemoteDivUrlHandler : @preconcurrency FintechSDKBDUICore.Fi
 }
 public protocol FintechBDUIAdapterFactory {
   #if compiler(>=5.3) && $NonescapableTypes
-  func make(networkClient: any FintechSDKNetworkInterfaces.FintechNetworkClient, router: any FintechSDKBDUICore.FintechBDUIRouter, requestTimeoutSec: Swift.Int, fontAdapter: any FintechSDKFontsInterfaces.FintechFontsAdapter, errorLogger: any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter, themeKind: FintechSDKBDUICore.FintechBDUIThemeKind, contentFactories: [any FintechSDKBDUICore.FintechBDUIContentFactory], errorContentFactory: any FintechSDKBDUICore.FintechBDUIContentFactory, actionHandlers: [any FintechSDKBDUICore.FintechBDUIActionHandler], divCustomFactories: [any FintechSDKBDUICore.FintechBDUIDivCustomFactory], localImageProvider: (any FintechSDKBDUICore.FintechBDUILocalImageProviding)?, renderingEventsListener: (any FintechSDKAnalyticsInterfaces.FTRenderingEventsListener)?, firstInteractionListener: (any FintechSDKAnalyticsInterfaces.FTFirstInteractionEventsListener)?, isKeyboardHandlingEnabled: Swift.Bool) -> any FintechSDKBDUICore.FintechBDUIAdapter
+  func make(networkClient: any FintechSDKNetworkInterfaces.FintechNetworkClient, router: any FintechSDKBDUICore.FintechBDUIRouter, requestTimeoutSec: Swift.Int, fontAdapter: any FintechSDKFontsInterfaces.FintechFontsAdapter, errorLogger: any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter, themeKind: FintechSDKBDUICore.FintechBDUIThemeKind, contentFactories: [any FintechSDKBDUICore.FintechBDUIContentFactory], errorContentFactory: any FintechSDKBDUICore.FintechBDUIContentFactory, actionHandlers: [any FintechSDKBDUICore.FintechBDUIActionHandler], divCustomFactories: [any FintechSDKBDUICore.FintechBDUIDivCustomFactory], localImageProvider: (any FintechSDKBDUICore.FintechBDUILocalImageProviding)?, renderingEventsListener: (any FintechSDKAnalyticsInterfaces.FTRenderingEventsListener)?, firstInteractionListener: (any FintechSDKAnalyticsInterfaces.FTFirstInteractionEventsListener)?, isKeyboardHandlingEnabled: Swift.Bool, useSharedStorage: Swift.Bool) -> any FintechSDKBDUICore.FintechBDUIAdapter
   #endif
   var flexVersion: Swift.String { get }
   var divKitVersion: Swift.String { get }
 }
 extension FintechSDKBDUIFeatures.FintechBDUIAdapterFactory {
+  #if compiler(>=5.3) && $NonescapableTypes
+  public func make(networkClient: any FintechSDKNetworkInterfaces.FintechNetworkClient, router: any FintechSDKBDUICore.FintechBDUIRouter, requestTimeoutSec: Swift.Int, fontAdapter: any FintechSDKFontsInterfaces.FintechFontsAdapter, errorLogger: any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter, themeKind: FintechSDKBDUICore.FintechBDUIThemeKind, contentFactories: [any FintechSDKBDUICore.FintechBDUIContentFactory], errorContentFactory: any FintechSDKBDUICore.FintechBDUIContentFactory, actionHandlers: [any FintechSDKBDUICore.FintechBDUIActionHandler], divCustomFactories: [any FintechSDKBDUICore.FintechBDUIDivCustomFactory], localImageProvider: (any FintechSDKBDUICore.FintechBDUILocalImageProviding)?, renderingEventsListener: (any FintechSDKAnalyticsInterfaces.FTRenderingEventsListener)?, firstInteractionListener: (any FintechSDKAnalyticsInterfaces.FTFirstInteractionEventsListener)?, isKeyboardHandlingEnabled: Swift.Bool) -> any FintechSDKBDUICore.FintechBDUIAdapter
+  #endif
   #if compiler(>=5.3) && $NonescapableTypes
   public func make(networkClient: any FintechSDKNetworkInterfaces.FintechNetworkClient, router: any FintechSDKBDUICore.FintechBDUIRouter, requestTimeoutSec: Swift.Int, fontAdapter: any FintechSDKFontsInterfaces.FintechFontsAdapter, errorLogger: any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter, themeKind: FintechSDKBDUICore.FintechBDUIThemeKind, contentFactories: [any FintechSDKBDUICore.FintechBDUIContentFactory], errorContentFactory: any FintechSDKBDUICore.FintechBDUIContentFactory, actionHandlers: [any FintechSDKBDUICore.FintechBDUIActionHandler], divCustomFactories: [any FintechSDKBDUICore.FintechBDUIDivCustomFactory], localImageProvider: (any FintechSDKBDUICore.FintechBDUILocalImageProviding)?, renderingEventsListener: (any FintechSDKAnalyticsInterfaces.FTRenderingEventsListener)?, firstInteractionListener: (any FintechSDKAnalyticsInterfaces.FTFirstInteractionEventsListener)?) -> any FintechSDKBDUICore.FintechBDUIAdapter
   #endif
@@ -664,6 +667,12 @@ public protocol FintechYBSDKApi {
   #endif
   @_spi(Internal) final public func popToRoot(animated: Swift.Bool)
   @_spi(Internal) @objc deinit
+}
+@_spi(Internal) public struct FTStatePayloadRequestMiddleware : FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(stateProvider: (any FintechSDKBDUICore.FintechBDUIRequestStateProviding)?)
+  #endif
+  @_spi(Internal) @_Concurrency.MainActor public func process(request: Foundation.URLRequest) async throws -> Foundation.URLRequest
 }
 final public class FintechPlusSDK : FintechSDKBDUIFeatures.FintechPlusApi {
   public init(rootViewControllerProvider: any FintechSDKBDUIFeatures.FintechRootViewControllerProvider, plusSDKAdapterFactory: @escaping () async throws -> any FintechPlusSDKInterfaces.FintechPlusSDKAdapter)
