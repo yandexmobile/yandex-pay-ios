@@ -252,6 +252,9 @@ extension FintechSDKQuickPayment.FTQuickPaymentStateListener {
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) final public func showFaqScreen(onClose: (@_Concurrency.MainActor @Sendable () async -> Swift.Void)? = nil) async
   #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor final public func showLoginWallScreen(onClose: (@_Concurrency.MainActor @Sendable () async -> Swift.Void)? = nil) async
+  #endif
   @_spi(Internal) @_Concurrency.MainActor final public func openSplitManagement() async -> Swift.Bool
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) final public func showOnboardingStoriesScreen(onClose: (@_Concurrency.MainActor @Sendable () async -> Swift.Void)? = nil) async

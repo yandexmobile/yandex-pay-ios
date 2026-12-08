@@ -161,6 +161,9 @@ extension YandexQuickPay.YQuickPay {
   #if compiler(>=5.3) && $NonescapableTypes
   final public func showFaqScreen(onClose: (@_Concurrency.MainActor @Sendable () async -> Swift.Void)? = nil) async
   #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor final public func showLoginWallScreen(onClose: (@_Concurrency.MainActor @Sendable () async -> Swift.Void)? = nil) async
+  #endif
   @_Concurrency.MainActor final public func openSplitManagement() async throws
   #if compiler(>=5.3) && $NonescapableTypes
   final public func showOnboardingStoriesScreen(onClose: (@_Concurrency.MainActor @Sendable () async -> Swift.Void)? = nil) async
