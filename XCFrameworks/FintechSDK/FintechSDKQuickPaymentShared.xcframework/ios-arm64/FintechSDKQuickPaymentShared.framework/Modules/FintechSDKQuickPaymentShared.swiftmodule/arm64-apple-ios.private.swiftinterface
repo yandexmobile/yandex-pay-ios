@@ -126,6 +126,7 @@ import _SwiftConcurrencyShims
 @_spi(Internal) public struct FTCPQRConnectionSnapshot : Swift.Sendable, Swift.Equatable {
   @_spi(Internal) public let flowID: Swift.String
   @_spi(Internal) public let entryPoint: FintechSDKQuickPaymentShared.FTCPQRConnectionEntryPoint
+  @_spi(Internal) public init(entryPoint: FintechSDKQuickPaymentShared.FTCPQRConnectionEntryPoint, startedAt: Swift.UInt64 = clock_gettime_nsec_np(CLOCK_MONOTONIC))
   @_spi(Internal) public static func == (a: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot, b: FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot) -> Swift.Bool
 }
 @_spi(Internal) public enum FTCPQRConnectionStage : Swift.Sendable {
@@ -277,6 +278,13 @@ import _SwiftConcurrencyShims
     @_spi(Internal) get
   }
 }
+@_spi(Internal) public enum FTCPQRAnalyticsParams {
+  @_spi(Internal) @_Concurrency.MainActor public static func device() -> [Swift.String : Swift.String]
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public static func identifiers(uuid: Swift.String?, deviceID: Swift.String?) -> [Swift.String : Swift.String]
+  #endif
+  @_spi(Internal) @Sendable public static func typed(name: Swift.String, params: [Swift.String : Swift.String]) -> [Swift.String : any Swift.Sendable]
+}
 @_spi(Internal) extension FintechSDKQuickPaymentShared.FTCPQRConnectionEvent {
   @_spi(Internal) public var name: Swift.String {
     @_spi(Internal) get
@@ -366,6 +374,7 @@ import _SwiftConcurrencyShims
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) public init(sessionProvider: (any FintechSDKNetworkInterfaces.FTSessionProviderServing)?, resourceProvider: any FintechSDKCoreUI.FTResourceProvider, contextProvider: (any FintechSDKCoreUI.FTPresentationContextProviding)?, errorStateReloader: (any FintechSDKQuickPaymentShared.FTQPSErrorStateRegistering)? = nil)
   #endif
+  @_spi(Internal) @_Concurrency.MainActor public static func makeQuickPayPasscodeSheet(resourceProvider: any FintechSDKCoreUI.FTResourceProvider, locale: FintechSDKCoreUI.FintechLocale) -> UIKit.UIViewController
   @_spi(Internal) @_Concurrency.MainActor public func create(actions: FintechSDKBDUICore.FintechBDUIContentActions) -> UIKit.UIViewController
 }
 @_spi(Internal) @_hasMissingDesignatedInitializers @_Concurrency.MainActor @preconcurrency final public class FTQPSErrorHostingController<Content> : SwiftUI.UIHostingController<Content>, FintechSDKBDUICore.FTBDUIDocumentErrorDisplaying where Content : SwiftUICore.View {

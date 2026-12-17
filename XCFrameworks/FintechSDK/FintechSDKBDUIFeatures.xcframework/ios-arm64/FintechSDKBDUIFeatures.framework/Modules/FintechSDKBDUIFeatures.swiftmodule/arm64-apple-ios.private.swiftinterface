@@ -69,6 +69,12 @@ public protocol DevicePubkeyProviderApi {
 @_spi(Internal) public protocol FTAuthorizeActionHandling {
   @_spi(Internal) func authorize() async throws
 }
+@_spi(Internal) public protocol FTBDUIDocumentActionBinding {
+  @_spi(Internal) var requiresDocument: Swift.Bool { get }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) func bound(to source: @escaping @_Concurrency.MainActor () -> UIKit.UIViewController?) -> (handler: any FintechSDKBDUICore.FintechBDUIActionHandler, cancel: @_Concurrency.MainActor () -> Swift.Void)
+  #endif
+}
 @_spi(Internal) public protocol FTRefreshTokenHandling : Swift.Sendable {
   @_spi(Internal) func handleRefreshToken() async throws
 }
@@ -386,6 +392,8 @@ public protocol ExternalNativePayloadHandlerApi {
   #if compiler(>=5.3) && $NonescapableTypes
   func handle(name: Swift.String, payload: [Swift.String : FintechSDKCoreUtils.FTAnyCodable]?)
   #endif
+}
+@_spi(Internal) public protocol FTBDUIDocumentResponseDecoding {
 }
 @_spi(Internal) public protocol FTFlexScreenRouting : AnyObject {
   #if compiler(>=5.3) && $NonescapableTypes
@@ -737,6 +745,9 @@ public struct FintechSDKTokenizationDependencies {
   public let deviceChallengeSignatureProvider: (any FintechSDKBDUIFeatures.DeviceChallengeSignatureProviderApi)?
   #if compiler(>=5.3) && $NonescapableTypes
   public init(fontAdapter: any FintechSDKFontsInterfaces.FintechFontsAdapter, accountManager: any FintechSDKAuthInterfaces.FintechAccountManagerAdapter, networkChallengeHandlerFactory: any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandlerFactory, uid: Foundation.NSNumber?, eventReporter: (any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter)? = nil, errorReporter: (any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter)? = nil, merchantDomainProvider: (any FintechSDKNetworkInterfaces.FintechStaticMerchantDomainProvider)? = nil, devicePubkeyProvider: (any FintechSDKBDUIFeatures.DevicePubkeyProviderApi)? = nil, deviceChallengeSignatureProvider: (any FintechSDKBDUIFeatures.DeviceChallengeSignatureProviderApi)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(fontAdapter: any FintechSDKFontsInterfaces.FintechFontsAdapter, accountManager: any FintechSDKAuthInterfaces.FintechAccountManagerAdapter, networkChallengeHandlerFactory: any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandlerFactory, uid: Foundation.NSNumber?, eventReporter: (any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter)? = nil, errorReporter: (any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter)? = nil, merchantDomainProvider: (any FintechSDKNetworkInterfaces.FintechStaticMerchantDomainProvider)? = nil, devicePubkeyProvider: (any FintechSDKBDUIFeatures.DevicePubkeyProviderApi)? = nil, deviceChallengeSignatureProvider: (any FintechSDKBDUIFeatures.DeviceChallengeSignatureProviderApi)? = nil, loggingConfiguration: FintechSDKNetworkImplementation.FTNetworkLoggingConfiguration)
   #endif
   #if compiler(>=5.3) && $NonescapableTypes
   @available(*, deprecated, message: "Use init(networkChallengeHandlerFactory:) instead")

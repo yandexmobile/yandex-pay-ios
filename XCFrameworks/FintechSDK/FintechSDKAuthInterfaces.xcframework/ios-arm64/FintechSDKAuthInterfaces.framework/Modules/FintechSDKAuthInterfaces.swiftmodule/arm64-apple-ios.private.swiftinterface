@@ -206,6 +206,11 @@ extension FintechSDKAuthInterfaces.FintechAuthModel {
 public struct FintechAuthSession : Swift.Sendable {
   public let sessionToken: Swift.String
   public let expiresAt: Foundation.Date
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public var issuingOAuthDigestBytes: Foundation.Data? {
+    @_spi(Internal) get
+  }
+  #endif
   public init(sessionToken: Swift.String, expiresAt: Foundation.Date)
   @_spi(Internal) public init(sessionToken: Swift.String, expiresAt: Foundation.Date, issuedForOAuth oauth: Swift.String)
   @_spi(Internal) public func wasIssued(forOAuth oauth: Swift.String) -> Swift.Bool

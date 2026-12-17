@@ -26,6 +26,12 @@ import _SwiftConcurrencyShims
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) func reportOAuthFailed(source: FintechSDKAuthorizationScenario.FTOAuthSource, reason: Swift.String, exception: Swift.String?, durationMs: Swift.Int64?, isProcessInterrupted: Swift.Bool, savedSessionId: Swift.String?, oauthState: Swift.String?)
   #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) func reportOAuthCompleted(source: FintechSDKAuthorizationScenario.FTOAuthSource, durationMs: Swift.Int64?, isProcessInterrupted: Swift.Bool, oauthState: Swift.String?, tokenProvenance: FintechSDKAuthorizationScenario.FTOAuthTokenProvenance?, resultParams: [Swift.String : Swift.String])
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) func reportOAuthFailed(source: FintechSDKAuthorizationScenario.FTOAuthSource, reason: Swift.String, exception: Swift.String?, durationMs: Swift.Int64?, isProcessInterrupted: Swift.Bool, savedSessionId: Swift.String?, oauthState: Swift.String?, resultParams: [Swift.String : Swift.String])
+  #endif
   @_spi(Internal) func reportDoubleOAuthStarted()
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) func reportDoubleOAuthCompleted(durationMs: Swift.Int64?)
@@ -57,6 +63,14 @@ import _SwiftConcurrencyShims
 }
 @_spi(Internal) public enum FTBindRetryFailureReason {
   @_spi(Internal) public static let biometricBstGenerationFailed: Swift.String
+}
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTAuthFlowAnalyticsReporting {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public func reportOAuthCompleted(source: FintechSDKAuthorizationScenario.FTOAuthSource, durationMs: Swift.Int64?, isProcessInterrupted: Swift.Bool, oauthState: Swift.String?, tokenProvenance: FintechSDKAuthorizationScenario.FTOAuthTokenProvenance?, resultParams: [Swift.String : Swift.String])
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public func reportOAuthFailed(source: FintechSDKAuthorizationScenario.FTOAuthSource, reason: Swift.String, exception: Swift.String?, durationMs: Swift.Int64?, isProcessInterrupted: Swift.Bool, savedSessionId: Swift.String?, oauthState: Swift.String?, resultParams: [Swift.String : Swift.String])
+  #endif
 }
 @_spi(Internal) public struct FTBackendErrorDetails : Swift.Equatable, Swift.Sendable {
   @_spi(Internal) public let httpStatus: Swift.Int
@@ -120,6 +134,9 @@ import _SwiftConcurrencyShims
     @_spi(Internal) get
   }
 }
+@_spi(Internal) public protocol FTBindConflictReauthUseCase : Swift.Sendable {
+  @_spi(Internal) func connect(bindKeys: @Sendable () async throws -> Swift.Void) async throws
+}
 @_spi(Internal) public enum FTBstRecoveryRequest : Swift.Sendable {
   @_spi(Internal) case standard(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode, conflictPolicy: FintechSDKAuthorizationScenario.FTDPoPKeyBindingConflictPolicy)
   @_spi(Internal) case existingAuthorization(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode, conflictPolicy: FintechSDKAuthorizationScenario.FTDPoPKeyBindingConflictPolicy)
@@ -138,7 +155,9 @@ import _SwiftConcurrencyShims
   @_spi(Internal) func execute<Result>(signedBy key: any FintechSDKAuthInterfaces.FintechDPoPKey, for oauthToken: Swift.String, request: () async throws -> Result) async throws -> Result
 }
 @_spi(Internal) public protocol FTAuthScenarioOAuthClearAdmission : AnyObject, Swift.Sendable {
-  @_spi(Internal) @_Concurrency.MainActor func authScenarioWillClearOAuth(ifCurrentOAuth isCurrentOAuth: @_Concurrency.MainActor @Sendable () -> Swift.Bool) async -> Swift.Bool
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor func authScenarioWillClearOAuth(ifCurrentOAuth isCurrentOAuth: @_Concurrency.MainActor @Sendable () -> Swift.Bool, expectedLogoutEpoch: Swift.UInt64?) async -> Swift.Bool
+  #endif
 }
 @_spi(Internal) public protocol FTCheckHasOAuthUseCase : Swift.Sendable {
   @_spi(Internal) @_Concurrency.MainActor func execute() -> Swift.Bool
@@ -157,6 +176,15 @@ import _SwiftConcurrencyShims
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) @_Concurrency.MainActor func execute() -> Swift.String?
   #endif
+}
+@_spi(Internal) @_Concurrency.MainActor final public class FTBindConflictGate {
+  @_spi(Internal) nonisolated public init()
+  @_spi(Internal) @objc deinit
+}
+@_spi(Internal) final public class FTBindConflictReauthInteractor : FintechSDKAuthorizationScenario.FTBindConflictReauthUseCase, Swift.Sendable {
+  @_spi(Internal) public init(gate: FintechSDKAuthorizationScenario.FTBindConflictGate, scenario: any FintechSDKAuthorizationScenario.FTBindConflictReauthScenario, login: any FintechSDKAuthorizationScenario.FTOAuthProgressProviding & FintechSDKAuthorizationScenario.FTObtainOAuthUseCase, logoutEpoch: any FintechSDKAuthorizationScenario.FTExplicitLogoutEpochProviding, alert: any FintechSDKAuthorizationScenario.FTRetriableAuthErrorProcessingUseCase, analytics: any FintechSDKAuthorizationScenario.FTBindConflictReauthReporting, canPresentLogin: @escaping @_Concurrency.MainActor @Sendable () -> Swift.Bool)
+  @_spi(Internal) @_Concurrency.MainActor final public func connect(bindKeys: @Sendable () async throws -> Swift.Void) async throws
+  @_spi(Internal) @objc deinit
 }
 @_spi(Internal) final public class FTExecuteWithBoundDPoPKeyInteractor : FintechSDKAuthorizationScenario.FTExecuteWithBoundDPoPKeyUseCase, @unchecked Swift.Sendable {
   @_spi(Internal) public init(bindingUseCase: any FintechSDKAuthorizationScenario.FTBindDPoPKeyUseCase, registry: FintechSDKAuthorizationScenario.FTDPoPKeyBindingRegistry, conflictPolicy: FintechSDKAuthorizationScenario.FTDPoPKeyBindingConflictPolicy, errorReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter)
@@ -192,6 +220,22 @@ import _SwiftConcurrencyShims
   @_spi(Internal) @_Concurrency.MainActor final public func execute() -> Swift.String?
   #endif
   @_spi(Internal) @objc deinit
+}
+@_spi(Internal) public protocol FTBindConflictReauthScenario : Swift.Sendable {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor var currentOAuthToken: Swift.String? { get }
+  #endif
+  @_spi(Internal) @_Concurrency.MainActor func dropDeferredBindConflict(_ deferral: FintechSDKAuthorizationScenario.FTBindConflictDeferral, expectedLogoutEpoch: Swift.UInt64) async -> FintechSDKAuthorizationScenario.FTSessionError
+  @_spi(Internal) @_Concurrency.MainActor func clearForBindConflictReauth(_ deferral: FintechSDKAuthorizationScenario.FTBindConflictDeferral, expectedLogoutEpoch: Swift.UInt64) async throws -> Swift.Bool
+  @_spi(Internal) @_Concurrency.MainActor func finishBindConflictReauthLogout() async
+  @_spi(Internal) @_Concurrency.MainActor func endBindConflictReauth()
+}
+@_spi(Internal) public protocol FTExplicitLogoutEpochProviding : Swift.Sendable {
+  @_spi(Internal) var explicitLogoutEpoch: Swift.UInt64 { get async }
+}
+@_spi(Internal) public protocol FTOAuthProgressProviding : Swift.Sendable {
+  @_spi(Internal) var isObtainingOAuth: Swift.Bool { get async }
+  @_spi(Internal) func obtainOAuthForBindConflict(expectedLogoutEpoch: Swift.UInt64) async throws -> FintechSDKAuthInterfaces.FintechAuthModel
 }
 @_spi(Internal) public protocol FTRevokeOAuthAPIService : Swift.Sendable {
   @_spi(Internal) func revokeOAuth(oauth: Swift.String) async throws -> FintechSDKAuthorizationScenario.FTTokenRevokeOutcome
@@ -229,6 +273,9 @@ public protocol FTAuthScenario<FTSessionError> : AnyObject {
   @discardableResult
   @_Concurrency.MainActor func runPassportAuth(with presenter: UIKit.UIViewController, strategy: FintechSDKAuthInterfaces.FintechAuthorizationStrategy?, shouldCancelPendingAuthorization: Swift.Bool, performDeviceBind: Swift.Bool) async throws(Self.FTSessionError) -> FintechSDKAuthorizationScenario.FTPassportAuthResult
   #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor func runPassportAuth(with presenter: UIKit.UIViewController, strategy: FintechSDKAuthInterfaces.FintechAuthorizationStrategy?, shouldCancelPendingAuthorization: Swift.Bool, performDeviceBind: Swift.Bool, oauthResultParams: [Swift.String : Swift.String]) async throws(Self.FTSessionError) -> FintechSDKAuthorizationScenario.FTPassportAuthResult
+  #endif
   @_Concurrency.MainActor func runBstOnly(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode) async throws(Self.FTSessionError) -> FintechSDKAuthInterfaces.FintechAuthSession
   @_Concurrency.MainActor func bindBiometricKey(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode) async throws(Self.FTSessionError)
   func logout()
@@ -236,6 +283,9 @@ public protocol FTAuthScenario<FTSessionError> : AnyObject {
   func handleUserActivity(_ userActivity: Foundation.NSUserActivity) -> Swift.Bool
 }
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTAuthScenario {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor public func runPassportAuth(with presenter: UIKit.UIViewController, strategy: FintechSDKAuthInterfaces.FintechAuthorizationStrategy?, shouldCancelPendingAuthorization: Swift.Bool, performDeviceBind: Swift.Bool, oauthResultParams: [Swift.String : Swift.String]) async throws(Self.FTSessionError) -> FintechSDKAuthorizationScenario.FTPassportAuthResult
+  #endif
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) @_Concurrency.MainActor public var currentLoginAuth: FintechSDKAuthInterfaces.FintechAuthModel? {
     @_spi(Internal) get
@@ -263,6 +313,17 @@ extension FintechSDKAuthorizationScenario.FTAuthScenarioDelegate {
   public func authScenarioDidClearOAuth() async
   public func authScenarioDidChangeStateSilently(_ newState: FintechSDKAuthorizationScenario.FTAuthScenarioState<Self.FTSessionError>)
 }
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTAuthScenarioImpl : FintechSDKAuthorizationScenario.FTBindConflictReauthScenario {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor final public var currentOAuthToken: Swift.String? {
+    @_spi(Internal) get
+  }
+  #endif
+  @_spi(Internal) @_Concurrency.MainActor final public func dropDeferredBindConflict(_ deferral: FintechSDKAuthorizationScenario.FTBindConflictDeferral, expectedLogoutEpoch: Swift.UInt64) async -> FintechSDKAuthorizationScenario.FTSessionError
+  @_spi(Internal) @_Concurrency.MainActor final public func clearForBindConflictReauth(_ deferral: FintechSDKAuthorizationScenario.FTBindConflictDeferral, expectedLogoutEpoch: Swift.UInt64) async throws -> Swift.Bool
+  @_spi(Internal) @_Concurrency.MainActor final public func finishBindConflictReauthLogout() async
+  @_spi(Internal) @_Concurrency.MainActor final public func endBindConflictReauth()
+}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTAuthScenarioImpl {
   @_spi(Internal) @_Concurrency.MainActor final public func runExternalAuth(with presenter: UIKit.UIViewController, strategy: FintechSDKAuthInterfaces.FintechAuthorizationStrategy) async throws(FintechSDKAuthorizationScenario.FTSessionError) -> FintechSDKAuthInterfaces.FintechAuthModel
 }
@@ -276,7 +337,7 @@ extension FintechSDKAuthorizationScenario.FTAuthScenarioDelegate {
 @_spi(Internal) final public class FTAuthScenarioImpl : FintechSDKAuthorizationScenario.FTAuthScenario, FintechSDKAuthorizationScenario.FTBindDPoPKeyUseCase, FintechSDKAuthorizationScenario.FTAuthScenarioKeyBindingRecovery, FintechSDKAuthorizationScenario.FTBindBiometricKeyPreservingAuthUseCase, @unchecked Swift.Sendable {
   @_spi(Internal) weak final public var delegate: (any FintechSDKAuthorizationScenario.FTAuthScenarioDelegate<FintechSDKAuthorizationScenario.FTSessionError>)?
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(merchantID: Swift.String, loginService: any FintechSDKAuthInterfaces.FintechLoginService, dpopService: any FintechSDKAuthInterfaces.FintechDPoPService, obtainConfirmedBiometricKey: (@_Concurrency.MainActor @Sendable () async throws(FintechSDKAuthInterfaces.FintechCryptoKeyError) -> any FintechSDKAuthInterfaces.FintechDPoPKey)? = nil, paybackendNetworkClient: any FintechSDKNetworkInterfaces.FintechNetworkClient, frontbackendNetworkClient: any FintechSDKNetworkInterfaces.FintechNetworkClient, eventReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter, errorReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter, analyticsService: any FintechSDKAuthorizationScenario.FTAuthFlowAnalyticsReporting = FTAuthFlowAnalyticsNoOp(), bstStateStore: any FintechSDKAuthorizationScenario.FTBstStateStore, redirectTokenRegistry: any FintechSDKAuthorizationScenario.FTOAuthRedirectTokenRegistry = FTOAuthRedirectTokenRegistryImpl.shared, inFlightStore: any FintechSDKAuthorizationScenario.FTOAuthInFlightStore, sessionIDProvider: (@Sendable () -> Swift.String?)? = nil, partnerAuthStateProvider: (() -> Swift.Bool?)? = nil, loadingScreenFactory: (any FintechSDKAuthorizationScenario.FTLoadingScreenFactory)? = nil, dpopStateHolder: (any FintechSDKAuthInterfaces.FTDPoPStateHolder)? = nil, userAuthUseCase: (any FintechSDKAuthorizationScenario.FTUserAuthTokenUseCase)? = nil, logoutPolicy: FintechSDKAuthorizationScenario.FTAuthLogoutPolicy = .default, biometricSessionProvider: (any FintechSDKAuthorizationScenario.FTAuthSessionGetUseCase)? = nil, bindMigrationCandidateProvider: (@Sendable () async -> Swift.Bool)? = nil, clearOAuthOnBindConflict: (any FintechSDKAuthorizationScenario.FTClearOAuthUseCase)? = nil, clearOAuthOnExplicitLogout: (any FintechSDKAuthorizationScenario.FTClearOAuthUseCase)? = nil, clearOAuthOnAuthFailure: (any FintechSDKAuthorizationScenario.FTClearOAuthUseCase)? = nil, keyBindingRegistry: FintechSDKAuthorizationScenario.FTDPoPKeyBindingRegistry = .shared)
+  @_spi(Internal) public init(merchantID: Swift.String, loginService: any FintechSDKAuthInterfaces.FintechLoginService, dpopService: any FintechSDKAuthInterfaces.FintechDPoPService, obtainConfirmedBiometricKey: (@_Concurrency.MainActor @Sendable () async throws(FintechSDKAuthInterfaces.FintechCryptoKeyError) -> any FintechSDKAuthInterfaces.FintechDPoPKey)? = nil, paybackendNetworkClient: any FintechSDKNetworkInterfaces.FintechNetworkClient, frontbackendNetworkClient: any FintechSDKNetworkInterfaces.FintechNetworkClient, eventReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter, errorReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter, analyticsService: any FintechSDKAuthorizationScenario.FTAuthFlowAnalyticsReporting = FTAuthFlowAnalyticsNoOp(), bstStateStore: any FintechSDKAuthorizationScenario.FTBstStateStore, redirectTokenRegistry: any FintechSDKAuthorizationScenario.FTOAuthRedirectTokenRegistry = FTOAuthRedirectTokenRegistryImpl.shared, inFlightStore: any FintechSDKAuthorizationScenario.FTOAuthInFlightStore, sessionIDProvider: (@Sendable () -> Swift.String?)? = nil, partnerAuthStateProvider: (() -> Swift.Bool?)? = nil, loadingScreenFactory: (any FintechSDKAuthorizationScenario.FTLoadingScreenFactory)? = nil, dpopStateHolder: (any FintechSDKAuthInterfaces.FTDPoPStateHolder)? = nil, userAuthUseCase: (any FintechSDKAuthorizationScenario.FTUserAuthTokenUseCase)? = nil, logoutPolicy: FintechSDKAuthorizationScenario.FTAuthLogoutPolicy = .default, biometricSessionProvider: (any FintechSDKAuthorizationScenario.FTAuthSessionGetUseCase)? = nil, bindMigrationCandidateProvider: (@Sendable () async -> Swift.Bool)? = nil, clearOAuthOnBindConflict: (any FintechSDKAuthorizationScenario.FTClearOAuthUseCase)? = nil, clearOAuthOnExplicitLogout: (any FintechSDKAuthorizationScenario.FTClearOAuthUseCase)? = nil, clearOAuthOnAuthFailure: (any FintechSDKAuthorizationScenario.FTClearOAuthUseCase)? = nil, keyBindingRegistry: FintechSDKAuthorizationScenario.FTDPoPKeyBindingRegistry = .shared, bindConflictGate: FintechSDKAuthorizationScenario.FTBindConflictGate? = nil)
   #endif
   @_spi(Internal) @_Concurrency.MainActor final public var isAuthenticated: Swift.Bool {
     @_spi(Internal) get
@@ -296,6 +357,9 @@ extension FintechSDKAuthorizationScenario.FTAuthScenarioDelegate {
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) @discardableResult
   @_Concurrency.MainActor final public func runPassportAuth(with presenter: UIKit.UIViewController, strategy strategyOverride: FintechSDKAuthInterfaces.FintechAuthorizationStrategy? = nil, shouldCancelPendingAuthorization: Swift.Bool = true, performDeviceBind: Swift.Bool) async throws(FintechSDKAuthorizationScenario.FTSessionError) -> FintechSDKAuthorizationScenario.FTPassportAuthResult
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor final public func runPassportAuth(with presenter: UIKit.UIViewController, strategy strategyOverride: FintechSDKAuthInterfaces.FintechAuthorizationStrategy?, shouldCancelPendingAuthorization: Swift.Bool, performDeviceBind: Swift.Bool, oauthResultParams: [Swift.String : Swift.String]) async throws(FintechSDKAuthorizationScenario.FTSessionError) -> FintechSDKAuthorizationScenario.FTPassportAuthResult
   #endif
   @_spi(Internal) @_Concurrency.MainActor final public func runBstOnly(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode) async throws(FintechSDKAuthorizationScenario.FTSessionError) -> FintechSDKAuthInterfaces.FintechAuthSession
   #if compiler(>=5.3) && $NonescapableTypes
@@ -462,6 +526,12 @@ public enum FTAuthSessionAcquisitionMode : Swift.Sendable, Swift.Hashable {
   @_spi(Internal) case networkError(FintechSDKNetworkInterfaces.NetworkClientError)
   @_spi(Internal) case concurrencyError(underlying: (any Swift.Error)?)
   @_spi(Internal) case noOAuth
+  @_spi(Internal) case bindConflictDeferred(FintechSDKAuthorizationScenario.FTBindConflictDeferral)
+}
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTSessionError : Foundation.CustomNSError {
+  @_spi(Internal) public var errorCode: Swift.Int {
+    @_spi(Internal) get
+  }
 }
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTSessionError {
   @_spi(Internal) public var needToLogout: Swift.Bool {
@@ -486,6 +556,37 @@ public enum FTAuthSessionAcquisitionMode : Swift.Sendable, Swift.Hashable {
   @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
   @_spi(Internal) public var hashValue: Swift.Int {
     @_spi(Internal) get
+  }
+}
+@_spi(Internal) public enum FTBindConflictReauthReason {
+  @_spi(Internal) public enum FTFailed : Swift.String, Swift.Sendable {
+    @_spi(Internal) case connectFailed
+    @_spi(Internal) case explicitLogout
+    @_spi(Internal) case oauthCancelled
+    @_spi(Internal) case oauthFailed
+    @_spi(Internal) case repeatedConflict
+    @_spi(Internal) case sameToken
+    @_spi(Internal) case scopeCancelled
+    @_spi(Internal) case unknown
+    #if compiler(>=5.3) && $NonescapableTypes
+    @_spi(Internal) public init?(rawValue: Swift.String)
+    #endif
+    @_spi(Internal) public typealias RawValue = Swift.String
+    @_spi(Internal) public var rawValue: Swift.String {
+      @_spi(Internal) get
+    }
+  }
+  @_spi(Internal) public enum FTSkipped : Swift.String, Swift.Sendable {
+    @_spi(Internal) case concurrentBind
+    @_spi(Internal) case noForegroundActivity
+    @_spi(Internal) case tokenNotCurrent
+    #if compiler(>=5.3) && $NonescapableTypes
+    @_spi(Internal) public init?(rawValue: Swift.String)
+    #endif
+    @_spi(Internal) public typealias RawValue = Swift.String
+    @_spi(Internal) public var rawValue: Swift.String {
+      @_spi(Internal) get
+    }
   }
 }
 @_spi(Internal) public enum FTCurrentAuth : Swift.Hashable, Swift.Sendable {
@@ -543,6 +644,7 @@ public enum FTAuthSessionAcquisitionMode : Swift.Sendable, Swift.Hashable {
   @_spi(Internal) case explicitLogout
   @_spi(Internal) case externalLogout
   @_spi(Internal) case tokenConflict409
+  @_spi(Internal) case tokenConflict409Reauth
   @_spi(Internal) case unauthorized
   @_spi(Internal) case unauthorizedOnBind
   @_spi(Internal) case unauthorizedOnGenerate
@@ -657,6 +759,7 @@ public enum FTAuthSessionAcquisitionMode : Swift.Sendable, Swift.Hashable {
 }
 @_spi(Internal) public enum FlushReason {
   @_spi(Internal) public static let tokenConflict409: Swift.String
+  @_spi(Internal) public static let tokenConflict409Reauth: Swift.String
   @_spi(Internal) public static let unauthorized: Swift.String
   @_spi(Internal) public static let unauthorizedOnBind: Swift.String
   @_spi(Internal) public static let unauthorizedOnGenerate: Swift.String
@@ -717,12 +820,27 @@ public enum FTAuthSessionAcquisitionMode : Swift.Sendable, Swift.Hashable {
 @_spi(Internal) public protocol FTRetriableAuthErrorProcessingUseCase : Swift.Sendable {
   @_spi(Internal) func processError(_ error: FintechSDKAuthorizationScenario.FTSessionError) async
 }
+@_spi(Internal) public enum FTPendingLoginPolicy : Swift.Sendable {
+  @_spi(Internal) case share
+  @_spi(Internal) case restartActiveLogin
+  @_spi(Internal) case replaceIncludingPreparation
+  @_spi(Internal) public static func == (a: FintechSDKAuthorizationScenario.FTPendingLoginPolicy, b: FintechSDKAuthorizationScenario.FTPendingLoginPolicy) -> Swift.Bool
+  @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+  @_spi(Internal) public var hashValue: Swift.Int {
+    @_spi(Internal) get
+  }
+}
 @_spi(Internal) public protocol FTObtainOAuthAndBstUseCase : Swift.Sendable {
-  @_spi(Internal) func obtainOAuthAndBst(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode, cancelPending: Swift.Bool) async throws -> FintechSDKAuthorizationScenario.FTAuthResult
+  @_spi(Internal) func obtainOAuthAndBst(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode, pendingLoginPolicy: FintechSDKAuthorizationScenario.FTPendingLoginPolicy, oauthResultParams: [Swift.String : Swift.String]) async throws -> FintechSDKAuthorizationScenario.FTAuthResult
+  @_spi(Internal) func obtainOAuthAndBst(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode, pendingLoginPolicy: FintechSDKAuthorizationScenario.FTPendingLoginPolicy) async throws -> FintechSDKAuthorizationScenario.FTAuthResult
   @_spi(Internal) func obtainOAuthAndBst(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode, cancelPending: Swift.Bool, keyBindingRecoveryConflictPolicy: FintechSDKAuthorizationScenario.FTDPoPKeyBindingConflictPolicy) async throws -> FintechSDKAuthorizationScenario.FTAuthResult
 }
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTObtainOAuthAndBstUseCase {
+  @_spi(Internal) public func obtainOAuthAndBst(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode, pendingLoginPolicy: FintechSDKAuthorizationScenario.FTPendingLoginPolicy, oauthResultParams: [Swift.String : Swift.String]) async throws -> FintechSDKAuthorizationScenario.FTAuthResult
   @_spi(Internal) public func obtainOAuthAndBst(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode, cancelPending: Swift.Bool, keyBindingRecoveryConflictPolicy: FintechSDKAuthorizationScenario.FTDPoPKeyBindingConflictPolicy) async throws -> FintechSDKAuthorizationScenario.FTAuthResult
+}
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTObtainOAuthAndBstUseCase {
+  @_spi(Internal) public func obtainOAuthAndBst(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode, cancelPending: Swift.Bool) async throws -> FintechSDKAuthorizationScenario.FTAuthResult
 }
 @_spi(Internal) public protocol FTRefreshBstUseCase : Swift.Sendable {
   @_spi(Internal) func refreshBst(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode, cancelPending: Swift.Bool) async throws -> FintechSDKAuthInterfaces.FintechAuthSession
@@ -855,6 +973,9 @@ public enum FTAuthSessionAcquisitionMode : Swift.Sendable, Swift.Hashable {
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTAuthAccountNetworkAuthManagerImpl : FintechSDKAuthorizationScenario.FTInvalidateOAuthCacheUseCase {
 }
 @_spi(Internal) public actor FTAuthFlowInteractor {
+  @_spi(Internal) nonisolated public var explicitLogoutEpoch: Swift.UInt64 {
+    @_spi(Internal) get
+  }
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) public init(presenterViewController: UIKit.UIViewController?, clearAuthData: any FintechSDKAuthorizationScenario.FTInvalidateOAuthCacheUseCase, sessionDataInteractions: any FintechSDKAuthorizationScenario.FTAuthSessionStore, biometricSessionDataInteractions: (any FintechSDKAuthorizationScenario.FTAuthSessionGetUseCase & FintechSDKAuthorizationScenario.FTAuthSessionSetUseCase)? = nil, handleRetriableAuthUseCase: any FintechSDKAuthorizationScenario.FTRetriableAuthErrorProcessingUseCase, authScenario: any FintechSDKAuthorizationScenario.FTAuthScenario<FintechSDKAuthorizationScenario.FTSessionError>, analyticsService: any FintechSDKAuthorizationScenario.FTAuthFlowAnalyticsReporting, bstStateStore: any FintechSDKAuthorizationScenario.FTBstStateStore = FTBstStateStoreImpl.shared, authStateNotifiable: (any FintechSDKAuthorizationScenario.FTAuthScenarioStateObserving)? = nil, logoutPolicy: FintechSDKAuthorizationScenario.FTAuthLogoutPolicy = .default, explicitLogout: (any FintechSDKAuthorizationScenario.FTLogoutPassportAuthUseCase)? = nil)
   #endif
@@ -875,9 +996,19 @@ public enum FTAuthSessionAcquisitionMode : Swift.Sendable, Swift.Hashable {
   @_spi(Internal) public func logout() async throws
   @_spi(Internal) public func logout(initiator: FintechSDKAuthorizationScenario.FTOAuthClearInitiator) async throws
 }
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTAuthFlowInteractor : FintechSDKAuthorizationScenario.FTExplicitLogoutEpochProviding {
+}
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTAuthFlowInteractor : FintechSDKAuthorizationScenario.FTOAuthProgressProviding {
+  @_spi(Internal) public var isObtainingOAuth: Swift.Bool {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public func obtainOAuthForBindConflict(expectedLogoutEpoch: Swift.UInt64) async throws -> FintechSDKAuthInterfaces.FintechAuthModel
+}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTAuthFlowInteractor : FintechSDKAuthorizationScenario.FTAuthScenarioDelegate, FintechSDKAuthorizationScenario.FTAuthScenarioOAuthClearAdmission {
   @_spi(Internal) public func authScenarioWillClearOAuth() async
-  @_spi(Internal) @_Concurrency.MainActor public func authScenarioWillClearOAuth(ifCurrentOAuth isCurrentOAuth: @_Concurrency.MainActor @Sendable () -> Swift.Bool) async -> Swift.Bool
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor public func authScenarioWillClearOAuth(ifCurrentOAuth isCurrentOAuth: @_Concurrency.MainActor @Sendable () -> Swift.Bool, expectedLogoutEpoch: Swift.UInt64?) async -> Swift.Bool
+  #endif
   @_spi(Internal) public func authScenarioDidClearOAuth() async
   @_spi(Internal) nonisolated public func authScenarioDidChangeState(_ newState: FintechSDKAuthorizationScenario.FTAuthScenarioState<FintechSDKAuthorizationScenario.FTSessionError>)
   @_spi(Internal) nonisolated public func authScenarioDidChangeStateSilently(_ newState: FintechSDKAuthorizationScenario.FTAuthScenarioState<FintechSDKAuthorizationScenario.FTSessionError>)
@@ -905,7 +1036,8 @@ public enum FTAuthSessionAcquisitionMode : Swift.Sendable, Swift.Hashable {
   @_spi(Internal) public func execute(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode, cancelPending: Swift.Bool) async throws -> FintechSDKAuthInterfaces.FintechAuthSession
 }
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTAuthFlowInteractor : FintechSDKAuthorizationScenario.FTObtainOAuthAndBstUseCase {
-  @_spi(Internal) public func obtainOAuthAndBst(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode, cancelPending: Swift.Bool) async throws -> FintechSDKAuthorizationScenario.FTAuthResult
+  @_spi(Internal) public func obtainOAuthAndBst(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode, pendingLoginPolicy: FintechSDKAuthorizationScenario.FTPendingLoginPolicy) async throws -> FintechSDKAuthorizationScenario.FTAuthResult
+  @_spi(Internal) public func obtainOAuthAndBst(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode, pendingLoginPolicy: FintechSDKAuthorizationScenario.FTPendingLoginPolicy, oauthResultParams: [Swift.String : Swift.String]) async throws -> FintechSDKAuthorizationScenario.FTAuthResult
   @_spi(Internal) public func obtainOAuthAndBst(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode, cancelPending: Swift.Bool, keyBindingRecoveryConflictPolicy: FintechSDKAuthorizationScenario.FTDPoPKeyBindingConflictPolicy) async throws -> FintechSDKAuthorizationScenario.FTAuthResult
 }
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTAuthFlowInteractor : FintechSDKAuthorizationScenario.FTRefreshBstUseCase {
@@ -1050,12 +1182,28 @@ public enum FTAuthSessionAcquisitionMode : Swift.Sendable, Swift.Hashable {
 @_spi(Internal) public protocol FTMerchAuthConfigAPIService : Swift.Sendable {
   @_spi(Internal) func loadMerchAuthConfigState() async -> FintechSDKAuthorizationScenario.FTMerchAuthConfigLoad
 }
+@_spi(Internal) public protocol FTBindConflictReauthReporting : Swift.Sendable {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) func reportBindConflictReauthStarted(keyType: FintechSDKAuthInterfaces.PublicKeyType, backendError: FintechSDKAuthorizationScenario.FTBackendErrorDetails?)
+  #endif
+  @_spi(Internal) func reportBindConflictReauthCompleted(keyType: FintechSDKAuthInterfaces.PublicKeyType)
+  @_spi(Internal) func reportBindConflictReauthFailed(keyType: FintechSDKAuthInterfaces.PublicKeyType, reason: FintechSDKAuthorizationScenario.FTBindConflictReauthReason.FTFailed)
+  @_spi(Internal) func reportBindConflictReauthSkipped(keyType: FintechSDKAuthInterfaces.PublicKeyType, reason: FintechSDKAuthorizationScenario.FTBindConflictReauthReason.FTSkipped)
+}
 @_spi(Internal) public protocol FTOAuthClearReporting : Swift.Sendable {
   @_spi(Internal) func reportOAuthClearStarted(context: FintechSDKAuthorizationScenario.FTOAuthClearContext, isOAuthPresentBefore: Swift.Bool)
   @_spi(Internal) func reportOAuthClearCompleted(context: FintechSDKAuthorizationScenario.FTOAuthClearContext, result: FintechSDKAuthorizationScenario.FTOAuthClearResult)
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) func reportOAuthClearFailed(context: FintechSDKAuthorizationScenario.FTOAuthClearContext, error: any Swift.Error, failureStage: FintechSDKAuthorizationScenario.FTOAuthClearFailureStage?)
   #endif
+}
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTAuthFlowAnalyticsImpl : FintechSDKAuthorizationScenario.FTBindConflictReauthReporting {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) final public func reportBindConflictReauthStarted(keyType: FintechSDKAuthInterfaces.PublicKeyType, backendError: FintechSDKAuthorizationScenario.FTBackendErrorDetails?)
+  #endif
+  @_spi(Internal) final public func reportBindConflictReauthCompleted(keyType: FintechSDKAuthInterfaces.PublicKeyType)
+  @_spi(Internal) final public func reportBindConflictReauthFailed(keyType: FintechSDKAuthInterfaces.PublicKeyType, reason: FintechSDKAuthorizationScenario.FTBindConflictReauthReason.FTFailed)
+  @_spi(Internal) final public func reportBindConflictReauthSkipped(keyType: FintechSDKAuthInterfaces.PublicKeyType, reason: FintechSDKAuthorizationScenario.FTBindConflictReauthReason.FTSkipped)
 }
 @_spi(Internal) final public class FTAuthFlowAnalyticsImpl : FintechSDKAuthorizationScenario.FTAuthFlowAnalyticsReporting, FintechSDKAuthorizationScenario.FTOAuthClearReporting, @unchecked Swift.Sendable {
   #if compiler(>=5.3) && $NonescapableTypes
@@ -1068,7 +1216,13 @@ public enum FTAuthSessionAcquisitionMode : Swift.Sendable, Swift.Hashable {
   @_spi(Internal) final public func reportOAuthCompleted(source: FintechSDKAuthorizationScenario.FTOAuthSource, durationMs: Swift.Int64?, isProcessInterrupted: Swift.Bool, oauthState: Swift.String?, tokenProvenance: FintechSDKAuthorizationScenario.FTOAuthTokenProvenance?)
   #endif
   #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) final public func reportOAuthCompleted(source: FintechSDKAuthorizationScenario.FTOAuthSource, durationMs: Swift.Int64?, isProcessInterrupted: Swift.Bool, oauthState: Swift.String?, tokenProvenance: FintechSDKAuthorizationScenario.FTOAuthTokenProvenance?, resultParams: [Swift.String : Swift.String])
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) final public func reportOAuthFailed(source: FintechSDKAuthorizationScenario.FTOAuthSource, reason: Swift.String, exception: Swift.String?, durationMs: Swift.Int64?, isProcessInterrupted: Swift.Bool, savedSessionId: Swift.String?, oauthState: Swift.String?)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) final public func reportOAuthFailed(source: FintechSDKAuthorizationScenario.FTOAuthSource, reason: Swift.String, exception: Swift.String?, durationMs: Swift.Int64?, isProcessInterrupted: Swift.Bool, savedSessionId: Swift.String?, oauthState: Swift.String?, resultParams: [Swift.String : Swift.String])
   #endif
   @_spi(Internal) final public func reportDoubleOAuthStarted()
   #if compiler(>=5.3) && $NonescapableTypes
@@ -1085,7 +1239,7 @@ public enum FTAuthSessionAcquisitionMode : Swift.Sendable, Swift.Hashable {
   @_spi(Internal) final public func reportBstFailed(bstKind: FintechSDKAuthorizationScenario.FTBstKind, reason: Swift.String, exception: Swift.String?, durationMs: Swift.Int64?, triggerStage: FintechSDKAuthorizationScenario.BstStep, backendError: FintechSDKAuthorizationScenario.FTBackendErrorDetails?, tokenProvenance: FintechSDKAuthorizationScenario.FTOAuthTokenProvenance)
   #endif
   @_spi(Internal) final public func reportOAuthFlush(reason: Swift.String)
-  @_spi(Internal) final public func reportBstFlush(reason: Swift.String)
+  @_spi(Internal) final public func reportBstFlush(reason _: Swift.String)
   @_spi(Internal) final public func reportOAuthClearStarted(context: FintechSDKAuthorizationScenario.FTOAuthClearContext, isOAuthPresentBefore: Swift.Bool)
   @_spi(Internal) final public func reportOAuthClearCompleted(context: FintechSDKAuthorizationScenario.FTOAuthClearContext, result: FintechSDKAuthorizationScenario.FTOAuthClearResult)
   #if compiler(>=5.3) && $NonescapableTypes
@@ -1099,9 +1253,33 @@ public enum FTAuthSessionAcquisitionMode : Swift.Sendable, Swift.Hashable {
   #endif
   @_spi(Internal) @objc deinit
 }
+@_spi(Internal) public struct FTBindConflictDeferral : Swift.Error, Swift.Sendable, Swift.CustomStringConvertible {
+  @_spi(Internal) public let attemptID: Foundation.UUID
+  @_spi(Internal) public let keyType: FintechSDKAuthInterfaces.PublicKeyType
+  @_spi(Internal) public let backendError: FintechSDKAuthorizationScenario.FTBackendErrorDetails?
+  @_spi(Internal) public var description: Swift.String {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public var conflict: FintechSDKAuthorizationScenario.FTSessionError {
+    @_spi(Internal) get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public func isRejected(oauth: Swift.String?) -> Swift.Bool
+  #endif
+}
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTSessionError {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public var deferredBindConflict: FintechSDKAuthorizationScenario.FTBindConflictDeferral? {
+    @_spi(Internal) get
+  }
+  #endif
+}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTOAuthClearRequest {
   @_spi(Internal) public static func explicitLogout(initiator: FintechSDKAuthorizationScenario.FTOAuthClearInitiator) -> FintechSDKAuthorizationScenario.FTOAuthClearRequest
   @_spi(Internal) public static func externalLogout(initiator: FintechSDKAuthorizationScenario.FTOAuthClearInitiator) -> FintechSDKAuthorizationScenario.FTOAuthClearRequest
+  @_spi(Internal) public static var bindConflictReauth: FintechSDKAuthorizationScenario.FTOAuthClearRequest {
+    @_spi(Internal) get
+  }
   @_spi(Internal) public static func authFailure(_ sessionError: FintechSDKAuthorizationScenario.FTSessionError) -> FintechSDKAuthorizationScenario.FTOAuthClearRequest
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) public static func authFailure(_ sessionError: FintechSDKAuthorizationScenario.FTSessionError, backendError: FintechSDKAuthorizationScenario.FTBackendErrorDetails?) -> FintechSDKAuthorizationScenario.FTOAuthClearRequest
@@ -1162,10 +1340,17 @@ public enum FTAuthSessionAcquisitionMode : Swift.Sendable, Swift.Hashable {
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTOAuthTokenSource : Swift.Equatable {}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTOAuthTokenSource : Swift.Hashable {}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTOAuthTokenSource : Swift.RawRepresentable {}
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTBindConflictGate : Swift.Sendable {}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.BstStep : Swift.Equatable {}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.BstStep : Swift.Hashable {}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.BstStep : Swift.RawRepresentable {}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTTokenRevokeOutcome : Swift.Hashable {}
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTBindConflictReauthReason.FTFailed : Swift.Equatable {}
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTBindConflictReauthReason.FTFailed : Swift.Hashable {}
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTBindConflictReauthReason.FTFailed : Swift.RawRepresentable {}
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTBindConflictReauthReason.FTSkipped : Swift.Equatable {}
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTBindConflictReauthReason.FTSkipped : Swift.Hashable {}
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTBindConflictReauthReason.FTSkipped : Swift.RawRepresentable {}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTMerchAuthConfigFailure : Swift.Hashable {}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTOAuthClearInitiator : Swift.Equatable {}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTOAuthClearInitiator : Swift.Hashable {}
@@ -1179,6 +1364,8 @@ public enum FTAuthSessionAcquisitionMode : Swift.Sendable, Swift.Hashable {
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTOAuthClearFailureStage : Swift.Equatable {}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTOAuthClearFailureStage : Swift.Hashable {}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTOAuthClearFailureStage : Swift.RawRepresentable {}
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTPendingLoginPolicy : Swift.Equatable {}
+@_spi(Internal) extension FintechSDKAuthorizationScenario.FTPendingLoginPolicy : Swift.Hashable {}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTPassportAuthFlowError : Swift.Equatable {}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTPassportAuthFlowError : Swift.Hashable {}
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTUserAuthTokenError : Swift.Equatable {}

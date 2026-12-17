@@ -30,7 +30,10 @@
         "name": "FintechSDKNetworkInterfaces",
         "printedName": "FintechSDKNetworkInterfaces",
         "declKind": "Import",
-        "moduleName": "FintechSDKNetworkImplementation"
+        "moduleName": "FintechSDKNetworkImplementation",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
       },
       {
         "kind": "TypeDecl",
@@ -153,7 +156,137 @@
             "mangledName": "$s31FintechSDKNetworkImplementation31DiehardNetworkClientFactoryImplC3uid14accountManager23networkChallengeHandler9observers13eventReporter05errorQ022merchantDomainProviderACSo8NSNumberCSg_0A17SDKAuthInterfaces0a7AccountK7Adapter_p0abX00aemN0_pSgSayAP0aE13EventObserver_pGSg0a12SDKAnalyticsX00a14AnalyticsEventQ0_pSgAV0a14AnalyticsErrorQ0_pSgAP0a14StaticMerchanttU0_pSgtcfc",
             "moduleName": "FintechSDKNetworkImplementation",
             "declAttributes": [
+              "Convenience",
               "AccessControl"
+            ],
+            "init_kind": "Convenience"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(uid:accountManager:networkChallengeHandler:observers:eventReporter:errorReporter:merchantDomainProvider:loggingConfiguration:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DiehardNetworkClientFactoryImpl",
+                "printedName": "FintechSDKNetworkImplementation.DiehardNetworkClientFactoryImpl",
+                "usr": "s:31FintechSDKNetworkImplementation31DiehardNetworkClientFactoryImplC"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Foundation.NSNumber?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "NSNumber",
+                    "printedName": "Foundation.NSNumber",
+                    "usr": "c:objc(cs)NSNumber"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FintechAccountManagerAdapter",
+                "printedName": "any FintechSDKAuthInterfaces.FintechAccountManagerAdapter",
+                "usr": "s:24FintechSDKAuthInterfaces0A21AccountManagerAdapterP"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler)?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FintechNetworkChallengeHandler",
+                    "printedName": "any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler",
+                    "usr": "s:27FintechSDKNetworkInterfaces0A23NetworkChallengeHandlerP"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "[any FintechSDKNetworkInterfaces.FintechNetworkEventObserver]?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Array",
+                    "printedName": "[any FintechSDKNetworkInterfaces.FintechNetworkEventObserver]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "FintechNetworkEventObserver",
+                        "printedName": "any FintechSDKNetworkInterfaces.FintechNetworkEventObserver",
+                        "usr": "s:27FintechSDKNetworkInterfaces0A20NetworkEventObserverP"
+                      }
+                    ],
+                    "usr": "s:Sa"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter)?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FintechAnalyticsEventReporter",
+                    "printedName": "any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter",
+                    "usr": "s:29FintechSDKAnalyticsInterfaces0A22AnalyticsEventReporterP"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter)?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FintechAnalyticsErrorReporter",
+                    "printedName": "any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter",
+                    "usr": "s:29FintechSDKAnalyticsInterfaces0A22AnalyticsErrorReporterP"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "(any FintechSDKNetworkInterfaces.FintechStaticMerchantDomainProvider)?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FintechStaticMerchantDomainProvider",
+                    "printedName": "any FintechSDKNetworkInterfaces.FintechStaticMerchantDomainProvider",
+                    "usr": "s:27FintechSDKNetworkInterfaces0A28StaticMerchantDomainProviderP"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTNetworkLoggingConfiguration",
+                "printedName": "FintechSDKNetworkImplementation.FTNetworkLoggingConfiguration",
+                "usr": "s:31FintechSDKNetworkImplementation29FTNetworkLoggingConfigurationV"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:31FintechSDKNetworkImplementation31DiehardNetworkClientFactoryImplC3uid14accountManager23networkChallengeHandler9observers13eventReporter05errorQ022merchantDomainProvider20loggingConfigurationACSo8NSNumberCSg_0A17SDKAuthInterfaces0a7AccountK7Adapter_p0abZ00aemN0_pSgSayAQ0aE13EventObserver_pGSg0a12SDKAnalyticsZ00a14AnalyticsEventQ0_pSgAW0a14AnalyticsErrorQ0_pSgAQ0a14StaticMerchanttU0_pSgAA016FTNetworkLoggingW0Vtcfc",
+            "mangledName": "$s31FintechSDKNetworkImplementation31DiehardNetworkClientFactoryImplC3uid14accountManager23networkChallengeHandler9observers13eventReporter05errorQ022merchantDomainProvider20loggingConfigurationACSo8NSNumberCSg_0A17SDKAuthInterfaces0a7AccountK7Adapter_p0abZ00aemN0_pSgSayAQ0aE13EventObserver_pGSg0a12SDKAnalyticsZ00a14AnalyticsEventQ0_pSgAW0a14AnalyticsErrorQ0_pSgAQ0a14StaticMerchanttU0_pSgAA016FTNetworkLoggingW0Vtcfc",
+            "moduleName": "FintechSDKNetworkImplementation",
+            "declAttributes": [
+              "AccessControl",
+              "SPIAccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
             ],
             "init_kind": "Designated"
           },
@@ -1040,6 +1173,59 @@
           },
           {
             "kind": "Var",
+            "name": "paySessionId",
+            "printedName": "paySessionId",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:31FintechSDKNetworkImplementation17FTHeaderConstantsO12paySessionIdSSvpZ",
+            "mangledName": "$s31FintechSDKNetworkImplementation17FTHeaderConstantsO12paySessionIdSSvpZ",
+            "moduleName": "FintechSDKNetworkImplementation",
+            "static": true,
+            "declAttributes": [
+              "HasInitialValue",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:31FintechSDKNetworkImplementation17FTHeaderConstantsO12paySessionIdSSvgZ",
+                "mangledName": "$s31FintechSDKNetworkImplementation17FTHeaderConstantsO12paySessionIdSSvgZ",
+                "moduleName": "FintechSDKNetworkImplementation",
+                "static": true,
+                "implicit": true,
+                "spi_group_names": [
+                  "Internal"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
+            "kind": "Var",
             "name": "platformWrapper",
             "printedName": "platformWrapper",
             "children": [
@@ -1657,7 +1843,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(cacheConfiguration:configuration:networkChallengeHandler:headerSanitizers:)",
+            "printedName": "init(cacheConfiguration:configuration:networkChallengeHandler:headerSanitizers:loggingConfiguration:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -1705,11 +1891,18 @@
                 ],
                 "hasDefaultArg": true,
                 "usr": "s:Sa"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTNetworkLoggingConfiguration",
+                "printedName": "FintechSDKNetworkImplementation.FTNetworkLoggingConfiguration",
+                "hasDefaultArg": true,
+                "usr": "s:31FintechSDKNetworkImplementation29FTNetworkLoggingConfigurationV"
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:31FintechSDKNetworkImplementation23FTNetworkResourceLoaderC18cacheConfiguration13configuration23networkChallengeHandler16headerSanitizersAcA0de5CacheH0V_So012NSURLSessionH0C0aB10Interfaces0a7NetworkkL0_pSgSayAL21FTHTTPHeaderSanitizer_pGtcfc",
-            "mangledName": "$s31FintechSDKNetworkImplementation23FTNetworkResourceLoaderC18cacheConfiguration13configuration23networkChallengeHandler16headerSanitizersAcA0de5CacheH0V_So012NSURLSessionH0C0aB10Interfaces0a7NetworkkL0_pSgSayAL21FTHTTPHeaderSanitizer_pGtcfc",
+            "usr": "s:31FintechSDKNetworkImplementation23FTNetworkResourceLoaderC18cacheConfiguration13configuration23networkChallengeHandler16headerSanitizers07loggingH0AcA0de5CacheH0V_So012NSURLSessionH0C0aB10Interfaces0a7NetworkkL0_pSgSayAM21FTHTTPHeaderSanitizer_pGAA0d7LoggingH0Vtcfc",
+            "mangledName": "$s31FintechSDKNetworkImplementation23FTNetworkResourceLoaderC18cacheConfiguration13configuration23networkChallengeHandler16headerSanitizers07loggingH0AcA0de5CacheH0V_So012NSURLSessionH0C0aB10Interfaces0a7NetworkkL0_pSgSayAM21FTHTTPHeaderSanitizer_pGAA0d7LoggingH0Vtcfc",
             "moduleName": "FintechSDKNetworkImplementation",
             "declAttributes": [
               "AccessControl"
@@ -2668,7 +2861,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(environment:urlProvider:sessionProvider:additionalRequestMiddlewares:additionalResponseMiddlewares:authorizationProvider:networkChallengeHandler:serverClock:)",
+            "printedName": "init(environment:urlProvider:sessionProvider:additionalRequestMiddlewares:additionalResponseMiddlewares:authorizationProvider:networkChallengeHandler:serverClock:flow:observer:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -2775,11 +2968,41 @@
                 "name": "FTServerClock",
                 "printedName": "any FintechSDKAuthInterfaces.FTServerClock",
                 "usr": "s:24FintechSDKAuthInterfaces13FTServerClockP"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FintechSDKCoreUtils.FTLogConstants.Flow?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Flow",
+                    "printedName": "FintechSDKCoreUtils.FTLogConstants.Flow",
+                    "usr": "s:19FintechSDKCoreUtils14FTLogConstantsO4FlowV"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FintechSDKCoreUtils.FTDebugLogsObserver?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FTDebugLogsObserver",
+                    "printedName": "FintechSDKCoreUtils.FTDebugLogsObserver",
+                    "usr": "s:19FintechSDKCoreUtils19FTDebugLogsObserverC"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:31FintechSDKNetworkImplementation22FTPayBackendAPIFactoryV11environment11urlProvider07sessionI028additionalRequestMiddlewares0k8ResponseM0013authorizationI023networkChallengeHandler11serverClockAC0A15SDKCommonEntity0A14SDKEnvironmentO_AA0de3UrlI0_pSg0aB10Interfaces09FTSessionI7Serving_pSgSayAQ0a7NetworkL10Middleware_pGSayAQ0a7NetworkN10Middleware_pGAQ24FTAuthorizationProviding_pSgAQ0a7NetworkqR0_pSg0a7SDKAuthY008FTServerT0_ptcfc",
-            "mangledName": "$s31FintechSDKNetworkImplementation22FTPayBackendAPIFactoryV11environment11urlProvider07sessionI028additionalRequestMiddlewares0k8ResponseM0013authorizationI023networkChallengeHandler11serverClockAC0A15SDKCommonEntity0A14SDKEnvironmentO_AA0de3UrlI0_pSg0aB10Interfaces09FTSessionI7Serving_pSgSayAQ0a7NetworkL10Middleware_pGSayAQ0a7NetworkN10Middleware_pGAQ24FTAuthorizationProviding_pSgAQ0a7NetworkqR0_pSg0a7SDKAuthY008FTServerT0_ptcfc",
+            "usr": "s:31FintechSDKNetworkImplementation22FTPayBackendAPIFactoryV11environment11urlProvider07sessionI028additionalRequestMiddlewares0k8ResponseM0013authorizationI023networkChallengeHandler11serverClock4flow8observerAC0A15SDKCommonEntity0A14SDKEnvironmentO_AA0de3UrlI0_pSg0aB10Interfaces09FTSessionI7Serving_pSgSayAS0a7NetworkL10Middleware_pGSayAS0a7NetworkN10Middleware_pGAS24FTAuthorizationProviding_pSgAS0a7NetworkqR0_pSg0A17SDKAuthInterfaces08FTServerT0_p0A12SDKCoreUtils14FTLogConstantsO4FlowVSgA4_19FTDebugLogsObserverCSgtcfc",
+            "mangledName": "$s31FintechSDKNetworkImplementation22FTPayBackendAPIFactoryV11environment11urlProvider07sessionI028additionalRequestMiddlewares0k8ResponseM0013authorizationI023networkChallengeHandler11serverClock4flow8observerAC0A15SDKCommonEntity0A14SDKEnvironmentO_AA0de3UrlI0_pSg0aB10Interfaces09FTSessionI7Serving_pSgSayAS0a7NetworkL10Middleware_pGSayAS0a7NetworkN10Middleware_pGAS24FTAuthorizationProviding_pSgAS0a7NetworkqR0_pSg0A17SDKAuthInterfaces08FTServerT0_p0A12SDKCoreUtils14FTLogConstantsO4FlowVSgA4_19FTDebugLogsObserverCSgtcfc",
             "moduleName": "FintechSDKNetworkImplementation",
             "declAttributes": [
               "AccessControl"
@@ -2908,7 +3131,10 @@
         "name": "FintechSDKNetworkInterfaces",
         "printedName": "FintechSDKNetworkInterfaces",
         "declKind": "Import",
-        "moduleName": "FintechSDKNetworkImplementation"
+        "moduleName": "FintechSDKNetworkImplementation",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
       },
       {
         "kind": "Import",
@@ -2928,7 +3154,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(environment:sessionService:urlProvider:userAgentProvider:networkChallengeHandler:)",
+            "printedName": "init(environment:sessionService:urlProvider:userAgentProvider:networkChallengeHandler:observer:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -2991,11 +3217,26 @@
                   }
                 ],
                 "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FintechSDKCoreUtils.FTDebugLogsObserver?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FTDebugLogsObserver",
+                    "printedName": "FintechSDKCoreUtils.FTDebugLogsObserver",
+                    "usr": "s:19FintechSDKCoreUtils19FTDebugLogsObserverC"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:31FintechSDKNetworkImplementation16FTFlexAPIFactoryV11environment14sessionService11urlProvider09userAgentJ023networkChallengeHandlerAC0A15SDKCommonEntity0A14SDKEnvironmentO_0aB10Interfaces09FTSessionJ7Serving_pSgAA014FTFrontbackUrlJ0_pSg0A12SDKCoreUtils06FTUserlJ0_pAL0a7NetworknO0_pSgtcfc",
-            "mangledName": "$s31FintechSDKNetworkImplementation16FTFlexAPIFactoryV11environment14sessionService11urlProvider09userAgentJ023networkChallengeHandlerAC0A15SDKCommonEntity0A14SDKEnvironmentO_0aB10Interfaces09FTSessionJ7Serving_pSgAA014FTFrontbackUrlJ0_pSg0A12SDKCoreUtils06FTUserlJ0_pAL0a7NetworknO0_pSgtcfc",
+            "usr": "s:31FintechSDKNetworkImplementation16FTFlexAPIFactoryV11environment14sessionService11urlProvider09userAgentJ023networkChallengeHandler8observerAC0A15SDKCommonEntity0A14SDKEnvironmentO_0aB10Interfaces09FTSessionJ7Serving_pSgAA014FTFrontbackUrlJ0_pSg0A12SDKCoreUtils06FTUserlJ0_pAM0a7NetworknO0_pSgAR19FTDebugLogsObserverCSgtcfc",
+            "mangledName": "$s31FintechSDKNetworkImplementation16FTFlexAPIFactoryV11environment14sessionService11urlProvider09userAgentJ023networkChallengeHandler8observerAC0A15SDKCommonEntity0A14SDKEnvironmentO_0aB10Interfaces09FTSessionJ7Serving_pSgAA014FTFrontbackUrlJ0_pSg0A12SDKCoreUtils06FTUserlJ0_pAM0a7NetworknO0_pSgAR19FTDebugLogsObserverCSgtcfc",
             "moduleName": "FintechSDKNetworkImplementation",
             "declAttributes": [
               "AccessControl"
@@ -3012,9 +3253,9 @@
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "FintechNetworkClient",
-                "printedName": "any FintechSDKNetworkInterfaces.FintechNetworkClient",
-                "usr": "s:27FintechSDKNetworkInterfaces0A13NetworkClientP"
+                "name": "FTNetworkResponseHandlingClient",
+                "printedName": "any FintechSDKNetworkInterfaces.FTNetworkResponseHandlingClient",
+                "usr": "s:27FintechSDKNetworkInterfaces31FTNetworkResponseHandlingClientP"
               },
               {
                 "kind": "TypeNominal",
@@ -3150,8 +3391,8 @@
               }
             ],
             "declKind": "Func",
-            "usr": "s:31FintechSDKNetworkImplementation16FTFlexAPIFactoryV17makeBDUIApiClient4with9sourceSDK11flexVersion06divKitM010paymentURL8clientId13errorReporter05eventU06locale28additionalRequestMiddlewares0x8ResponseZ020serviceTokenProvider19isImageCacheEnabled0aB10Interfaces0a7NetworkH0_pAR0A18NetworkAuthManager_pSg_S3S10Foundation0Q0VSgSSSg0A22SDKAnalyticsInterfaces0a14AnalyticsErrorU0_pA_0a14AnalyticsEventU0_p0A9SDKCoreUI0A6LocaleOSayAR0a7NetworkY10Middleware_pGSayAR0A25NetworkResponseMiddleware_pGAA31FTFrontbackServiceTokenProvider_pSgSbtF",
-            "mangledName": "$s31FintechSDKNetworkImplementation16FTFlexAPIFactoryV17makeBDUIApiClient4with9sourceSDK11flexVersion06divKitM010paymentURL8clientId13errorReporter05eventU06locale28additionalRequestMiddlewares0x8ResponseZ020serviceTokenProvider19isImageCacheEnabled0aB10Interfaces0a7NetworkH0_pAR0A18NetworkAuthManager_pSg_S3S10Foundation0Q0VSgSSSg0A22SDKAnalyticsInterfaces0a14AnalyticsErrorU0_pA_0a14AnalyticsEventU0_p0A9SDKCoreUI0A6LocaleOSayAR0a7NetworkY10Middleware_pGSayAR0A25NetworkResponseMiddleware_pGAA31FTFrontbackServiceTokenProvider_pSgSbtF",
+            "usr": "s:31FintechSDKNetworkImplementation16FTFlexAPIFactoryV17makeBDUIApiClient4with9sourceSDK11flexVersion06divKitM010paymentURL8clientId13errorReporter05eventU06locale28additionalRequestMiddlewares0x8ResponseZ020serviceTokenProvider19isImageCacheEnabled0aB10Interfaces025FTNetworkResponseHandlingH0_pAR0A18NetworkAuthManager_pSg_S3S10Foundation0Q0VSgSSSg0A22SDKAnalyticsInterfaces0a14AnalyticsErrorU0_pA_0a14AnalyticsEventU0_p0A9SDKCoreUI0A6LocaleOSayAR0a7NetworkY10Middleware_pGSayAR0A25NetworkResponseMiddleware_pGAA31FTFrontbackServiceTokenProvider_pSgSbtF",
+            "mangledName": "$s31FintechSDKNetworkImplementation16FTFlexAPIFactoryV17makeBDUIApiClient4with9sourceSDK11flexVersion06divKitM010paymentURL8clientId13errorReporter05eventU06locale28additionalRequestMiddlewares0x8ResponseZ020serviceTokenProvider19isImageCacheEnabled0aB10Interfaces025FTNetworkResponseHandlingH0_pAR0A18NetworkAuthManager_pSg_S3S10Foundation0Q0VSgSSSg0A22SDKAnalyticsInterfaces0a14AnalyticsErrorU0_pA_0a14AnalyticsEventU0_p0A9SDKCoreUI0A6LocaleOSayAR0a7NetworkY10Middleware_pGSayAR0A25NetworkResponseMiddleware_pGAA31FTFrontbackServiceTokenProvider_pSgSbtF",
             "moduleName": "FintechSDKNetworkImplementation",
             "declAttributes": [
               "AccessControl",
@@ -3169,9 +3410,9 @@
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "FintechNetworkClient",
-                "printedName": "any FintechSDKNetworkInterfaces.FintechNetworkClient",
-                "usr": "s:27FintechSDKNetworkInterfaces0A13NetworkClientP"
+                "name": "FTNetworkResponseHandlingClient",
+                "printedName": "any FintechSDKNetworkInterfaces.FTNetworkResponseHandlingClient",
+                "usr": "s:27FintechSDKNetworkInterfaces31FTNetworkResponseHandlingClientP"
               },
               {
                 "kind": "TypeNominal",
@@ -3319,8 +3560,8 @@
               }
             ],
             "declKind": "Func",
-            "usr": "s:31FintechSDKNetworkImplementation16FTFlexAPIFactoryV17makeBDUIApiClient4with9sourceSDK11flexVersion06divKitM010paymentURL8clientId13errorReporter05eventU014localeProvider28additionalRequestMiddlewares0Y19ResponseMiddlewares012serviceTokenX019isImageCacheEnabled0aB10Interfaces0a7NetworkH0_pAR0A18NetworkAuthManager_pSg_S3S10Foundation0Q0VSgSSSg0A22SDKAnalyticsInterfaces0a14AnalyticsErrorU0_pA_0a14AnalyticsEventU0_p0A9SDKCoreUI0A6LocaleOycSayAR0a7NetworkZ10Middleware_pGSayAR0A25NetworkResponseMiddleware_pGAA023FTFrontbackServiceTokenX0_pSgSbtF",
-            "mangledName": "$s31FintechSDKNetworkImplementation16FTFlexAPIFactoryV17makeBDUIApiClient4with9sourceSDK11flexVersion06divKitM010paymentURL8clientId13errorReporter05eventU014localeProvider28additionalRequestMiddlewares0Y19ResponseMiddlewares012serviceTokenX019isImageCacheEnabled0aB10Interfaces0a7NetworkH0_pAR0A18NetworkAuthManager_pSg_S3S10Foundation0Q0VSgSSSg0A22SDKAnalyticsInterfaces0a14AnalyticsErrorU0_pA_0a14AnalyticsEventU0_p0A9SDKCoreUI0A6LocaleOycSayAR0a7NetworkZ10Middleware_pGSayAR0A25NetworkResponseMiddleware_pGAA023FTFrontbackServiceTokenX0_pSgSbtF",
+            "usr": "s:31FintechSDKNetworkImplementation16FTFlexAPIFactoryV17makeBDUIApiClient4with9sourceSDK11flexVersion06divKitM010paymentURL8clientId13errorReporter05eventU014localeProvider28additionalRequestMiddlewares0Y19ResponseMiddlewares012serviceTokenX019isImageCacheEnabled0aB10Interfaces025FTNetworkResponseHandlingH0_pAR0A18NetworkAuthManager_pSg_S3S10Foundation0Q0VSgSSSg0A22SDKAnalyticsInterfaces0a14AnalyticsErrorU0_pA_0a14AnalyticsEventU0_p0A9SDKCoreUI0A6LocaleOycSayAR0a7NetworkZ10Middleware_pGSayAR0A25NetworkResponseMiddleware_pGAA023FTFrontbackServiceTokenX0_pSgSbtF",
+            "mangledName": "$s31FintechSDKNetworkImplementation16FTFlexAPIFactoryV17makeBDUIApiClient4with9sourceSDK11flexVersion06divKitM010paymentURL8clientId13errorReporter05eventU014localeProvider28additionalRequestMiddlewares0Y19ResponseMiddlewares012serviceTokenX019isImageCacheEnabled0aB10Interfaces025FTNetworkResponseHandlingH0_pAR0A18NetworkAuthManager_pSg_S3S10Foundation0Q0VSgSSSg0A22SDKAnalyticsInterfaces0a14AnalyticsErrorU0_pA_0a14AnalyticsEventU0_p0A9SDKCoreUI0A6LocaleOycSayAR0a7NetworkZ10Middleware_pGSayAR0A25NetworkResponseMiddleware_pGAA023FTFrontbackServiceTokenX0_pSgSbtF",
             "moduleName": "FintechSDKNetworkImplementation",
             "declAttributes": [
               "AccessControl"
@@ -3412,7 +3653,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(environment:sessionService:urlProvider:userAgentProvider:additionalRequestMiddlewares:additionalResponseMiddlewares:serviceTokenProvider:authorizationProvider:networkChallengeHandler:)",
+            "printedName": "init(environment:sessionService:urlProvider:userAgentProvider:additionalRequestMiddlewares:additionalResponseMiddlewares:serviceTokenProvider:authorizationProvider:networkChallengeHandler:observer:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -3534,11 +3775,26 @@
                   }
                 ],
                 "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FintechSDKCoreUtils.FTDebugLogsObserver?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FTDebugLogsObserver",
+                    "printedName": "FintechSDKCoreUtils.FTDebugLogsObserver",
+                    "usr": "s:19FintechSDKCoreUtils19FTDebugLogsObserverC"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:31FintechSDKNetworkImplementation21FTFrontbackAPIFactoryV11environment14sessionService11urlProvider09userAgentJ028additionalRequestMiddlewares0m8ResponseO0012serviceTokenJ0013authorizationJ023networkChallengeHandlerAC0A15SDKCommonEntity0A14SDKEnvironmentO_0aB10Interfaces09FTSessionJ7Serving_pSgAA0d3UrlJ0_pSg0A12SDKCoreUtils06FTUserlJ0_pSayAP0a7NetworkN10Middleware_pGSayAP0a7NetworkP10Middleware_pGAA0dhrJ0_pSgAP24FTAuthorizationProviding_pSgAP0a7NetworkuV0_pSgtcfc",
-            "mangledName": "$s31FintechSDKNetworkImplementation21FTFrontbackAPIFactoryV11environment14sessionService11urlProvider09userAgentJ028additionalRequestMiddlewares0m8ResponseO0012serviceTokenJ0013authorizationJ023networkChallengeHandlerAC0A15SDKCommonEntity0A14SDKEnvironmentO_0aB10Interfaces09FTSessionJ7Serving_pSgAA0d3UrlJ0_pSg0A12SDKCoreUtils06FTUserlJ0_pSayAP0a7NetworkN10Middleware_pGSayAP0a7NetworkP10Middleware_pGAA0dhrJ0_pSgAP24FTAuthorizationProviding_pSgAP0a7NetworkuV0_pSgtcfc",
+            "usr": "s:31FintechSDKNetworkImplementation21FTFrontbackAPIFactoryV11environment14sessionService11urlProvider09userAgentJ028additionalRequestMiddlewares0m8ResponseO0012serviceTokenJ0013authorizationJ023networkChallengeHandler8observerAC0A15SDKCommonEntity0A14SDKEnvironmentO_0aB10Interfaces09FTSessionJ7Serving_pSgAA0d3UrlJ0_pSg0A12SDKCoreUtils06FTUserlJ0_pSayAQ0a7NetworkN10Middleware_pGSayAQ0a7NetworkP10Middleware_pGAA0dhrJ0_pSgAQ24FTAuthorizationProviding_pSgAQ0a7NetworkuV0_pSgAV19FTDebugLogsObserverCSgtcfc",
+            "mangledName": "$s31FintechSDKNetworkImplementation21FTFrontbackAPIFactoryV11environment14sessionService11urlProvider09userAgentJ028additionalRequestMiddlewares0m8ResponseO0012serviceTokenJ0013authorizationJ023networkChallengeHandler8observerAC0A15SDKCommonEntity0A14SDKEnvironmentO_0aB10Interfaces09FTSessionJ7Serving_pSgAA0d3UrlJ0_pSg0A12SDKCoreUtils06FTUserlJ0_pSayAQ0a7NetworkN10Middleware_pGSayAQ0a7NetworkP10Middleware_pGAA0dhrJ0_pSgAQ24FTAuthorizationProviding_pSgAQ0a7NetworkuV0_pSgAV19FTDebugLogsObserverCSgtcfc",
             "moduleName": "FintechSDKNetworkImplementation",
             "declAttributes": [
               "AccessControl"
@@ -3678,7 +3934,10 @@
         "name": "FintechSDKNetworkInterfaces",
         "printedName": "FintechSDKNetworkInterfaces",
         "declKind": "Import",
-        "moduleName": "FintechSDKNetworkImplementation"
+        "moduleName": "FintechSDKNetworkImplementation",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
       },
       {
         "kind": "Import",
@@ -3686,6 +3945,329 @@
         "printedName": "UIKit",
         "declKind": "Import",
         "moduleName": "FintechSDKNetworkImplementation"
+      },
+      {
+        "kind": "Import",
+        "name": "FintechSDKCoreUtils",
+        "printedName": "FintechSDKCoreUtils",
+        "declKind": "Import",
+        "moduleName": "FintechSDKNetworkImplementation",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FTDebugLogContext",
+        "printedName": "FTDebugLogContext",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(flow:sessionID:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FTDebugLogContext",
+                "printedName": "FintechSDKNetworkImplementation.FTDebugLogContext",
+                "usr": "s:31FintechSDKNetworkImplementation17FTDebugLogContextV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Flow",
+                "printedName": "FintechSDKCoreUtils.FTLogConstants.Flow",
+                "usr": "s:19FintechSDKCoreUtils14FTLogConstantsO4FlowV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:31FintechSDKNetworkImplementation17FTDebugLogContextV4flow9sessionIDAC0A12SDKCoreUtils14FTLogConstantsO4FlowV_SSSgtcfc",
+            "mangledName": "$s31FintechSDKNetworkImplementation17FTDebugLogContextV4flow9sessionIDAC0A12SDKCoreUtils14FTLogConstantsO4FlowV_SSSgtcfc",
+            "moduleName": "FintechSDKNetworkImplementation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(flow:sessionID:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FTDebugLogContext",
+                "printedName": "FintechSDKNetworkImplementation.FTDebugLogContext",
+                "usr": "s:31FintechSDKNetworkImplementation17FTDebugLogContextV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:31FintechSDKNetworkImplementation17FTDebugLogContextV4flow9sessionIDACSS_SSSgtcfc",
+            "mangledName": "$s31FintechSDKNetworkImplementation17FTDebugLogContextV4flow9sessionIDACSS_SSSgtcfc",
+            "moduleName": "FintechSDKNetworkImplementation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(flow:sessionIDProvider:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FTDebugLogContext",
+                "printedName": "FintechSDKNetworkImplementation.FTDebugLogContext",
+                "usr": "s:31FintechSDKNetworkImplementation17FTDebugLogContextV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Flow",
+                "printedName": "FintechSDKCoreUtils.FTLogConstants.Flow",
+                "usr": "s:19FintechSDKCoreUtils14FTLogConstantsO4FlowV"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "() -> Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "Swift.String?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:31FintechSDKNetworkImplementation17FTDebugLogContextV4flow17sessionIDProviderAC0A12SDKCoreUtils14FTLogConstantsO4FlowV_SSSgyYbctcfc",
+            "mangledName": "$s31FintechSDKNetworkImplementation17FTDebugLogContextV4flow17sessionIDProviderAC0A12SDKCoreUtils14FTLogConstantsO4FlowV_SSSgyYbctcfc",
+            "moduleName": "FintechSDKNetworkImplementation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:31FintechSDKNetworkImplementation17FTDebugLogContextV",
+        "mangledName": "$s31FintechSDKNetworkImplementation17FTDebugLogContextV",
+        "moduleName": "FintechSDKNetworkImplementation",
+        "declAttributes": [
+          "AccessControl",
+          "SPIAccessControl"
+        ],
+        "spi_group_names": [
+          "Internal"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "FintechSDKCoreUtils",
+        "printedName": "FintechSDKCoreUtils",
+        "declKind": "Import",
+        "moduleName": "FintechSDKNetworkImplementation",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FTNetworkLoggingConfiguration",
+        "printedName": "FTNetworkLoggingConfiguration",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(isProduction:context:observer:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FTNetworkLoggingConfiguration",
+                "printedName": "FintechSDKNetworkImplementation.FTNetworkLoggingConfiguration",
+                "usr": "s:31FintechSDKNetworkImplementation29FTNetworkLoggingConfigurationV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Bool",
+                "printedName": "Swift.Bool",
+                "hasDefaultArg": true,
+                "usr": "s:Sb"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FintechSDKNetworkImplementation.FTDebugLogContext?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FTDebugLogContext",
+                    "printedName": "FintechSDKNetworkImplementation.FTDebugLogContext",
+                    "usr": "s:31FintechSDKNetworkImplementation17FTDebugLogContextV"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "FintechSDKCoreUtils.FTDebugLogsObserver?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "FTDebugLogsObserver",
+                    "printedName": "FintechSDKCoreUtils.FTDebugLogsObserver",
+                    "usr": "s:19FintechSDKCoreUtils19FTDebugLogsObserverC"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:31FintechSDKNetworkImplementation29FTNetworkLoggingConfigurationV12isProduction7context8observerACSb_AA17FTDebugLogContextVSg0A12SDKCoreUtils0K12LogsObserverCSgtcfc",
+            "mangledName": "$s31FintechSDKNetworkImplementation29FTNetworkLoggingConfigurationV12isProduction7context8observerACSb_AA17FTDebugLogContextVSg0A12SDKCoreUtils0K12LogsObserverCSgtcfc",
+            "moduleName": "FintechSDKNetworkImplementation",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "init_kind": "Designated"
+          }
+        ],
+        "declKind": "Struct",
+        "usr": "s:31FintechSDKNetworkImplementation29FTNetworkLoggingConfigurationV",
+        "mangledName": "$s31FintechSDKNetworkImplementation29FTNetworkLoggingConfigurationV",
+        "moduleName": "FintechSDKNetworkImplementation",
+        "declAttributes": [
+          "AccessControl",
+          "SPIAccessControl"
+        ],
+        "spi_group_names": [
+          "Internal"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
       },
       {
         "kind": "Import",
@@ -4146,7 +4728,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(scheme:host:port:configuration:networkChallengeHandler:requestMiddleware:responseMiddleware:observers:retryPolicy:resourceCacheConfiguration:headerSanitizers:operationMiddleware:)",
+            "printedName": "init(scheme:host:port:configuration:networkChallengeHandler:requestMiddleware:responseMiddleware:observers:retryPolicy:resourceCacheConfiguration:headerSanitizers:operationMiddleware:loggingConfiguration:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -4298,11 +4880,18 @@
                 ],
                 "hasDefaultArg": true,
                 "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTNetworkLoggingConfiguration",
+                "printedName": "FintechSDKNetworkImplementation.FTNetworkLoggingConfiguration",
+                "hasDefaultArg": true,
+                "usr": "s:31FintechSDKNetworkImplementation29FTNetworkLoggingConfigurationV"
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:31FintechSDKNetworkImplementation17NetworkClientImplC6scheme4host4port13configuration23networkChallengeHandler17requestMiddleware08responseO09observers11retryPolicy26resourceCacheConfiguration16headerSanitizers09operationO0ACSS_SSSiSgSo012NSURLSessionV0C0aB10Interfaces0adlM0_pSgSayAS0ad7RequestO0_pGSayAS0ad8ResponseO0_pGSayAS0aD13EventObserver_pGAA014FTNetworkRetryS0VAA017FTNetworkResourceuV0VSgSayAS21FTHTTPHeaderSanitizer_pGAS018FTNetworkOperationO0_pSgtcfc",
-            "mangledName": "$s31FintechSDKNetworkImplementation17NetworkClientImplC6scheme4host4port13configuration23networkChallengeHandler17requestMiddleware08responseO09observers11retryPolicy26resourceCacheConfiguration16headerSanitizers09operationO0ACSS_SSSiSgSo012NSURLSessionV0C0aB10Interfaces0adlM0_pSgSayAS0ad7RequestO0_pGSayAS0ad8ResponseO0_pGSayAS0aD13EventObserver_pGAA014FTNetworkRetryS0VAA017FTNetworkResourceuV0VSgSayAS21FTHTTPHeaderSanitizer_pGAS018FTNetworkOperationO0_pSgtcfc",
+            "usr": "s:31FintechSDKNetworkImplementation17NetworkClientImplC6scheme4host4port13configuration23networkChallengeHandler17requestMiddleware08responseO09observers11retryPolicy26resourceCacheConfiguration16headerSanitizers09operationO007loggingV0ACSS_SSSiSgSo012NSURLSessionV0C0aB10Interfaces0adlM0_pSgSayAT0ad7RequestO0_pGSayAT0ad8ResponseO0_pGSayAT0aD13EventObserver_pGAA014FTNetworkRetryS0VAA017FTNetworkResourceuV0VSgSayAT21FTHTTPHeaderSanitizer_pGAT018FTNetworkOperationO0_pSgAA016FTNetworkLoggingV0Vtcfc",
+            "mangledName": "$s31FintechSDKNetworkImplementation17NetworkClientImplC6scheme4host4port13configuration23networkChallengeHandler17requestMiddleware08responseO09observers11retryPolicy26resourceCacheConfiguration16headerSanitizers09operationO007loggingV0ACSS_SSSiSgSo012NSURLSessionV0C0aB10Interfaces0adlM0_pSgSayAT0ad7RequestO0_pGSayAT0ad8ResponseO0_pGSayAT0aD13EventObserver_pGAA014FTNetworkRetryS0VAA017FTNetworkResourceuV0VSgSayAT21FTHTTPHeaderSanitizer_pGAT018FTNetworkOperationO0_pSgAA016FTNetworkLoggingV0Vtcfc",
             "moduleName": "FintechSDKNetworkImplementation",
             "declAttributes": [
               "AccessControl"
@@ -4315,7 +4904,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(baseUrl:configuration:networkChallengeHandler:requestMiddleware:responseMiddleware:observers:retryPolicy:resourceCacheConfiguration:headerSanitizers:operationMiddleware:)",
+            "printedName": "init(baseUrl:configuration:networkChallengeHandler:requestMiddleware:responseMiddleware:observers:retryPolicy:resourceCacheConfiguration:headerSanitizers:operationMiddleware:loggingConfiguration:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -4446,11 +5035,18 @@
                 ],
                 "hasDefaultArg": true,
                 "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTNetworkLoggingConfiguration",
+                "printedName": "FintechSDKNetworkImplementation.FTNetworkLoggingConfiguration",
+                "hasDefaultArg": true,
+                "usr": "s:31FintechSDKNetworkImplementation29FTNetworkLoggingConfigurationV"
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:31FintechSDKNetworkImplementation17NetworkClientImplC7baseUrl13configuration23networkChallengeHandler17requestMiddleware08responseN09observers11retryPolicy26resourceCacheConfiguration16headerSanitizers09operationN0ACSS_So012NSURLSessionU0C0aB10Interfaces0adkL0_pSgSayAP0ad7RequestN0_pGSayAP0ad8ResponseN0_pGSayAP0aD13EventObserver_pGAA014FTNetworkRetryR0VAA017FTNetworkResourcetU0VSgSayAP21FTHTTPHeaderSanitizer_pGAP018FTNetworkOperationN0_pSgtcfc",
-            "mangledName": "$s31FintechSDKNetworkImplementation17NetworkClientImplC7baseUrl13configuration23networkChallengeHandler17requestMiddleware08responseN09observers11retryPolicy26resourceCacheConfiguration16headerSanitizers09operationN0ACSS_So012NSURLSessionU0C0aB10Interfaces0adkL0_pSgSayAP0ad7RequestN0_pGSayAP0ad8ResponseN0_pGSayAP0aD13EventObserver_pGAA014FTNetworkRetryR0VAA017FTNetworkResourcetU0VSgSayAP21FTHTTPHeaderSanitizer_pGAP018FTNetworkOperationN0_pSgtcfc",
+            "usr": "s:31FintechSDKNetworkImplementation17NetworkClientImplC7baseUrl13configuration23networkChallengeHandler17requestMiddleware08responseN09observers11retryPolicy26resourceCacheConfiguration16headerSanitizers09operationN007loggingU0ACSS_So012NSURLSessionU0C0aB10Interfaces0adkL0_pSgSayAQ0ad7RequestN0_pGSayAQ0ad8ResponseN0_pGSayAQ0aD13EventObserver_pGAA014FTNetworkRetryR0VAA017FTNetworkResourcetU0VSgSayAQ21FTHTTPHeaderSanitizer_pGAQ018FTNetworkOperationN0_pSgAA016FTNetworkLoggingU0Vtcfc",
+            "mangledName": "$s31FintechSDKNetworkImplementation17NetworkClientImplC7baseUrl13configuration23networkChallengeHandler17requestMiddleware08responseN09observers11retryPolicy26resourceCacheConfiguration16headerSanitizers09operationN007loggingU0ACSS_So012NSURLSessionU0C0aB10Interfaces0adkL0_pSgSayAQ0ad7RequestN0_pGSayAQ0ad8ResponseN0_pGSayAQ0aD13EventObserver_pGAA014FTNetworkRetryR0VAA017FTNetworkResourcetU0VSgSayAQ21FTHTTPHeaderSanitizer_pGAQ018FTNetworkOperationN0_pSgAA016FTNetworkLoggingU0Vtcfc",
             "moduleName": "FintechSDKNetworkImplementation",
             "declAttributes": [
               "Convenience",
@@ -4480,6 +5076,121 @@
             "declKind": "Func",
             "usr": "s:31FintechSDKNetworkImplementation17NetworkClientImplC7execute8endpoint11ResultModelQzx_tYa0aB10Interfaces0dE5ErrorOYKAH0aD16EndpointProviderRzlF",
             "mangledName": "$s31FintechSDKNetworkImplementation17NetworkClientImplC7execute8endpoint11ResultModelQzx_tYa0aB10Interfaces0dE5ErrorOYKAH0aD16EndpointProviderRzlF",
+            "moduleName": "FintechSDKNetworkImplementation",
+            "genericSig": "<τ_0_0 where τ_0_0 : FintechSDKNetworkInterfaces.FintechNetworkEndpointProvider>",
+            "sugared_genericSig": "<Endpoint where Endpoint : FintechSDKNetworkInterfaces.FintechNetworkEndpointProvider>",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "execute",
+            "printedName": "execute(endpoint:handlingStatusCode:prepareResponseHandler:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_0_0.ResultModel"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Foundation.URLRequest) async -> ((Foundation.Data, Foundation.HTTPURLResponse, FintechSDKNetworkInterfaces.FTNetworkRequestReplay<τ_0_0.ResultModel>) async -> FintechSDKNetworkInterfaces.NetworkClientError?)?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "((Foundation.Data, Foundation.HTTPURLResponse, FintechSDKNetworkInterfaces.FTNetworkRequestReplay<τ_0_0.ResultModel>) async -> FintechSDKNetworkInterfaces.NetworkClientError?)?",
+                    "children": [
+                      {
+                        "kind": "TypeFunc",
+                        "name": "Function",
+                        "printedName": "(Foundation.Data, Foundation.HTTPURLResponse, FintechSDKNetworkInterfaces.FTNetworkRequestReplay<τ_0_0.ResultModel>) async -> FintechSDKNetworkInterfaces.NetworkClientError?",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Optional",
+                            "printedName": "FintechSDKNetworkInterfaces.NetworkClientError?",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "NetworkClientError",
+                                "printedName": "FintechSDKNetworkInterfaces.NetworkClientError",
+                                "usr": "s:27FintechSDKNetworkInterfaces18NetworkClientErrorO"
+                              }
+                            ],
+                            "usr": "s:Sq"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Tuple",
+                            "printedName": "(Foundation.Data, Foundation.HTTPURLResponse, FintechSDKNetworkInterfaces.FTNetworkRequestReplay<τ_0_0.ResultModel>)",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Data",
+                                "printedName": "Foundation.Data",
+                                "usr": "s:10Foundation4DataV"
+                              },
+                              {
+                                "kind": "TypeNominal",
+                                "name": "HTTPURLResponse",
+                                "printedName": "Foundation.HTTPURLResponse",
+                                "usr": "c:objc(cs)NSHTTPURLResponse"
+                              },
+                              {
+                                "kind": "TypeNominal",
+                                "name": "FTNetworkRequestReplay",
+                                "printedName": "FintechSDKNetworkInterfaces.FTNetworkRequestReplay<τ_0_0.ResultModel>",
+                                "children": [
+                                  {
+                                    "kind": "TypeNominal",
+                                    "name": "DependentMember",
+                                    "printedName": "τ_0_0.ResultModel"
+                                  }
+                                ],
+                                "usr": "s:27FintechSDKNetworkInterfaces22FTNetworkRequestReplayC"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "URLRequest",
+                    "printedName": "Foundation.URLRequest",
+                    "usr": "s:10Foundation10URLRequestV"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:31FintechSDKNetworkImplementation17NetworkClientImplC7execute8endpoint18handlingStatusCode22prepareResponseHandler11ResultModelQzx_Si0aB10Interfaces0dE5ErrorOSg10Foundation4DataV_So17NSHTTPURLResponseCAJ22FTNetworkRequestReplayCyAIGtYacSgAN10URLRequestVYaXEtYaALYKAJ0aD16EndpointProviderRzlF",
+            "mangledName": "$s31FintechSDKNetworkImplementation17NetworkClientImplC7execute8endpoint18handlingStatusCode22prepareResponseHandler11ResultModelQzx_Si0aB10Interfaces0dE5ErrorOSg10Foundation4DataV_So17NSHTTPURLResponseCAJ22FTNetworkRequestReplayCyAIGtYacSgAN10URLRequestVYaXEtYaALYKAJ0aD16EndpointProviderRzlF",
             "moduleName": "FintechSDKNetworkImplementation",
             "genericSig": "<τ_0_0 where τ_0_0 : FintechSDKNetworkInterfaces.FintechNetworkEndpointProvider>",
             "sugared_genericSig": "<Endpoint where Endpoint : FintechSDKNetworkInterfaces.FintechNetworkEndpointProvider>",
@@ -4577,10 +5288,10 @@
           },
           {
             "kind": "Conformance",
-            "name": "FintechNetworkClient",
-            "printedName": "FintechNetworkClient",
-            "usr": "s:27FintechSDKNetworkInterfaces0A13NetworkClientP",
-            "mangledName": "$s27FintechSDKNetworkInterfaces0A13NetworkClientP"
+            "name": "FTNetworkResponseHandlingClient",
+            "printedName": "FTNetworkResponseHandlingClient",
+            "usr": "s:27FintechSDKNetworkInterfaces31FTNetworkResponseHandlingClientP",
+            "mangledName": "$s27FintechSDKNetworkInterfaces31FTNetworkResponseHandlingClientP"
           },
           {
             "kind": "Conformance",
@@ -4588,6 +5299,13 @@
             "printedName": "FintechNetworkBaseURLUpdatable",
             "usr": "s:27FintechSDKNetworkInterfaces0A23NetworkBaseURLUpdatableP",
             "mangledName": "$s27FintechSDKNetworkInterfaces0A23NetworkBaseURLUpdatableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "FintechNetworkClient",
+            "printedName": "FintechNetworkClient",
+            "usr": "s:27FintechSDKNetworkInterfaces0A13NetworkClientP",
+            "mangledName": "$s27FintechSDKNetworkInterfaces0A13NetworkClientP"
           },
           {
             "kind": "Conformance",
@@ -7315,602 +8033,609 @@
   },
   "ConstValues": [
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTBasicSessionProviderService.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTBasicSessionProviderService.swift",
       "kind": "StringLiteral",
       "offset": 1997,
       "length": 18,
       "value": "\"YANDEX_CLIENT_ID\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTBasicSessionProviderService.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTBasicSessionProviderService.swift",
       "kind": "StringLiteral",
       "offset": 2044,
       "length": 23,
       "value": "\"YANDEX_CLIENT_ID_TEST\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHTTPHeaderSanitizerPipeline.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHTTPHeaderSanitizerPipeline.swift",
       "kind": "Array",
       "offset": 213,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
       "kind": "StringLiteral",
       "offset": 80,
       "length": 7,
       "value": "\"X-BST\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
       "kind": "StringLiteral",
       "offset": 131,
       "length": 20,
       "value": "\"X-CPQR-Merchant-ID\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
       "kind": "StringLiteral",
       "offset": 189,
       "length": 19,
       "value": "\"X-AppMetrica-UUID\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
       "kind": "StringLiteral",
       "offset": 246,
       "length": 20,
       "value": "\"X-System-Device-Id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
       "kind": "StringLiteral",
       "offset": 306,
       "length": 13,
       "value": "\"X-Device-Id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
       "kind": "StringLiteral",
       "offset": 354,
       "length": 16,
       "value": "\"X-SDK-Platform\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
       "kind": "StringLiteral",
       "offset": 404,
       "length": 15,
       "value": "\"X-SDK-Version\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
       "kind": "StringLiteral",
       "offset": 460,
       "length": 23,
       "value": "\"X-Sdk-Installation-Id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
       "kind": "StringLiteral",
       "offset": 519,
       "length": 18,
       "value": "\"X-Sdk-Session-Id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
       "kind": "StringLiteral",
-      "offset": 576,
+      "offset": 573,
+      "length": 18,
+      "value": "\"X-Pay-Session-ID\""
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
+      "kind": "StringLiteral",
+      "offset": 630,
       "length": 20,
       "value": "\"X-Platform-Wrapper\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
       "kind": "StringLiteral",
-      "offset": 636,
+      "offset": 690,
       "length": 21,
       "value": "\"X-Idempotency-Token\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
       "kind": "StringLiteral",
-      "offset": 690,
+      "offset": 744,
       "length": 14,
       "value": "\"X-Request-ID\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
       "kind": "StringLiteral",
-      "offset": 738,
+      "offset": 792,
       "length": 13,
       "value": "\"Retry-After\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTHeaderConstants.swift",
       "kind": "StringLiteral",
-      "offset": 784,
+      "offset": 838,
       "length": 14,
       "value": "\"X-Source-SDK\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkResourceCacheConfiguration.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkResourceCacheConfiguration.swift",
       "kind": "IntegerLiteral",
       "offset": 718,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkResourceCacheConfiguration.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkResourceCacheConfiguration.swift",
       "kind": "IntegerLiteral",
       "offset": 744,
       "length": 2,
       "value": "64"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkResourceCacheConfiguration.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkResourceCacheConfiguration.swift",
       "kind": "IntegerLiteral",
       "offset": 749,
       "length": 4,
       "value": "1024"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkResourceCacheConfiguration.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkResourceCacheConfiguration.swift",
       "kind": "IntegerLiteral",
       "offset": 756,
       "length": 4,
       "value": "1024"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkResourceCacheConfiguration.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkResourceCacheConfiguration.swift",
       "kind": "StringLiteral",
       "offset": 781,
       "length": 27,
       "value": "\"fintech_sdk_divkit_images\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkResourceLoader.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkResourceLoader.swift",
       "kind": "Array",
-      "offset": 497,
+      "offset": 638,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkResourceLoader.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkResourceLoader.swift",
       "kind": "IntegerLiteral",
-      "offset": 2090,
+      "offset": 3039,
       "length": 3,
       "value": "200"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkResourceLoader.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkResourceLoader.swift",
       "kind": "IntegerLiteral",
-      "offset": 2096,
+      "offset": 3045,
       "length": 3,
       "value": "300"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkRetryPolicy.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkRetryPolicy.swift",
       "kind": "IntegerLiteral",
       "offset": 459,
       "length": 1,
       "value": "3"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkRetryPolicy.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkRetryPolicy.swift",
       "kind": "FloatLiteral",
       "offset": 520,
       "length": 3,
       "value": "0.3"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkRetryPolicy.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkRetryPolicy.swift",
       "kind": "Array",
       "offset": 753,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkRetryPolicy.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkRetryPolicy.swift",
       "kind": "Array",
       "offset": 795,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkRetryPolicy.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkRetryPolicy.swift",
       "kind": "BooleanLiteral",
       "offset": 839,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkRetryPolicy.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkRetryPolicy.swift",
       "kind": "IntegerLiteral",
       "offset": 3422,
       "length": 13,
       "value": "1000000000"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkTaskDelegate.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/FTNetworkTaskDelegate.swift",
       "kind": "BooleanLiteral",
       "offset": 245,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Backend\/FTPayBackendAPIFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Backend\/FTPayBackendAPIFactory.swift",
       "kind": "Array",
-      "offset": 1024,
+      "offset": 1090,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Backend\/FTPayBackendAPIFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Backend\/FTPayBackendAPIFactory.swift",
       "kind": "Array",
-      "offset": 1100,
+      "offset": 1166,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFlexApiFactoryImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFlexApiFactoryImpl.swift",
       "kind": "Array",
-      "offset": 1533,
+      "offset": 1750,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFlexApiFactoryImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFlexApiFactoryImpl.swift",
       "kind": "Array",
-      "offset": 1609,
+      "offset": 1826,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFlexApiFactoryImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFlexApiFactoryImpl.swift",
       "kind": "BooleanLiteral",
-      "offset": 1711,
+      "offset": 1928,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFlexApiFactoryImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFlexApiFactoryImpl.swift",
       "kind": "Array",
-      "offset": 2745,
+      "offset": 2977,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFlexApiFactoryImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFlexApiFactoryImpl.swift",
       "kind": "Array",
-      "offset": 2821,
+      "offset": 3053,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFlexApiFactoryImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFlexApiFactoryImpl.swift",
       "kind": "BooleanLiteral",
-      "offset": 2923,
+      "offset": 3155,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFrontbackAPIFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFrontbackAPIFactory.swift",
       "kind": "Array",
       "offset": 730,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFrontbackAPIFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFrontbackAPIFactory.swift",
       "kind": "Array",
       "offset": 806,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFrontbackClientFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFrontbackClientFactory.swift",
       "kind": "Array",
-      "offset": 1692,
+      "offset": 1884,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFrontbackClientFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFrontbackClientFactory.swift",
       "kind": "Array",
-      "offset": 1768,
+      "offset": 1960,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFrontbackClientFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Factories\/Frontback\/FTFrontbackClientFactory.swift",
       "kind": "Array",
-      "offset": 1819,
+      "offset": 2011,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkAuthManagerImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Logging\/FTNetworkLoggingConfiguration.swift",
+      "kind": "BooleanLiteral",
+      "offset": 374,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkAuthManagerImpl.swift",
       "kind": "StringLiteral",
       "offset": 2414,
       "length": 8,
       "value": "\"reason\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkAuthManagerImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkAuthManagerImpl.swift",
       "kind": "StringLiteral",
       "offset": 2451,
       "length": 13,
       "value": "\"duration_ms\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkAuthManagerImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkAuthManagerImpl.swift",
       "kind": "StringLiteral",
       "offset": 2528,
       "length": 30,
       "value": "\"exchange_oauth_token_success\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkAuthManagerImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkAuthManagerImpl.swift",
       "kind": "StringLiteral",
       "offset": 2597,
       "length": 30,
       "value": "\"exchange_oauth_token_failure\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkAuthManagerImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkAuthManagerImpl.swift",
       "kind": "StringLiteral",
       "offset": 2669,
       "length": 36,
       "value": "\"passport_token_request_performance\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkAuthManagerImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkAuthManagerImpl.swift",
       "kind": "StringLiteral",
       "offset": 2740,
       "length": 22,
       "value": "\"network_auth_manager\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkAuthManagerImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkAuthManagerImpl.swift",
       "kind": "Dictionary",
       "offset": 3741,
       "length": 3,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
       "kind": "Array",
-      "offset": 1272,
+      "offset": 1371,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
       "kind": "Array",
-      "offset": 1337,
+      "offset": 1436,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
       "kind": "Array",
-      "offset": 1388,
+      "offset": 1487,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
       "kind": "Array",
-      "offset": 1584,
+      "offset": 1683,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
       "kind": "Array",
-      "offset": 3392,
+      "offset": 3663,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
       "kind": "Array",
-      "offset": 3457,
+      "offset": 3728,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
       "kind": "Array",
-      "offset": 3508,
+      "offset": 3779,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
       "kind": "Array",
-      "offset": 3704,
+      "offset": 3975,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
       "kind": "BooleanLiteral",
-      "offset": 10405,
+      "offset": 7569,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
+      "kind": "BooleanLiteral",
+      "offset": 12145,
+      "length": 4,
+      "value": "true"
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
       "kind": "StringLiteral",
-      "offset": 13704,
+      "offset": 16113,
       "length": 3,
       "value": "\"\/\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
       "kind": "IntegerLiteral",
-      "offset": 13745,
+      "offset": 16154,
       "length": 3,
       "value": "300"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
       "kind": "IntegerLiteral",
-      "offset": 13751,
+      "offset": 16160,
       "length": 3,
       "value": "400"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/NetworkClientImpl.swift",
-      "kind": "IntegerLiteral",
-      "offset": 13789,
-      "length": 3,
-      "value": "403"
-    },
-    {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Providers\/FTFrontbackComponentsProviderImpl.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/Providers\/FTFrontbackComponentsProviderImpl.swift",
       "kind": "StringLiteral",
       "offset": 822,
       "length": 58,
       "value": "\"yandex_pay_plus_backend_f8c528b768e7421ee0e3258995201aaa\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/DiehardRequestMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/DiehardRequestMiddleware.swift",
       "kind": "StringLiteral",
       "offset": 1281,
       "length": 15,
       "value": "\"X-Oauth-Token\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/DiehardRequestMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/DiehardRequestMiddleware.swift",
       "kind": "StringLiteral",
       "offset": 1327,
       "length": 22,
       "value": "\"X-Passport-Partition\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/DiehardRequestMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/DiehardRequestMiddleware.swift",
       "kind": "StringLiteral",
       "offset": 1374,
       "length": 7,
       "value": "\"X-UID\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/DiehardRequestMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/DiehardRequestMiddleware.swift",
       "kind": "StringLiteral",
       "offset": 1417,
       "length": 22,
       "value": "\"X-Ya-Merchant-Domain\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTPlatformRequestMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTPlatformRequestMiddleware.swift",
       "kind": "StringLiteral",
-      "offset": 1384,
+      "offset": 1385,
       "length": 18,
       "value": "\"X-Client-Version\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTPlatformRequestMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTPlatformRequestMiddleware.swift",
       "kind": "StringLiteral",
-      "offset": 1434,
+      "offset": 1435,
       "length": 14,
       "value": "\"X-Client-App\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTPlatformRequestMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTPlatformRequestMiddleware.swift",
       "kind": "StringLiteral",
-      "offset": 1486,
+      "offset": 1487,
       "length": 20,
       "value": "\"X-Platform-Version\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTPlatformRequestMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTPlatformRequestMiddleware.swift",
       "kind": "StringLiteral",
-      "offset": 1535,
+      "offset": 1536,
       "length": 11,
       "value": "\"X-Real-IP\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTPlatformRequestMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTPlatformRequestMiddleware.swift",
       "kind": "StringLiteral",
-      "offset": 1572,
+      "offset": 1573,
       "length": 5,
       "value": "\"ios\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTRequestBDUIMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTRequestBDUIMiddleware.swift",
       "kind": "StringLiteral",
       "offset": 1980,
       "length": 17,
       "value": "\"Accept-Language\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTRequestServiceTokenMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTRequestServiceTokenMiddleware.swift",
       "kind": "StringLiteral",
       "offset": 517,
       "length": 17,
       "value": "\"X-Service-Token\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTRequestUserAgentMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTRequestUserAgentMiddleware.swift",
       "kind": "StringLiteral",
       "offset": 514,
       "length": 12,
       "value": "\"User-Agent\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTSessionRequestMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTSessionRequestMiddleware.swift",
       "kind": "StringLiteral",
-      "offset": 775,
+      "offset": 789,
       "length": 15,
       "value": "\"X-Merchant-ID\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTSessionRequestMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTSessionRequestMiddleware.swift",
       "kind": "StringLiteral",
-      "offset": 829,
+      "offset": 843,
       "length": 22,
       "value": "\"X-Merchant-Client-ID\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FTSessionRequestMiddleware.swift",
-      "kind": "StringLiteral",
-      "offset": 883,
-      "length": 18,
-      "value": "\"X-Pay-Session-ID\""
-    },
-    {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FrontbackRequestMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FrontbackRequestMiddleware.swift",
       "kind": "StringLiteral",
       "offset": 2451,
       "length": 15,
       "value": "\"Authorization\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FrontbackRequestMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FrontbackRequestMiddleware.swift",
       "kind": "StringLiteral",
       "offset": 2504,
       "length": 8,
       "value": "\"OAuth \""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FrontbackRequestMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FrontbackRequestMiddleware.swift",
       "kind": "StringLiteral",
       "offset": 2543,
       "length": 22,
       "value": "\"X-Passport-Partition\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FrontbackRequestMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/RequestMiddleware\/FrontbackRequestMiddleware.swift",
       "kind": "StringLiteral",
       "offset": 2590,
       "length": 7,
       "value": "\"X-UID\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/ResponseMiddleware\/FTServerDateResponseMiddleware.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Implementation\/ResponseMiddleware\/FTServerDateResponseMiddleware.swift",
       "kind": "StringLiteral",
       "offset": 737,
       "length": 6,

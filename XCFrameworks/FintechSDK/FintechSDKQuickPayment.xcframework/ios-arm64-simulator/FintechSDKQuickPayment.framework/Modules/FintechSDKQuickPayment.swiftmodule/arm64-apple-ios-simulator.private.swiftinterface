@@ -2,6 +2,7 @@
 // swift-compiler-version: Apple Swift version 6.2 effective-5.10 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)
 // swift-module-flags: -target arm64-apple-ios15.0-simulator -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name FintechSDKQuickPayment -package-name FintechSDK
 // swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2
+import Combine
 import CoreGraphics
 import CoreText
 @_spi(Internal) import FintechSDKAnalyticsInterfaces
@@ -52,6 +53,7 @@ public typealias FintechQuickPayStateChangedHandler = (Swift.Bool) -> Swift.Void
   @_spi(Internal) case success(mode: FintechSDKQuickPayment.FTQPPaymentMode)
   @_spi(Internal) case apiNotAllowed
   @_spi(Internal) case splitDisabled
+  @_spi(Internal) case paymentInProgress
   @_spi(Internal) case requestFailed
   @_spi(Internal) public static func == (a: FintechSDKQuickPayment.FTQPPaymentModeResult, b: FintechSDKQuickPayment.FTQPPaymentModeResult) -> Swift.Bool
 }
@@ -59,6 +61,7 @@ public typealias FintechQuickPayStateChangedHandler = (Swift.Bool) -> Swift.Void
   @_spi(Internal) case applied
   @_spi(Internal) case apiNotAllowed
   @_spi(Internal) case splitDisabled
+  @_spi(Internal) case paymentInProgress
   @_spi(Internal) case requestFailed
   @_spi(Internal) public static func == (a: FintechSDKQuickPayment.FTQPSetPaymentModeResult, b: FintechSDKQuickPayment.FTQPSetPaymentModeResult) -> Swift.Bool
   @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
@@ -291,6 +294,12 @@ extension FintechSDKQuickPayment.FTQuickPaymentStateListener {
 @_spi(Internal) extension FintechSDKQuickPayment.FintechQuickPayHandler {
   @_spi(Internal) @_Concurrency.MainActor final public func update(locale: FintechSDKCoreUI.FintechLocale)
   @_spi(Internal) @_Concurrency.MainActor final public func update(theme: FintechSDKCommonEntity.FintechSDKTheme)
+}
+@_spi(Internal) extension FintechSDKQuickPayment.FintechQuickPayHandler {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor final public func prepareQuickPayOnOpen(_ id: Swift.String, presentationContext: UIKit.UIViewController? = nil)
+  #endif
+  @_spi(Internal) @_Concurrency.MainActor final public func cancelQuickPayOnOpen(_ id: Swift.String)
 }
 public enum FintechQuickPaymentError : Swift.Error {
   case noAuth

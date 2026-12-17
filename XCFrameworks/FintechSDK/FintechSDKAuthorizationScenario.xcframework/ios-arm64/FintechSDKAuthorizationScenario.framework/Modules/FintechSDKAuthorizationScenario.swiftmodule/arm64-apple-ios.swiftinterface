@@ -41,6 +41,9 @@ public protocol FTAuthScenario<FTSessionError> : AnyObject {
   @discardableResult
   @_Concurrency.MainActor func runPassportAuth(with presenter: UIKit.UIViewController, strategy: FintechSDKAuthInterfaces.FintechAuthorizationStrategy?, shouldCancelPendingAuthorization: Swift.Bool, performDeviceBind: Swift.Bool) async throws(Self.FTSessionError) -> FintechSDKAuthorizationScenario.FTPassportAuthResult
   #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_Concurrency.MainActor func runPassportAuth(with presenter: UIKit.UIViewController, strategy: FintechSDKAuthInterfaces.FintechAuthorizationStrategy?, shouldCancelPendingAuthorization: Swift.Bool, performDeviceBind: Swift.Bool, oauthResultParams: [Swift.String : Swift.String]) async throws(Self.FTSessionError) -> FintechSDKAuthorizationScenario.FTPassportAuthResult
+  #endif
   @_Concurrency.MainActor func runBstOnly(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode) async throws(Self.FTSessionError) -> FintechSDKAuthInterfaces.FintechAuthSession
   @_Concurrency.MainActor func bindBiometricKey(mode: FintechSDKAuthorizationScenario.FTAuthSessionAcquisitionMode) async throws(Self.FTSessionError)
   func logout()

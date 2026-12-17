@@ -116,6 +116,10 @@ import _SwiftConcurrencyShims
 @_spi(Internal) public protocol FTDivKitComponentsReleasing : AnyObject {
   @_spi(Internal) func releaseDivKitComponents(cardId: Swift.String)
 }
+@_spi(Internal) public enum FTPollingRequestContext {
+  @_spi(Internal) public static let explicitStatusQueryKey: Swift.String
+  @_spi(Internal) public static let explicitStatusQueryValue: Swift.String
+}
 final public class FTResultManager {
   public init()
   final public func setResult(_ result: FintechSDKBDUICore.FTScreenResult)

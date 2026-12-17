@@ -152,8 +152,8 @@ import _SwiftConcurrencyShims
   @_spi(Internal) func reportPollingUnmappedError(error: any Swift.Error)
 }
 @_spi(Internal) public protocol FTPWWidgetAnalyticsReporting : Swift.Sendable {
-  @_spi(Internal) func reportWidgetConfigLoaded()
-  @_spi(Internal) func reportWidgetConfigFailed(error: any Swift.Error)
+  @_spi(Internal) func reportWidgetConfigLoaded(trigger: Swift.String)
+  @_spi(Internal) func reportWidgetConfigFailed(trigger: Swift.String, error: any Swift.Error)
   @_spi(Internal) func reportMainScreenOpened(source: Swift.String, isAuthorized: Swift.Bool)
   @_spi(Internal) func reportWidgetAuthState(isAuthorized: Swift.Bool)
   @_spi(Internal) func reportMainScreenConnectButtonClicked()

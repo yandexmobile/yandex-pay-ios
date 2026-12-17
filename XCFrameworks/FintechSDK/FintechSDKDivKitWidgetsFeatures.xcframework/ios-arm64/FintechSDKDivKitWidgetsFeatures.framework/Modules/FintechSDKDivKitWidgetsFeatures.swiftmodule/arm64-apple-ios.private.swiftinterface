@@ -4,7 +4,7 @@
 // swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2
 import Combine
 @_spi(Internal) import FintechSDKAnalyticsInterfaces
-import FintechSDKAuthInterfaces
+@_spi(Internal) import FintechSDKAuthInterfaces
 @_spi(Internal) import FintechSDKBDUICore
 @_spi(Internal) import FintechSDKBDUIFeatures
 import FintechSDKCommonEntity
@@ -43,11 +43,13 @@ import _SwiftConcurrencyShims
 }
 @_spi(Internal) final public class FTWebViewOpenExternalURLHandler : FintechSDKWebViewFeatures.FTWebViewActionHandler {
   @_spi(Internal) final public let name: Swift.String
+  @_spi(Internal) final public let openURL: @_Concurrency.MainActor (Foundation.URL) async -> Swift.Void
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(cookieExchanger: (any FintechSDKAuthInterfaces.FintechCookieExchanger)? = nil)
+  @_spi(Internal) public init(cookieExchanger: (any FintechSDKAuthInterfaces.FintechCookieExchanger)? = nil, openURL: @escaping @_Concurrency.MainActor (Foundation.URL) async -> Swift.Void = { _ = await UIApplication.shared.open($0) })
   #endif
   @_spi(Internal) @_Concurrency.MainActor final public func attach(to context: any FintechSDKWebViewFeatures.FTWebViewHandlerContext)
   @_spi(Internal) @_Concurrency.MainActor final public func handle(model: FintechSDKDivKitWidgetsFeatures.FTWebViewOpenExternalURLHandler.Model, requestId: Swift.String) async
+  @_spi(Internal) @_Concurrency.MainActor final public func urlToOpen(for model: FintechSDKDivKitWidgetsFeatures.FTWebViewOpenExternalURLHandler.Model) async -> Foundation.URL
   @_spi(Internal) @objc deinit
 }
 @_spi(Internal) extension FintechSDKDivKitWidgetsFeatures.FTWebViewOpenExternalURLHandler {
@@ -72,7 +74,7 @@ import _SwiftConcurrencyShims
     }
   }
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(input: FintechSDKExternalAuthWebView.FTExternalAuthWebViewInput, webViewActionHandlersProvider: @escaping @_Concurrency.MainActor (FintechSDKDivKitWidgetsFeatures.FTOpenWebViewDivUrlHandler.AuthLevel) -> [any FintechSDKWebViewFeatures.FTWebViewActionHandler], processCompletedAuthUseCase: any FintechSDKDivKitWidgetsFeatures.FTOpenWebViewProcessCompletedAuthUseCase, queryParametersProvider: (any FintechSDKDivKitWidgetsFeatures.FTOpenWebViewQueryParametersProviding)? = nil, output: FintechSDKExternalAuthWebView.FTExternalAuthWebViewOutput = .init(), cookieExchanger: (any FintechSDKAuthInterfaces.FintechCookieExchanger)? = nil, router: (any FintechSDKBDUICore.FintechBDUIRouter)? = nil, isPathExpressionResolutionEnabled: Swift.Bool = false)
+  @_spi(Internal) public init(input: FintechSDKExternalAuthWebView.FTExternalAuthWebViewInput, webViewActionHandlersProvider: @escaping @_Concurrency.MainActor (FintechSDKDivKitWidgetsFeatures.FTOpenWebViewDivUrlHandler.AuthLevel, Foundation.URL) -> [any FintechSDKWebViewFeatures.FTWebViewActionHandler], processCompletedAuthUseCase: any FintechSDKDivKitWidgetsFeatures.FTOpenWebViewProcessCompletedAuthUseCase, queryParametersProvider: (any FintechSDKDivKitWidgetsFeatures.FTOpenWebViewQueryParametersProviding)? = nil, output: FintechSDKExternalAuthWebView.FTExternalAuthWebViewOutput = .init(), router: (any FintechSDKBDUICore.FintechBDUIRouter)? = nil, isPathExpressionResolutionEnabled: Swift.Bool = false)
   #endif
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) @_Concurrency.MainActor final public func handle(_ url: Foundation.URL, payload: [Swift.String : Any]?, path: Any?, sender: Swift.AnyObject?)
@@ -227,10 +229,10 @@ public enum FintechWidgetState {
   }
 }
 @_spi(Internal) public protocol FTWebViewBSTAcquiring : Swift.Sendable {
-  @_spi(Internal) func acquireBSTToken(mode: FintechSDKDivKitWidgetsFeatures.FTWebViewBSTAcquisitionMode) async throws -> Swift.String
+  @_spi(Internal) func acquireBSTSession(mode: FintechSDKDivKitWidgetsFeatures.FTWebViewBSTAcquisitionMode) async throws -> FintechSDKAuthInterfaces.FintechAuthSession
 }
 @_spi(Internal) public protocol FTWebViewLoginAcquiring : Swift.Sendable {
-  @_spi(Internal) func loginAndAcquireBSTToken(mode: FintechSDKDivKitWidgetsFeatures.FTWebViewBSTAcquisitionMode) async throws -> Swift.String
+  @_spi(Internal) func loginAndAcquireBSTSession(mode: FintechSDKDivKitWidgetsFeatures.FTWebViewBSTAcquisitionMode) async throws -> FintechSDKAuthInterfaces.FintechAuthSession
 }
 @_spi(Internal) public protocol FTWebViewLogoutUseCase : Swift.Sendable {
   @_spi(Internal) func logout() async throws

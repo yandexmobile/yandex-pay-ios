@@ -20,14 +20,18 @@ import zlib
   @_spi(Internal) public static func compress(_ data: Foundation.Data) throws -> Foundation.Data
 }
 @_spi(Internal) @_hasMissingDesignatedInitializers final public class FTDebugLogConsolePrinter : FintechSDKCoreUtils.FTDebugLogReceiving {
-  @_spi(Internal) convenience public init(isEnabled: Swift.Bool, subsystem: Swift.String)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) convenience public init?(isEnabled: Swift.Bool, subsystem: Swift.String)
+  #endif
   @_spi(Internal) final public func receive(_ entry: FintechSDKCoreUtils.FTDebugLogEntry)
   @_spi(Internal) @objc deinit
 }
 @_spi(Internal) public struct FTDebugLogEntry : Swift.Sendable {
+  @_spi(Internal) public static let requestURLKey: Swift.String
   @_spi(Internal) public enum Kind : Swift.Sendable {
     @_spi(Internal) case analytics
     @_spi(Internal) case sdkLogs
+    @_spi(Internal) case requests
     @_spi(Internal) public static func == (a: FintechSDKCoreUtils.FTDebugLogEntry.Kind, b: FintechSDKCoreUtils.FTDebugLogEntry.Kind) -> Swift.Bool
     @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
     @_spi(Internal) public var hashValue: Swift.Int {
@@ -49,15 +53,23 @@ import zlib
   @_spi(Internal) func receive(_ entry: FintechSDKCoreUtils.FTDebugLogEntry)
 }
 @_spi(Internal) final public class FTDebugLogsObserver : Swift.Sendable {
+  @_spi(Internal) final public var hasReceivers: Swift.Bool {
+    @_spi(Internal) get
+  }
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) convenience public init(consolePrinter: FintechSDKCoreUtils.FTDebugLogConsolePrinter?)
   #endif
-  @_spi(Internal) public init(receivers: [any FintechSDKCoreUtils.FTDebugLogReceiving])
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(receivers: [(any FintechSDKCoreUtils.FTDebugLogReceiving)?])
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(receiverProvider: @escaping @Sendable () -> (any FintechSDKCoreUtils.FTDebugLogReceiving)?)
+  #endif
   @_spi(Internal) final public func report(_ entry: FintechSDKCoreUtils.FTDebugLogEntry)
   @_spi(Internal) @objc deinit
 }
 @_spi(Internal) public struct FTDebugLogger {
-  @_spi(Internal) public static func print(_ items: Any..., separator: Swift.String = " ", terminator: Swift.String = "\n")
+  @_spi(Internal) public static func print(_ items: Any..., separator: Swift.String = " ", terminator: Swift.String = "\n", fileID: Swift.StaticString = #fileID)
 }
 @_spi(Internal) extension Foundation.Decimal {
   @_spi(Internal) public var toStringWithDotSeparator: Swift.String {
@@ -607,6 +619,7 @@ public enum FintechSDKInfo {
 }
 @_spi(Internal) public struct FTTextSanitizer : FintechSDKCoreUtils.FTSanitizingText {
   @_spi(Internal) public init(additionalRules: [any FintechSDKCoreUtils.FTRedactRule] = [])
+  @_spi(Internal) public init(additionalRules: [any FintechSDKCoreUtils.FTRedactRule] = [], decodesJSONStrings: Swift.Bool)
   @_spi(Internal) public func sanitize(_ value: Swift.String) -> Swift.String
   @_spi(Internal) public func sanitize(_ parameters: [Swift.String : Swift.String]) -> [Swift.String : Swift.String]
   @_spi(Internal) public func sanitize(_ parameters: [Swift.String : any Swift.Sendable]) -> [Swift.String : any Swift.Sendable]
@@ -614,6 +627,14 @@ public enum FintechSDKInfo {
 @_spi(Internal) public protocol FTRedactRule : Swift.Sendable {
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) func redact(_ value: Swift.String, fieldName: Swift.String?) -> Swift.String
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) func replacement(forField fieldName: Swift.String) -> Swift.String?
+  #endif
+}
+@_spi(Internal) extension FintechSDKCoreUtils.FTRedactRule {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public func replacement(forField fieldName: Swift.String) -> Swift.String?
   #endif
 }
 @_spi(Internal) public protocol FTConnectivityClock : Swift.Sendable {
@@ -764,6 +785,97 @@ final public class DefaultTimeProvider : FintechSDKCoreUtils.TimeProvider {
   final public func getCurrentTimeMs() -> Swift.Int64
   @objc deinit
 }
+@_spi(Internal) final public class FTDebugLogCollector : @unchecked Swift.Sendable {
+  @_spi(Internal) public static let didAppendEntriesNotification: Foundation.Notification.Name
+  @_spi(Internal) public static let entriesUserInfoKey: Swift.String
+  @_spi(Internal) public static let shared: FintechSDKCoreUtils.FTDebugLogCollector
+  @_spi(Internal) public init()
+  @_spi(Internal) final public var entries: [FintechSDKCoreUtils.FTDebugLogRecord] {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) final public var currentPosition: Swift.UInt64 {
+    @_spi(Internal) get
+  }
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) final public func receiver(options: FintechSDKCoreUtils.FTDebugLogOptions) -> (any FintechSDKCoreUtils.FTDebugLogReceiving)?
+  #endif
+  @_spi(Internal) final public func clear()
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) final public func appendEvent(name: Swift.String, parameters: [Swift.String : Swift.String], flow: Swift.String? = nil)
+  #endif
+  @_spi(Internal) @objc deinit
+}
+@_spi(Internal) public enum FTDebugLogExport {
+  @_spi(Internal) public static func text(session: FintechSDKCoreUtils.FTDebugLogSession) -> Swift.String
+  @_spi(Internal) public static func text(_ entry: FintechSDKCoreUtils.FTDebugLogRecord) -> Swift.String
+}
+@_spi(Internal) public struct FTDebugLogRecord : Swift.Identifiable, Swift.Equatable, Swift.Sendable {
+  @_spi(Internal) public enum Channel : Swift.String, Swift.CaseIterable, Swift.Identifiable, Swift.Sendable {
+    @_spi(Internal) case analytics
+    @_spi(Internal) case logs
+    @_spi(Internal) case requests
+    @_spi(Internal) public var id: FintechSDKCoreUtils.FTDebugLogRecord.Channel {
+      @_spi(Internal) get
+    }
+    #if compiler(>=5.3) && $NonescapableTypes
+    @_spi(Internal) public init?(rawValue: Swift.String)
+    #endif
+    @_spi(Internal) public typealias AllCases = [FintechSDKCoreUtils.FTDebugLogRecord.Channel]
+    @_spi(Internal) public typealias ID = FintechSDKCoreUtils.FTDebugLogRecord.Channel
+    @_spi(Internal) public typealias RawValue = Swift.String
+    @_spi(Internal) nonisolated public static var allCases: [FintechSDKCoreUtils.FTDebugLogRecord.Channel] {
+      @_spi(Internal) get
+    }
+    @_spi(Internal) public var rawValue: Swift.String {
+      @_spi(Internal) get
+    }
+  }
+  @_spi(Internal) public let id: Foundation.UUID
+  @_spi(Internal) public let position: Swift.UInt64
+  @_spi(Internal) public let timestamp: Foundation.Date
+  @_spi(Internal) public let name: Swift.String
+  @_spi(Internal) public let parameters: [Swift.String : Swift.String]
+  @_spi(Internal) public let channel: FintechSDKCoreUtils.FTDebugLogRecord.Channel
+  @_spi(Internal) public let flow: Swift.String
+  @_spi(Internal) public let sessionID: Swift.String?
+  @_spi(Internal) public var sessionKey: FintechSDKCoreUtils.FTDebugLogSession.FTKey {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public static func == (lhs: FintechSDKCoreUtils.FTDebugLogRecord, rhs: FintechSDKCoreUtils.FTDebugLogRecord) -> Swift.Bool
+  @_spi(Internal) public typealias ID = Foundation.UUID
+}
+@_spi(Internal) public struct FTDebugLogSession : Swift.Identifiable {
+  @_spi(Internal) public struct FTKey : Swift.Hashable, Swift.Sendable {
+    @_spi(Internal) public let flow: Swift.String
+    @_spi(Internal) public let sessionID: Swift.String?
+    #if compiler(>=5.3) && $NonescapableTypes
+    @_spi(Internal) public init(flow: Swift.String, sessionID: Swift.String?)
+    #endif
+    @_spi(Internal) public static func == (a: FintechSDKCoreUtils.FTDebugLogSession.FTKey, b: FintechSDKCoreUtils.FTDebugLogSession.FTKey) -> Swift.Bool
+    @_spi(Internal) public func hash(into hasher: inout Swift.Hasher)
+    @_spi(Internal) public var hashValue: Swift.Int {
+      @_spi(Internal) get
+    }
+  }
+  @_spi(Internal) public let id: FintechSDKCoreUtils.FTDebugLogSession.FTKey
+  @_spi(Internal) public var entries: [FintechSDKCoreUtils.FTDebugLogRecord]
+  @_spi(Internal) public var title: Swift.String {
+    @_spi(Internal) get
+  }
+  @_spi(Internal) public static func group(_ entries: [FintechSDKCoreUtils.FTDebugLogRecord]) -> [FintechSDKCoreUtils.FTDebugLogSession]
+  @_spi(Internal) public typealias ID = FintechSDKCoreUtils.FTDebugLogSession.FTKey
+}
+@_spi(Internal) public struct FTDebugLogOptions : Swift.OptionSet, Swift.Sendable {
+  @_spi(Internal) public let rawValue: Swift.Int
+  @_spi(Internal) public init(rawValue: Swift.Int)
+  @_spi(Internal) public static let analytics: FintechSDKCoreUtils.FTDebugLogOptions
+  @_spi(Internal) public static let sdkLogs: FintechSDKCoreUtils.FTDebugLogOptions
+  @_spi(Internal) public static let requests: FintechSDKCoreUtils.FTDebugLogOptions
+  @_spi(Internal) public static let all: FintechSDKCoreUtils.FTDebugLogOptions
+  @_spi(Internal) public typealias ArrayLiteralElement = FintechSDKCoreUtils.FTDebugLogOptions
+  @_spi(Internal) public typealias Element = FintechSDKCoreUtils.FTDebugLogOptions
+  @_spi(Internal) public typealias RawValue = Swift.Int
+}
 @_spi(Internal) public protocol FTLogger : Swift.Sendable {
   @_spi(Internal) func info(_ message: Swift.String, data: any Swift.Sendable)
   @_spi(Internal) func debug(_ message: Swift.String, data: any Swift.Sendable)
@@ -815,7 +927,10 @@ final public class DefaultTimeProvider : FintechSDKCoreUtils.TimeProvider {
   }
 }
 @_spi(Internal) final public class FTLoggerImpl : FintechSDKCoreUtils.FTLogger, Swift.Sendable {
-  @_spi(Internal) public init(module: Swift.String, observer: FintechSDKCoreUtils.FTDebugLogsObserver)
+  @_spi(Internal) convenience public init(module: Swift.String, observer: FintechSDKCoreUtils.FTDebugLogsObserver)
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(module: Swift.String, observer: FintechSDKCoreUtils.FTDebugLogsObserver, collectionFlow: Swift.String? = nil, sessionIDProvider: @escaping @Sendable () -> Swift.String?)
+  #endif
   @_spi(Internal) final public func info(_ message: Swift.String, data: any Swift.Sendable)
   @_spi(Internal) final public func debug(_ message: Swift.String, data: any Swift.Sendable)
   #if compiler(>=5.3) && $NonescapableTypes
@@ -883,5 +998,8 @@ extension FintechSDKCoreUtils.FintechApiBaseUrlType : Swift.RawRepresentable {}
 @_spi(Internal) extension FintechSDKCoreUtils.FTConnectivitySnapshot.Source : Swift.RawRepresentable {}
 @_spi(Internal) extension FintechSDKCoreUtils.FTPathStatus.Status : Swift.Hashable {}
 @_spi(Internal) extension FintechSDKCoreUtils.FTPathStatus.Status : Swift.RawRepresentable {}
+@_spi(Internal) extension FintechSDKCoreUtils.FTDebugLogRecord.Channel : Swift.Equatable {}
+@_spi(Internal) extension FintechSDKCoreUtils.FTDebugLogRecord.Channel : Swift.Hashable {}
+@_spi(Internal) extension FintechSDKCoreUtils.FTDebugLogRecord.Channel : Swift.RawRepresentable {}
 @_spi(Internal) extension FintechSDKCoreUtils.FTLogKind : Swift.Equatable {}
 @_spi(Internal) extension FintechSDKCoreUtils.FTLogKind : Swift.Hashable {}

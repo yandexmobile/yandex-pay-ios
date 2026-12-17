@@ -98,7 +98,9 @@ public struct FintechBenefitsWidgetModel : Swift.Sendable, Swift.Hashable {
   @objc deinit
 }
 public enum YPAssistantModule {
+  public typealias LinkHandler = @_Concurrency.MainActor @Sendable (Foundation.URL, UIKit.UIWindow) async throws -> (@_Concurrency.MainActor @Sendable () -> Swift.Void)?
   public static func module(merchant: YandexPayConfiguration.YPSDKMerchant) -> YandexPayAssistant.YPAssistantModuleDescriptor
+  public static func module(merchant: YandexPayConfiguration.YPSDKMerchant, prepareLink: @escaping YandexPayAssistant.YPAssistantModule.LinkHandler) -> YandexPayAssistant.YPAssistantModuleDescriptor
 }
 @_hasMissingDesignatedInitializers final public class YPAssistantModuleAPI {
   #if compiler(>=5.3) && $NonescapableTypes
@@ -115,7 +117,7 @@ public enum YPAssistantModule {
   #endif
   @objc deinit
 }
-final public class YPAssistantModuleDescriptor : YandexPayConfiguration.YPayModule {
+@_hasMissingDesignatedInitializers final public class YPAssistantModuleDescriptor : YandexPayConfiguration.YPayModule {
   public init(merchant: YandexPayConfiguration.YPSDKMerchant)
   @_Concurrency.MainActor final public func configure(with configuration: YandexPayConfiguration.YPay)
   final public var urlHandlers: [any YandexPayConfiguration.YPayURLHandler] {

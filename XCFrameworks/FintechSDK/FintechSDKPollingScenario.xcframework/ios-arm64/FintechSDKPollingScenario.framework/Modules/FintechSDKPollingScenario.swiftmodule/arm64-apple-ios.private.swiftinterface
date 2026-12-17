@@ -2,7 +2,7 @@
 // swift-compiler-version: Apple Swift version 6.2 effective-5.10 (swiftlang-6.2.0.19.9 clang-1700.3.19.1)
 // swift-module-flags: -target arm64-apple-ios15.0 -enable-objc-interop -enable-library-evolution -swift-version 5 -enforce-exclusivity=checked -O -enable-experimental-feature DebugDescriptionMacro -enable-bare-slash-regex -module-name FintechSDKPollingScenario -package-name FintechSDK
 // swift-module-flags-ignorable: -no-verify-emitted-module-interface -formal-cxx-interoperability-mode=off -interface-compiler-version 6.2
-import FintechSDKBDUICore
+@_spi(Internal) import FintechSDKBDUICore
 @_spi(Internal) import FintechSDKBDUIFeatures
 @_spi(Internal) import FintechSDKCoreUI
 @_spi(Internal) import FintechSDKCoreUtils
@@ -13,8 +13,10 @@ import UIKit
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
+@_spi(Internal) public typealias FTPollingParams = (transactionId: Swift.String?, paymentUrl: Swift.String?, checkoutOrderId: Swift.String?, quickpayId: Swift.String?)
 @_spi(Internal) public typealias FTPollingParamsUseCases = FintechSDKPollingScenario.FTGetPollingParams & FintechSDKPollingScenario.FTProvidePollingParams
 @_spi(Internal) public protocol FTProvidePollingParams : Swift.Sendable {
+  @_spi(Internal) func setOrder(_ parameters: FintechSDKPollingScenario.FTPollingParams) async
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) func setTransaction(id: Swift.String?) async
   #endif
@@ -29,6 +31,7 @@ import _SwiftConcurrencyShims
   #endif
 }
 @_spi(Internal) public protocol FTGetPollingParams : Swift.Sendable {
+  @_spi(Internal) func getOrder() async -> FintechSDKPollingScenario.FTPollingParams
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) func getTransactionId() async -> Swift.String?
   #endif
@@ -70,6 +73,7 @@ import _SwiftConcurrencyShims
   }
 }
 @_spi(Internal) extension FintechSDKPollingScenario.FTPollingParamsInteractor : FintechSDKPollingScenario.FTProvidePollingParams {
+  @_spi(Internal) public func setOrder(_ parameters: FintechSDKPollingScenario.FTPollingParams)
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) public func setTransaction(id: Swift.String?)
   #endif
@@ -84,6 +88,7 @@ import _SwiftConcurrencyShims
   #endif
 }
 @_spi(Internal) extension FintechSDKPollingScenario.FTPollingParamsInteractor : FintechSDKPollingScenario.FTGetPollingParams {
+  @_spi(Internal) public func getOrder() -> FintechSDKPollingScenario.FTPollingParams
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) public func getTransactionId() -> Swift.String?
   #endif

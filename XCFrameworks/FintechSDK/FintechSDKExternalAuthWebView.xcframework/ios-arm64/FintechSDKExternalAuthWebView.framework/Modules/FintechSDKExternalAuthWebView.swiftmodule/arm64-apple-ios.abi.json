@@ -254,6 +254,40 @@
       },
       {
         "kind": "Import",
+        "name": "FintechSDKAnalyticsInterfaces",
+        "printedName": "FintechSDKAnalyticsInterfaces",
+        "declKind": "Import",
+        "moduleName": "FintechSDKExternalAuthWebView"
+      },
+      {
+        "kind": "Import",
+        "name": "FintechSDKNetworkInterfaces",
+        "printedName": "FintechSDKNetworkInterfaces",
+        "declKind": "Import",
+        "moduleName": "FintechSDKExternalAuthWebView"
+      },
+      {
+        "kind": "Import",
+        "name": "FintechSDKAuthInterfaces",
+        "printedName": "FintechSDKAuthInterfaces",
+        "declKind": "Import",
+        "moduleName": "FintechSDKExternalAuthWebView",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "Import",
+        "name": "FintechSDKAuthorizationScenario",
+        "printedName": "FintechSDKAuthorizationScenario",
+        "declKind": "Import",
+        "moduleName": "FintechSDKExternalAuthWebView",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "Import",
         "name": "FintechSDKCoreUI",
         "printedName": "FintechSDKCoreUI",
         "declKind": "Import",
@@ -296,20 +330,6 @@
         "kind": "Import",
         "name": "Combine",
         "printedName": "Combine",
-        "declKind": "Import",
-        "moduleName": "FintechSDKExternalAuthWebView"
-      },
-      {
-        "kind": "Import",
-        "name": "FintechSDKAnalyticsInterfaces",
-        "printedName": "FintechSDKAnalyticsInterfaces",
-        "declKind": "Import",
-        "moduleName": "FintechSDKExternalAuthWebView"
-      },
-      {
-        "kind": "Import",
-        "name": "FintechSDKNetworkInterfaces",
-        "printedName": "FintechSDKNetworkInterfaces",
         "declKind": "Import",
         "moduleName": "FintechSDKExternalAuthWebView"
       },
@@ -739,6 +759,16 @@
         "printedName": "FintechSDKNetworkInterfaces",
         "declKind": "Import",
         "moduleName": "FintechSDKExternalAuthWebView"
+      },
+      {
+        "kind": "Import",
+        "name": "FintechSDKAuthorizationScenario",
+        "printedName": "FintechSDKAuthorizationScenario",
+        "declKind": "Import",
+        "moduleName": "FintechSDKExternalAuthWebView",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
       },
       {
         "kind": "Import",
@@ -1970,47 +2000,27 @@
           },
           {
             "kind": "Var",
-            "name": "initialBSTProvider",
-            "printedName": "initialBSTProvider",
+            "name": "initialSessionProvider",
+            "printedName": "initialSessionProvider",
             "children": [
               {
                 "kind": "TypeNominal",
                 "name": "Optional",
-                "printedName": "(() async -> Swift.String?)?",
+                "printedName": "(any FintechSDKAuthorizationScenario.FTAuthSessionGetUseCase)?",
                 "children": [
                   {
-                    "kind": "TypeFunc",
-                    "name": "Function",
-                    "printedName": "() async -> Swift.String?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Optional",
-                        "printedName": "Swift.String?",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "String",
-                            "printedName": "Swift.String",
-                            "usr": "s:SS"
-                          }
-                        ],
-                        "usr": "s:Sq"
-                      },
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Void",
-                        "printedName": "()"
-                      }
-                    ]
+                    "kind": "TypeNominal",
+                    "name": "FTAuthSessionGetUseCase",
+                    "printedName": "any FintechSDKAuthorizationScenario.FTAuthSessionGetUseCase",
+                    "usr": "s:31FintechSDKAuthorizationScenario23FTAuthSessionGetUseCaseP"
                   }
                 ],
                 "usr": "s:Sq"
               }
             ],
             "declKind": "Var",
-            "usr": "s:29FintechSDKExternalAuthWebView010FTExternalcdE5InputV18initialBSTProviderSSSgyYaYbcSgvp",
-            "mangledName": "$s29FintechSDKExternalAuthWebView010FTExternalcdE5InputV18initialBSTProviderSSSgyYaYbcSgvp",
+            "usr": "s:29FintechSDKExternalAuthWebView010FTExternalcdE5InputV22initialSessionProvider0A24SDKAuthorizationScenario06FTAuthI10GetUseCase_pSgvp",
+            "mangledName": "$s29FintechSDKExternalAuthWebView010FTExternalcdE5InputV22initialSessionProvider0A24SDKAuthorizationScenario06FTAuthI10GetUseCase_pSgvp",
             "moduleName": "FintechSDKExternalAuthWebView",
             "declAttributes": [
               "HasInitialValue",
@@ -2030,41 +2040,21 @@
                   {
                     "kind": "TypeNominal",
                     "name": "Optional",
-                    "printedName": "(() async -> Swift.String?)?",
+                    "printedName": "(any FintechSDKAuthorizationScenario.FTAuthSessionGetUseCase)?",
                     "children": [
                       {
-                        "kind": "TypeFunc",
-                        "name": "Function",
-                        "printedName": "() async -> Swift.String?",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "Optional",
-                            "printedName": "Swift.String?",
-                            "children": [
-                              {
-                                "kind": "TypeNominal",
-                                "name": "String",
-                                "printedName": "Swift.String",
-                                "usr": "s:SS"
-                              }
-                            ],
-                            "usr": "s:Sq"
-                          },
-                          {
-                            "kind": "TypeNominal",
-                            "name": "Void",
-                            "printedName": "()"
-                          }
-                        ]
+                        "kind": "TypeNominal",
+                        "name": "FTAuthSessionGetUseCase",
+                        "printedName": "any FintechSDKAuthorizationScenario.FTAuthSessionGetUseCase",
+                        "usr": "s:31FintechSDKAuthorizationScenario23FTAuthSessionGetUseCaseP"
                       }
                     ],
                     "usr": "s:Sq"
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:29FintechSDKExternalAuthWebView010FTExternalcdE5InputV18initialBSTProviderSSSgyYaYbcSgvg",
-                "mangledName": "$s29FintechSDKExternalAuthWebView010FTExternalcdE5InputV18initialBSTProviderSSSgyYaYbcSgvg",
+                "usr": "s:29FintechSDKExternalAuthWebView010FTExternalcdE5InputV22initialSessionProvider0A24SDKAuthorizationScenario06FTAuthI10GetUseCase_pSgvg",
+                "mangledName": "$s29FintechSDKExternalAuthWebView010FTExternalcdE5InputV22initialSessionProvider0A24SDKAuthorizationScenario06FTAuthI10GetUseCase_pSgvg",
                 "moduleName": "FintechSDKExternalAuthWebView",
                 "implicit": true,
                 "spi_group_names": [
@@ -2085,41 +2075,21 @@
                   {
                     "kind": "TypeNominal",
                     "name": "Optional",
-                    "printedName": "(() async -> Swift.String?)?",
+                    "printedName": "(any FintechSDKAuthorizationScenario.FTAuthSessionGetUseCase)?",
                     "children": [
                       {
-                        "kind": "TypeFunc",
-                        "name": "Function",
-                        "printedName": "() async -> Swift.String?",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "Optional",
-                            "printedName": "Swift.String?",
-                            "children": [
-                              {
-                                "kind": "TypeNominal",
-                                "name": "String",
-                                "printedName": "Swift.String",
-                                "usr": "s:SS"
-                              }
-                            ],
-                            "usr": "s:Sq"
-                          },
-                          {
-                            "kind": "TypeNominal",
-                            "name": "Void",
-                            "printedName": "()"
-                          }
-                        ]
+                        "kind": "TypeNominal",
+                        "name": "FTAuthSessionGetUseCase",
+                        "printedName": "any FintechSDKAuthorizationScenario.FTAuthSessionGetUseCase",
+                        "usr": "s:31FintechSDKAuthorizationScenario23FTAuthSessionGetUseCaseP"
                       }
                     ],
                     "usr": "s:Sq"
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:29FintechSDKExternalAuthWebView010FTExternalcdE5InputV18initialBSTProviderSSSgyYaYbcSgvs",
-                "mangledName": "$s29FintechSDKExternalAuthWebView010FTExternalcdE5InputV18initialBSTProviderSSSgyYaYbcSgvs",
+                "usr": "s:29FintechSDKExternalAuthWebView010FTExternalcdE5InputV22initialSessionProvider0A24SDKAuthorizationScenario06FTAuthI10GetUseCase_pSgvs",
+                "mangledName": "$s29FintechSDKExternalAuthWebView010FTExternalcdE5InputV22initialSessionProvider0A24SDKAuthorizationScenario06FTAuthI10GetUseCase_pSgvs",
                 "moduleName": "FintechSDKExternalAuthWebView",
                 "implicit": true,
                 "spi_group_names": [
@@ -2139,8 +2109,8 @@
                   }
                 ],
                 "declKind": "Accessor",
-                "usr": "s:29FintechSDKExternalAuthWebView010FTExternalcdE5InputV18initialBSTProviderSSSgyYaYbcSgvM",
-                "mangledName": "$s29FintechSDKExternalAuthWebView010FTExternalcdE5InputV18initialBSTProviderSSSgyYaYbcSgvM",
+                "usr": "s:29FintechSDKExternalAuthWebView010FTExternalcdE5InputV22initialSessionProvider0A24SDKAuthorizationScenario06FTAuthI10GetUseCase_pSgvM",
+                "mangledName": "$s29FintechSDKExternalAuthWebView010FTExternalcdE5InputV22initialSessionProvider0A24SDKAuthorizationScenario06FTAuthI10GetUseCase_pSgvM",
                 "moduleName": "FintechSDKExternalAuthWebView",
                 "implicit": true,
                 "spi_group_names": [
@@ -2250,7 +2220,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(merchantID:environment:loginService:accountManager:presentationContextProvider:networkChallengeHandlerFactory:eventReporter:payEventReporter:errorReporter:identifiersProvider:sourceSDK:loginSource:url:authStrategy:partnerAuthStateProvider:forceDoubleAuth:initialBSTProvider:isBackGestureEnabled:)",
+            "printedName": "init(merchantID:environment:loginService:accountManager:presentationContextProvider:networkChallengeHandlerFactory:eventReporter:payEventReporter:errorReporter:identifiersProvider:sourceSDK:loginSource:url:authStrategy:partnerAuthStateProvider:forceDoubleAuth:initialSessionProvider:isBackGestureEnabled:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -2405,33 +2375,13 @@
               {
                 "kind": "TypeNominal",
                 "name": "Optional",
-                "printedName": "(() async -> Swift.String?)?",
+                "printedName": "(any FintechSDKAuthorizationScenario.FTAuthSessionGetUseCase)?",
                 "children": [
                   {
-                    "kind": "TypeFunc",
-                    "name": "Function",
-                    "printedName": "() async -> Swift.String?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Optional",
-                        "printedName": "Swift.String?",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "String",
-                            "printedName": "Swift.String",
-                            "usr": "s:SS"
-                          }
-                        ],
-                        "usr": "s:Sq"
-                      },
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Void",
-                        "printedName": "()"
-                      }
-                    ]
+                    "kind": "TypeNominal",
+                    "name": "FTAuthSessionGetUseCase",
+                    "printedName": "any FintechSDKAuthorizationScenario.FTAuthSessionGetUseCase",
+                    "usr": "s:31FintechSDKAuthorizationScenario23FTAuthSessionGetUseCaseP"
                   }
                 ],
                 "hasDefaultArg": true,
@@ -2454,8 +2404,8 @@
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:29FintechSDKExternalAuthWebView010FTExternalcdE5InputV10merchantID11environment12loginService14accountManager27presentationContextProvider30networkChallengeHandlerFactory13eventReporter08payEventW005errorW0011identifiersQ09sourceSDK0K6Source3url12authStrategy07partnerc5StateQ0011forceDoubleC018initialBSTProvider20isBackGestureEnabledACSS_0A15SDKCommonEntity0A14SDKEnvironmentO0A17SDKAuthInterfaces0a5LoginL0_pAY0a7AccountN7Adapter_p0A9SDKCoreUI014FTPresentationP9Providing_p0A20SDKNetworkInterfaces0a7NetworkstU0_p0A22SDKAnalyticsInterfaces0a9AnalyticsyW0_pA4_A5__pA4_0a14AnalyticsErrorW0_pA4_22FTIdentifiersProviding_pS2S10Foundation3URLVSgAY0A21AuthorizationStrategyOSgSbSgycSgSbSSSgyYaYbcSgA15_tcfc",
-            "mangledName": "$s29FintechSDKExternalAuthWebView010FTExternalcdE5InputV10merchantID11environment12loginService14accountManager27presentationContextProvider30networkChallengeHandlerFactory13eventReporter08payEventW005errorW0011identifiersQ09sourceSDK0K6Source3url12authStrategy07partnerc5StateQ0011forceDoubleC018initialBSTProvider20isBackGestureEnabledACSS_0A15SDKCommonEntity0A14SDKEnvironmentO0A17SDKAuthInterfaces0a5LoginL0_pAY0a7AccountN7Adapter_p0A9SDKCoreUI014FTPresentationP9Providing_p0A20SDKNetworkInterfaces0a7NetworkstU0_p0A22SDKAnalyticsInterfaces0a9AnalyticsyW0_pA4_A5__pA4_0a14AnalyticsErrorW0_pA4_22FTIdentifiersProviding_pS2S10Foundation3URLVSgAY0A21AuthorizationStrategyOSgSbSgycSgSbSSSgyYaYbcSgA15_tcfc",
+            "usr": "s:29FintechSDKExternalAuthWebView010FTExternalcdE5InputV10merchantID11environment12loginService14accountManager27presentationContextProvider30networkChallengeHandlerFactory13eventReporter08payEventW005errorW0011identifiersQ09sourceSDK0K6Source3url12authStrategy07partnerc5StateQ0011forceDoubleC0014initialSessionQ020isBackGestureEnabledACSS_0A15SDKCommonEntity0A14SDKEnvironmentO0A17SDKAuthInterfaces0a5LoginL0_pAY0a7AccountN7Adapter_p0A9SDKCoreUI014FTPresentationP9Providing_p0A20SDKNetworkInterfaces0a7NetworkstU0_p0A22SDKAnalyticsInterfaces0a9AnalyticsyW0_pA4_A5__pA4_0a14AnalyticsErrorW0_pA4_22FTIdentifiersProviding_pS2S10Foundation3URLVSgAY0A21AuthorizationStrategyOSgSbSgycSgSb0A24SDKAuthorizationScenario23FTAuthSessionGetUseCase_pSgA15_tcfc",
+            "mangledName": "$s29FintechSDKExternalAuthWebView010FTExternalcdE5InputV10merchantID11environment12loginService14accountManager27presentationContextProvider30networkChallengeHandlerFactory13eventReporter08payEventW005errorW0011identifiersQ09sourceSDK0K6Source3url12authStrategy07partnerc5StateQ0011forceDoubleC0014initialSessionQ020isBackGestureEnabledACSS_0A15SDKCommonEntity0A14SDKEnvironmentO0A17SDKAuthInterfaces0a5LoginL0_pAY0a7AccountN7Adapter_p0A9SDKCoreUI014FTPresentationP9Providing_p0A20SDKNetworkInterfaces0a7NetworkstU0_p0A22SDKAnalyticsInterfaces0a9AnalyticsyW0_pA4_A5__pA4_0a14AnalyticsErrorW0_pA4_22FTIdentifiersProviding_pS2S10Foundation3URLVSgAY0A21AuthorizationStrategyOSgSbSgycSgSb0A24SDKAuthorizationScenario23FTAuthSessionGetUseCase_pSgA15_tcfc",
             "moduleName": "FintechSDKExternalAuthWebView",
             "declAttributes": [
               "AccessControl"
@@ -3875,287 +3825,301 @@
   },
   "ConstValues": [
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/Container\/FTExternalAuthWebViewContainer.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/Container\/FTExternalAuthWebViewContainer.swift",
       "kind": "StringLiteral",
       "offset": 4138,
       "length": 23,
       "value": "\"external_auth_webview\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/Network\/FTExternalAuthWebViewRequestHeadersBuilder.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/Network\/FTExternalAuthWebViewRequestHeadersBuilder.swift",
       "kind": "StringLiteral",
       "offset": 994,
       "length": 5,
       "value": "\"ios\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/Network\/URL\/FTExternalAuthWebViewURLProvider.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/Network\/URL\/FTExternalAuthWebViewURLProvider.swift",
       "kind": "StringLiteral",
       "offset": 944,
       "length": 15,
       "value": "\"auth_merchant\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/Network\/URL\/FTExternalAuthWebViewURLProvider.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/Network\/URL\/FTExternalAuthWebViewURLProvider.swift",
       "kind": "StringLiteral",
       "offset": 991,
       "length": 13,
       "value": "\"merchant_id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewHostingController.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewHostingController.swift",
       "kind": "BooleanLiteral",
-      "offset": 407,
+      "offset": 438,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "BooleanLiteral",
-      "offset": 1270,
+      "offset": 1375,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "BooleanLiteral",
-      "offset": 1313,
+      "offset": 1418,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "IntegerLiteral",
-      "offset": 1571,
+      "offset": 1676,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "IntegerLiteral",
-      "offset": 1624,
+      "offset": 1729,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "BooleanLiteral",
-      "offset": 1741,
+      "offset": 2117,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "Dictionary",
-      "offset": 2225,
+      "offset": 2601,
       "length": 3,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "BooleanLiteral",
-      "offset": 4323,
+      "offset": 5008,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "StringLiteral",
-      "offset": 6097,
+      "offset": 6782,
       "length": 16,
       "value": "\"webview_opened\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "StringLiteral",
-      "offset": 6142,
+      "offset": 6827,
       "length": 27,
       "value": "\"webview_page_load_started\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "StringLiteral",
-      "offset": 6198,
+      "offset": 6883,
       "length": 16,
       "value": "\"webview_loaded\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "StringLiteral",
-      "offset": 6243,
+      "offset": 6928,
       "length": 25,
       "value": "\"webview_page_load_error\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "StringLiteral",
-      "offset": 6297,
+      "offset": 6982,
       "length": 21,
       "value": "\"pay_loginwall_shown\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "StringLiteral",
-      "offset": 6347,
+      "offset": 7032,
       "length": 22,
       "value": "\"pay_loginwall_failed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "StringLiteral",
-      "offset": 6398,
+      "offset": 7083,
       "length": 25,
       "value": "\"pay_loginwall_cancelled\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "StringLiteral",
-      "offset": 6485,
+      "offset": 7170,
       "length": 23,
       "value": "\"external_auth_webview\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "StringLiteral",
-      "offset": 6538,
+      "offset": 7223,
       "length": 5,
       "value": "\"url\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "StringLiteral",
-      "offset": 6573,
+      "offset": 7258,
       "length": 7,
       "value": "\"error\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "StringLiteral",
-      "offset": 6610,
+      "offset": 7295,
       "length": 16,
       "value": "\"loginwall_type\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "StringLiteral",
-      "offset": 6656,
+      "offset": 7341,
       "length": 8,
       "value": "\"source\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "StringLiteral",
-      "offset": 6726,
+      "offset": 7411,
       "length": 7,
       "value": "\"merch\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 7492,
+      "length": 1,
+      "value": "0"
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
+      "kind": "IntegerLiteral",
+      "offset": 7541,
+      "length": 1,
+      "value": "1"
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/FTExternalAuthWebViewModel.swift",
       "kind": "StringLiteral",
-      "offset": 6795,
+      "offset": 7576,
       "length": 10,
       "value": "\"nativeAM\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/Handlers\/FTExternalAuthWebViewCloseHandler.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/Handlers\/FTExternalAuthWebViewCloseHandler.swift",
       "kind": "StringLiteral",
       "offset": 165,
       "length": 7,
       "value": "\"close\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/Handlers\/FTExternalAuthWebViewLoginHandler.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/Handlers\/FTExternalAuthWebViewLoginHandler.swift",
       "kind": "StringLiteral",
       "offset": 593,
       "length": 7,
       "value": "\"login\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/Handlers\/FTExternalAuthWebViewLoginHandler.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/Handlers\/FTExternalAuthWebViewLoginHandler.swift",
       "kind": "BooleanLiteral",
       "offset": 1055,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/Loading\/FTExternalAuthWebViewLoadingScreenFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/Loading\/FTExternalAuthWebViewLoadingScreenFactory.swift",
       "kind": "StringLiteral",
       "offset": 1747,
       "length": 26,
       "value": "\"auth_loader_screen_shown\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/Loading\/FTExternalAuthWebViewLoadingScreenFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/Loading\/FTExternalAuthWebViewLoadingScreenFactory.swift",
       "kind": "StringLiteral",
       "offset": 1800,
       "length": 30,
       "value": "\"auth_loader_screen_cancelled\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/Loading\/FTExternalAuthWebViewLoadingScreenFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Private\/WebView\/Loading\/FTExternalAuthWebViewLoadingScreenFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 2862,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FTExternalAuthWebViewFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FTExternalAuthWebViewFactory.swift",
       "kind": "Array",
       "offset": 381,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FTExternalAuthWebViewFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FTExternalAuthWebViewFactory.swift",
       "kind": "BooleanLiteral",
-      "offset": 3868,
+      "offset": 3978,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FTExternalAuthWebViewInput.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FTExternalAuthWebViewInput.swift",
       "kind": "BooleanLiteral",
-      "offset": 2080,
+      "offset": 2137,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FTLoginwallAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FTLoginwallAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 1093,
       "length": 14,
       "value": "\"login_source\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FTLoginwallAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FTLoginwallAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 1140,
       "length": 16,
       "value": "\"source_snippet\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FTLoginwallAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FTLoginwallAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 1183,
       "length": 9,
       "value": "\"surface\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FTLoginwallAnalyticsParams.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FTLoginwallAnalyticsParams.swift",
       "kind": "StringLiteral",
       "offset": 1221,
       "length": 12,
       "value": "\"target_url\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FintechLoginServiceError+ExternalAuthMissingMerchAuth.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FintechLoginServiceError+ExternalAuthMissingMerchAuth.swift",
       "kind": "StringLiteral",
       "offset": 677,
       "length": 23,
       "value": "\"FTExternalAuthWebView\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FintechLoginServiceError+ExternalAuthMissingMerchAuth.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/ExternalAuthWebView\/Public\/FintechLoginServiceError+ExternalAuthMissingMerchAuth.swift",
       "kind": "IntegerLiteral",
       "offset": 757,
       "length": 1,

@@ -13,6 +13,16 @@
       },
       {
         "kind": "Import",
+        "name": "FintechSDKAuthInterfaces",
+        "printedName": "FintechSDKAuthInterfaces",
+        "declKind": "Import",
+        "moduleName": "FintechSDKDivKitWidgetsFeatures",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "Import",
         "name": "FintechSDKWebViewFeatures",
         "printedName": "FintechSDKWebViewFeatures",
         "declKind": "Import",
@@ -720,9 +730,87 @@
             ]
           },
           {
+            "kind": "Var",
+            "name": "openURL",
+            "printedName": "openURL",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Foundation.URL) async -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "URL",
+                    "printedName": "Foundation.URL",
+                    "usr": "s:10Foundation3URLV"
+                  }
+                ]
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:31FintechSDKDivKitWidgetsFeatures31FTWebViewOpenExternalURLHandlerC7openURLyy10Foundation0L0VYaScMYccvp",
+            "mangledName": "$s31FintechSDKDivKitWidgetsFeatures31FTWebViewOpenExternalURLHandlerC7openURLyy10Foundation0L0VYaScMYccvp",
+            "moduleName": "FintechSDKDivKitWidgetsFeatures",
+            "declAttributes": [
+              "Final",
+              "HasStorage",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Foundation.URL) async -> ()",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Void",
+                        "printedName": "()"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "URL",
+                        "printedName": "Foundation.URL",
+                        "usr": "s:10Foundation3URLV"
+                      }
+                    ]
+                  }
+                ],
+                "declKind": "Accessor",
+                "usr": "s:31FintechSDKDivKitWidgetsFeatures31FTWebViewOpenExternalURLHandlerC7openURLyy10Foundation0L0VYaScMYccvg",
+                "mangledName": "$s31FintechSDKDivKitWidgetsFeatures31FTWebViewOpenExternalURLHandlerC7openURLyy10Foundation0L0VYaScMYccvg",
+                "moduleName": "FintechSDKDivKitWidgetsFeatures",
+                "implicit": true,
+                "declAttributes": [
+                  "Final"
+                ],
+                "spi_group_names": [
+                  "Internal"
+                ],
+                "accessorKind": "get"
+              }
+            ]
+          },
+          {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(cookieExchanger:)",
+            "printedName": "init(cookieExchanger:openURL:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -744,11 +832,30 @@
                 ],
                 "hasDefaultArg": true,
                 "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Foundation.URL) async -> ()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Void",
+                    "printedName": "()"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "URL",
+                    "printedName": "Foundation.URL",
+                    "usr": "s:10Foundation3URLV"
+                  }
+                ],
+                "hasDefaultArg": true
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:31FintechSDKDivKitWidgetsFeatures31FTWebViewOpenExternalURLHandlerC15cookieExchangerAC0A17SDKAuthInterfaces0a6CookieL0_pSg_tcfc",
-            "mangledName": "$s31FintechSDKDivKitWidgetsFeatures31FTWebViewOpenExternalURLHandlerC15cookieExchangerAC0A17SDKAuthInterfaces0a6CookieL0_pSg_tcfc",
+            "usr": "s:31FintechSDKDivKitWidgetsFeatures31FTWebViewOpenExternalURLHandlerC15cookieExchanger7openURLAC0A17SDKAuthInterfaces0a6CookieL0_pSg_y10Foundation0N0VYaScMYcctcfc",
+            "mangledName": "$s31FintechSDKDivKitWidgetsFeatures31FTWebViewOpenExternalURLHandlerC15cookieExchanger7openURLAC0A17SDKAuthInterfaces0a6CookieL0_pSg_y10Foundation0N0VYaScMYcctcfc",
             "moduleName": "FintechSDKDivKitWidgetsFeatures",
             "declAttributes": [
               "AccessControl"
@@ -815,6 +922,38 @@
             "declKind": "Func",
             "usr": "s:31FintechSDKDivKitWidgetsFeatures31FTWebViewOpenExternalURLHandlerC6handle5model9requestIdyAC5ModelV_SStYaF",
             "mangledName": "$s31FintechSDKDivKitWidgetsFeatures31FTWebViewOpenExternalURLHandlerC6handle5model9requestIdyAC5ModelV_SStYaF",
+            "moduleName": "FintechSDKDivKitWidgetsFeatures",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "Custom"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "urlToOpen",
+            "printedName": "urlToOpen(for:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Model",
+                "printedName": "FintechSDKDivKitWidgetsFeatures.FTWebViewOpenExternalURLHandler.Model",
+                "usr": "s:31FintechSDKDivKitWidgetsFeatures31FTWebViewOpenExternalURLHandlerC5ModelV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:31FintechSDKDivKitWidgetsFeatures31FTWebViewOpenExternalURLHandlerC05urlToH03for10Foundation3URLVAC5ModelV_tYaF",
+            "mangledName": "$s31FintechSDKDivKitWidgetsFeatures31FTWebViewOpenExternalURLHandlerC05urlToH03for10Foundation3URLVAC5ModelV_tYaF",
             "moduleName": "FintechSDKDivKitWidgetsFeatures",
             "declAttributes": [
               "Final",
@@ -1108,13 +1247,6 @@
         "kind": "Import",
         "name": "FintechSDKCommonEntity",
         "printedName": "FintechSDKCommonEntity",
-        "declKind": "Import",
-        "moduleName": "FintechSDKDivKitWidgetsFeatures"
-      },
-      {
-        "kind": "Import",
-        "name": "FintechSDKAuthInterfaces",
-        "printedName": "FintechSDKAuthInterfaces",
         "declKind": "Import",
         "moduleName": "FintechSDKDivKitWidgetsFeatures"
       },
@@ -1471,7 +1603,7 @@
           {
             "kind": "Constructor",
             "name": "init",
-            "printedName": "init(input:webViewActionHandlersProvider:processCompletedAuthUseCase:queryParametersProvider:output:cookieExchanger:router:isPathExpressionResolutionEnabled:)",
+            "printedName": "init(input:webViewActionHandlersProvider:processCompletedAuthUseCase:queryParametersProvider:output:router:isPathExpressionResolutionEnabled:)",
             "children": [
               {
                 "kind": "TypeNominal",
@@ -1488,7 +1620,7 @@
               {
                 "kind": "TypeFunc",
                 "name": "Function",
-                "printedName": "(FintechSDKDivKitWidgetsFeatures.FTOpenWebViewDivUrlHandler.AuthLevel) -> [any FintechSDKWebViewFeatures.FTWebViewActionHandler]",
+                "printedName": "(FintechSDKDivKitWidgetsFeatures.FTOpenWebViewDivUrlHandler.AuthLevel, Foundation.URL) -> [any FintechSDKWebViewFeatures.FTWebViewActionHandler]",
                 "children": [
                   {
                     "kind": "TypeNominal",
@@ -1506,9 +1638,22 @@
                   },
                   {
                     "kind": "TypeNominal",
-                    "name": "AuthLevel",
-                    "printedName": "FintechSDKDivKitWidgetsFeatures.FTOpenWebViewDivUrlHandler.AuthLevel",
-                    "usr": "s:31FintechSDKDivKitWidgetsFeatures26FTOpenWebViewDivUrlHandlerC9AuthLevelO"
+                    "name": "Tuple",
+                    "printedName": "(FintechSDKDivKitWidgetsFeatures.FTOpenWebViewDivUrlHandler.AuthLevel, Foundation.URL)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "AuthLevel",
+                        "printedName": "FintechSDKDivKitWidgetsFeatures.FTOpenWebViewDivUrlHandler.AuthLevel",
+                        "usr": "s:31FintechSDKDivKitWidgetsFeatures26FTOpenWebViewDivUrlHandlerC9AuthLevelO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "URL",
+                        "printedName": "Foundation.URL",
+                        "usr": "s:10Foundation3URLV"
+                      }
+                    ]
                   }
                 ]
               },
@@ -1543,21 +1688,6 @@
               {
                 "kind": "TypeNominal",
                 "name": "Optional",
-                "printedName": "(any FintechSDKAuthInterfaces.FintechCookieExchanger)?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "FintechCookieExchanger",
-                    "printedName": "any FintechSDKAuthInterfaces.FintechCookieExchanger",
-                    "usr": "s:24FintechSDKAuthInterfaces0A15CookieExchangerP"
-                  }
-                ],
-                "hasDefaultArg": true,
-                "usr": "s:Sq"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
                 "printedName": "(any FintechSDKBDUICore.FintechBDUIRouter)?",
                 "children": [
                   {
@@ -1579,8 +1709,8 @@
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:31FintechSDKDivKitWidgetsFeatures26FTOpenWebViewDivUrlHandlerC5input03webH22ActionHandlersProvider27processCompletedAuthUseCase015queryParametersP06output15cookieExchanger6router33isPathExpressionResolutionEnabledAC0a11SDKExternalsgH0010FTExternalsgH5InputV_Say0a6SDKWebhE005FTWebhnK0_pGAC0S5LevelOScMYccAA0fgh7ProcessrstU0_pAA0fgh5QueryW9Providing_pSgAL010FTExternalsgH6OutputV0A17SDKAuthInterfaces0a6CookieZ0_pSg0A11SDKBDUICore0A10BDUIRouter_pSgSbtcfc",
-            "mangledName": "$s31FintechSDKDivKitWidgetsFeatures26FTOpenWebViewDivUrlHandlerC5input03webH22ActionHandlersProvider27processCompletedAuthUseCase015queryParametersP06output15cookieExchanger6router33isPathExpressionResolutionEnabledAC0a11SDKExternalsgH0010FTExternalsgH5InputV_Say0a6SDKWebhE005FTWebhnK0_pGAC0S5LevelOScMYccAA0fgh7ProcessrstU0_pAA0fgh5QueryW9Providing_pSgAL010FTExternalsgH6OutputV0A17SDKAuthInterfaces0a6CookieZ0_pSg0A11SDKBDUICore0A10BDUIRouter_pSgSbtcfc",
+            "usr": "s:31FintechSDKDivKitWidgetsFeatures26FTOpenWebViewDivUrlHandlerC5input03webH22ActionHandlersProvider27processCompletedAuthUseCase015queryParametersP06output6router33isPathExpressionResolutionEnabledAC0a11SDKExternalsgH0010FTExternalsgH5InputV_Say0a6SDKWebhE005FTWebhnK0_pGAC0S5LevelO_10Foundation3URLVtScMYccAA0fgh7ProcessrstU0_pAA0fgh5QueryW9Providing_pSgAK010FTExternalsgH6OutputV0A11SDKBDUICore0A10BDUIRouter_pSgSbtcfc",
+            "mangledName": "$s31FintechSDKDivKitWidgetsFeatures26FTOpenWebViewDivUrlHandlerC5input03webH22ActionHandlersProvider27processCompletedAuthUseCase015queryParametersP06output6router33isPathExpressionResolutionEnabledAC0a11SDKExternalsgH0010FTExternalsgH5InputV_Say0a6SDKWebhE005FTWebhnK0_pGAC0S5LevelO_10Foundation3URLVtScMYccAA0fgh7ProcessrstU0_pAA0fgh5QueryW9Providing_pSgAK010FTExternalsgH6OutputV0A11SDKBDUICore0A10BDUIRouter_pSgSbtcfc",
             "moduleName": "FintechSDKDivKitWidgetsFeatures",
             "declAttributes": [
               "AccessControl"
@@ -5857,8 +5987,8 @@
       },
       {
         "kind": "Import",
-        "name": "Foundation",
-        "printedName": "Foundation",
+        "name": "FintechSDKAuthInterfaces",
+        "printedName": "FintechSDKAuthInterfaces",
         "declKind": "Import",
         "moduleName": "FintechSDKDivKitWidgetsFeatures"
       },
@@ -6119,14 +6249,14 @@
         "children": [
           {
             "kind": "Function",
-            "name": "acquireBSTToken",
-            "printedName": "acquireBSTToken(mode:)",
+            "name": "acquireBSTSession",
+            "printedName": "acquireBSTSession(mode:)",
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "usr": "s:SS"
+                "name": "FintechAuthSession",
+                "printedName": "FintechSDKAuthInterfaces.FintechAuthSession",
+                "usr": "s:24FintechSDKAuthInterfaces0A11AuthSessionV"
               },
               {
                 "kind": "TypeNominal",
@@ -6136,8 +6266,8 @@
               }
             ],
             "declKind": "Func",
-            "usr": "s:31FintechSDKDivKitWidgetsFeatures21FTWebViewBSTAcquiringP15acquireBSTToken4modeSSAA0fG18BSTAcquisitionModeO_tYaKF",
-            "mangledName": "$s31FintechSDKDivKitWidgetsFeatures21FTWebViewBSTAcquiringP15acquireBSTToken4modeSSAA0fG18BSTAcquisitionModeO_tYaKF",
+            "usr": "s:31FintechSDKDivKitWidgetsFeatures21FTWebViewBSTAcquiringP17acquireBSTSession4mode0A17SDKAuthInterfaces0A11AuthSessionVAA0fG18BSTAcquisitionModeO_tYaKF",
+            "mangledName": "$s31FintechSDKDivKitWidgetsFeatures21FTWebViewBSTAcquiringP17acquireBSTSession4mode0A17SDKAuthInterfaces0A11AuthSessionVAA0fG18BSTAcquisitionModeO_tYaKF",
             "moduleName": "FintechSDKDivKitWidgetsFeatures",
             "genericSig": "<τ_0_0 where τ_0_0 : FintechSDKDivKitWidgetsFeatures.FTWebViewBSTAcquiring>",
             "sugared_genericSig": "<Self where Self : FintechSDKDivKitWidgetsFeatures.FTWebViewBSTAcquiring>",
@@ -6201,14 +6331,14 @@
         "children": [
           {
             "kind": "Function",
-            "name": "loginAndAcquireBSTToken",
-            "printedName": "loginAndAcquireBSTToken(mode:)",
+            "name": "loginAndAcquireBSTSession",
+            "printedName": "loginAndAcquireBSTSession(mode:)",
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "String",
-                "printedName": "Swift.String",
-                "usr": "s:SS"
+                "name": "FintechAuthSession",
+                "printedName": "FintechSDKAuthInterfaces.FintechAuthSession",
+                "usr": "s:24FintechSDKAuthInterfaces0A11AuthSessionV"
               },
               {
                 "kind": "TypeNominal",
@@ -6218,8 +6348,8 @@
               }
             ],
             "declKind": "Func",
-            "usr": "s:31FintechSDKDivKitWidgetsFeatures23FTWebViewLoginAcquiringP23loginAndAcquireBSTToken4modeSSAA0fG18BSTAcquisitionModeO_tYaKF",
-            "mangledName": "$s31FintechSDKDivKitWidgetsFeatures23FTWebViewLoginAcquiringP23loginAndAcquireBSTToken4modeSSAA0fG18BSTAcquisitionModeO_tYaKF",
+            "usr": "s:31FintechSDKDivKitWidgetsFeatures23FTWebViewLoginAcquiringP25loginAndAcquireBSTSession4mode0A17SDKAuthInterfaces0A11AuthSessionVAA0fG18BSTAcquisitionModeO_tYaKF",
+            "mangledName": "$s31FintechSDKDivKitWidgetsFeatures23FTWebViewLoginAcquiringP25loginAndAcquireBSTSession4mode0A17SDKAuthInterfaces0A11AuthSessionVAA0fG18BSTAcquisitionModeO_tYaKF",
             "moduleName": "FintechSDKDivKitWidgetsFeatures",
             "genericSig": "<τ_0_0 where τ_0_0 : FintechSDKDivKitWidgetsFeatures.FTWebViewLoginAcquiring>",
             "sugared_genericSig": "<Self where Self : FintechSDKDivKitWidgetsFeatures.FTWebViewLoginAcquiring>",
@@ -9710,511 +9840,511 @@
   },
   "ConstValues": [
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/ActionHandlers\/FTWebViewBSTExpiredHandler.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/ActionHandlers\/FTWebViewBSTExpiredHandler.swift",
       "kind": "StringLiteral",
-      "offset": 293,
+      "offset": 341,
       "length": 12,
       "value": "\"bstExpired\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/ActionHandlers\/FTWebViewBSTExpiredHandler.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/ActionHandlers\/FTWebViewBSTExpiredHandler.swift",
       "kind": "StringLiteral",
-      "offset": 346,
+      "offset": 394,
       "length": 31,
       "value": "\"nativeAMResponse.receive(%@);\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/ActionHandlers\/FTWebViewLogoutHandler.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/ActionHandlers\/FTWebViewLogoutHandler.swift",
       "kind": "StringLiteral",
       "offset": 264,
       "length": 8,
       "value": "\"logout\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/ActionHandlers\/FTWebViewLogoutHandler.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/ActionHandlers\/FTWebViewLogoutHandler.swift",
       "kind": "BooleanLiteral",
       "offset": 615,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/ActionHandlers\/FTWebViewOpenExternalURLHandler.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/ActionHandlers\/FTWebViewOpenExternalURLHandler.swift",
       "kind": "StringLiteral",
-      "offset": 1942,
+      "offset": 2112,
       "length": 17,
       "value": "\"openExternalUrl\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewDivUrlHandler.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewDivUrlHandler.swift",
       "kind": "StringLiteral",
-      "offset": 544,
+      "offset": 512,
       "length": 15,
       "value": "\"bst_biometric\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewDivUrlHandler.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewDivUrlHandler.swift",
       "kind": "StringLiteral",
-      "offset": 581,
+      "offset": 549,
       "length": 12,
       "value": "\"bst_silent\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewDivUrlHandler.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewDivUrlHandler.swift",
       "kind": "BooleanLiteral",
-      "offset": 1704,
+      "offset": 1575,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewDivUrlHandler.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewDivUrlHandler.swift",
       "kind": "StringLiteral",
-      "offset": 7665,
+      "offset": 7375,
       "length": 12,
       "value": "\"div-action\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewDivUrlHandler.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewDivUrlHandler.swift",
       "kind": "StringLiteral",
-      "offset": 7698,
+      "offset": 7408,
       "length": 15,
       "value": "\"open_web_view\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewErrorReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewErrorReporter.swift",
       "kind": "StringLiteral",
       "offset": 883,
       "length": 22,
       "value": "\"open_web_view_failed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewErrorReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewErrorReporter.swift",
       "kind": "StringLiteral",
       "offset": 928,
       "length": 8,
       "value": "\"reason\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewErrorReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewErrorReporter.swift",
       "kind": "StringLiteral",
       "offset": 963,
       "length": 13,
       "value": "\"data_source\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewErrorReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewErrorReporter.swift",
       "kind": "StringLiteral",
       "offset": 997,
       "length": 6,
       "value": "\"bdui\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewErrorReporter.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewErrorReporter.swift",
       "kind": "StringLiteral",
       "offset": 1035,
       "length": 17,
       "value": "\"unsupportedMode\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewPayload.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewPayload.swift",
       "kind": "StringLiteral",
       "offset": 4046,
       "length": 5,
       "value": "\"day\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewPayload.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewPayload.swift",
       "kind": "StringLiteral",
       "offset": 4073,
       "length": 7,
       "value": "\"night\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewPayload.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewPayload.swift",
       "kind": "StringLiteral",
       "offset": 4103,
       "length": 8,
       "value": "\"screen\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewPayload.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewPayload.swift",
       "kind": "StringLiteral",
       "offset": 4133,
       "length": 7,
       "value": "\"theme\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewPayload.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewPayload.swift",
       "kind": "StringLiteral",
       "offset": 4166,
       "length": 12,
       "value": "\"auth_level\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewPayload.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewPayload.swift",
       "kind": "StringLiteral",
       "offset": 4199,
       "length": 6,
       "value": "\"path\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewPayload.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/OpenWebView\/FTOpenWebViewPayload.swift",
       "kind": "StringLiteral",
       "offset": 4238,
       "length": 19,
       "value": "\"presentation_mode\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/ReportWidgetExpandStateChangeAction\/FTReportWidgetExpandStateChangeActionHandler.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/ReportWidgetExpandStateChangeAction\/FTReportWidgetExpandStateChangeActionHandler.swift",
       "kind": "StringLiteral",
       "offset": 759,
       "length": 12,
       "value": "\"div-action\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/ReportWidgetExpandStateChangeAction\/FTReportWidgetExpandStateChangeActionHandler.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/ReportWidgetExpandStateChangeAction\/FTReportWidgetExpandStateChangeActionHandler.swift",
       "kind": "StringLiteral",
       "offset": 792,
       "length": 38,
       "value": "\"quick_pay_report_expand_state_change\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/ReportWidgetExpandStateChangeAction\/FTWidgetExpandedStateChangeNotifier.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/DivUrlHandlers\/ReportWidgetExpandStateChangeAction\/FTWidgetExpandedStateChangeNotifier.swift",
       "kind": "Dictionary",
       "offset": 178,
       "length": 3,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetLoadFailureReason.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetLoadFailureReason.swift",
       "kind": "StringLiteral",
       "offset": 141,
       "length": 9,
       "value": "\"timeout\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetLoadFailureReason.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetLoadFailureReason.swift",
       "kind": "StringLiteral",
       "offset": 181,
       "length": 9,
       "value": "\"network\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetLoadFailureReason.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetLoadFailureReason.swift",
       "kind": "StringLiteral",
       "offset": 219,
       "length": 7,
       "value": "\"parse\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetNetworkDataLoader.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetNetworkDataLoader.swift",
       "kind": "IntegerLiteral",
       "offset": 1551,
       "length": 1,
       "value": "3"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 560,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 2856,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 2896,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 2933,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 2975,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 4367,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 4407,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 4444,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 4486,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 6104,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 6144,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 6195,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 6231,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 6273,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 7698,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 7738,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 7789,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 7825,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/FTWidgetsFactory.swift",
       "kind": "BooleanLiteral",
       "offset": 7867,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/Models\/FTDivKitComponents.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/Models\/FTDivKitComponents.swift",
       "kind": "Array",
       "offset": 309,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetCardData.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetCardData.swift",
       "kind": "BooleanLiteral",
       "offset": 145,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivUIView.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivUIView.swift",
       "kind": "BooleanLiteral",
       "offset": 1043,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivUIView.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivUIView.swift",
       "kind": "BooleanLiteral",
       "offset": 1196,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivView.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivView.swift",
       "kind": "IntegerLiteral",
       "offset": 5893,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivView.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivView.swift",
       "kind": "IntegerLiteral",
       "offset": 5929,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivView.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivView.swift",
       "kind": "BooleanLiteral",
       "offset": 6368,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivView.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivView.swift",
       "kind": "BooleanLiteral",
       "offset": 6534,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
       "kind": "BooleanLiteral",
       "offset": 761,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
       "kind": "BooleanLiteral",
       "offset": 1052,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
       "kind": "BooleanLiteral",
       "offset": 1092,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
       "kind": "BooleanLiteral",
       "offset": 1129,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
       "kind": "BooleanLiteral",
       "offset": 1171,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
       "kind": "BooleanLiteral",
       "offset": 2361,
       "length": 4,
       "value": "true"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
       "kind": "BooleanLiteral",
       "offset": 2401,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
       "kind": "BooleanLiteral",
       "offset": 2438,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
       "kind": "BooleanLiteral",
       "offset": 2480,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
       "kind": "BooleanLiteral",
       "offset": 3574,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
       "kind": "BooleanLiteral",
       "offset": 3875,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetDivViewModel.swift",
       "kind": "IntegerLiteral",
       "offset": 7120,
       "length": 11,
       "value": "300000000"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetRefreshManaging.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetRefreshManaging.swift",
       "kind": "BooleanLiteral",
       "offset": 647,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetRefreshManaging.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetRefreshManaging.swift",
       "kind": "IntegerLiteral",
       "offset": 701,
       "length": 13,
       "value": "1000000000"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetRefreshManaging.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetRefreshManaging.swift",
       "kind": "BooleanLiteral",
       "offset": 761,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetReloader.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetReloader.swift",
       "kind": "BooleanLiteral",
       "offset": 1114,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetReloaderGroup.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Features\/Widgets\/UI\/FTWidgetReloaderGroup.swift",
       "kind": "Array",
       "offset": 105,
       "length": 2,

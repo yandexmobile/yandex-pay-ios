@@ -20,24 +20,6 @@ public protocol FTAuthorizationProviding : Swift.Sendable {
   @_spi(Internal) func sanitize(_ value: Swift.String, forHeader name: Swift.String) -> Swift.String?
   #endif
 }
-@_spi(Internal) public protocol FTNetworkBiometricRetryEndpoint : FintechSDKNetworkInterfaces.FintechNetworkEndpointProvider {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) func forbiddenResponseHandler(for request: Foundation.URLRequest) async -> ((Foundation.Data) async -> Swift.Bool)?
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) var authorizedRetry: (request: Foundation.URLRequest, token: Swift.String)? { get }
-  #endif
-}
-@_spi(Internal) extension FintechSDKNetworkInterfaces.FTNetworkBiometricRetryEndpoint {
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public func forbiddenResponseHandler(for request: Foundation.URLRequest) async -> ((Foundation.Data) async -> Swift.Bool)?
-  #endif
-  #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public var authorizedRetry: (request: Foundation.URLRequest, token: Swift.String)? {
-    @_spi(Internal) get
-  }
-  #endif
-}
 @_spi(Internal) public struct FTNetworkErrorResponse : Swift.Sendable, Swift.CustomStringConvertible, Swift.CustomDebugStringConvertible {
   @_spi(Internal) public let response: Foundation.HTTPURLResponse
   @_spi(Internal) public let data: Foundation.Data
@@ -116,6 +98,18 @@ public protocol FintechNetworkClient : Swift.Sendable {
   #if compiler(>=5.3) && $NonescapableTypes
   var resourceLoader: (any FintechSDKNetworkInterfaces.FintechNetworkResourceLoading)? { get }
   #endif
+}
+@_spi(Internal) public protocol FTNetworkResponseHandlingClient : FintechSDKNetworkInterfaces.FintechNetworkClient {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) func execute<Endpoint>(endpoint: Endpoint, handlingStatusCode: Swift.Int, prepareResponseHandler: (Foundation.URLRequest) async -> FintechSDKNetworkInterfaces.FTNetworkResponseHandler<Endpoint.ResultModel>?) async throws(FintechSDKNetworkInterfaces.NetworkClientError) -> Endpoint.ResultModel where Endpoint : FintechSDKNetworkInterfaces.FintechNetworkEndpointProvider
+  #endif
+}
+@_spi(Internal) public typealias FTNetworkResponseHandler<Model> = (Foundation.Data, Foundation.HTTPURLResponse, FintechSDKNetworkInterfaces.FTNetworkRequestReplay<Model>) async -> FintechSDKNetworkInterfaces.NetworkClientError?
+@_spi(Internal) final public class FTNetworkRequestReplay<Model> {
+  @_spi(Internal) public typealias Operation = (_ name: Swift.String, _ value: Swift.String) async throws(FintechSDKNetworkInterfaces.NetworkClientError) -> Model
+  @_spi(Internal) public init(_ operation: @escaping FintechSDKNetworkInterfaces.FTNetworkRequestReplay<Model>.Operation)
+  @_spi(Internal) final public func replay(replacingHeader name: Swift.String, with value: Swift.String) async throws(FintechSDKNetworkInterfaces.NetworkClientError) -> Model
+  @_spi(Internal) @objc deinit
 }
 extension FintechSDKNetworkInterfaces.FintechNetworkClient {
   #if compiler(>=5.3) && $NonescapableTypes

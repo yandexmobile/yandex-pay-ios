@@ -17,7 +17,10 @@ import _StringProcessing
 import _SwiftConcurrencyShims
 final public class DiehardNetworkClientFactoryImpl : FintechSDKNetworkInterfaces.DiehardNetworkClientFactory {
   #if compiler(>=5.3) && $NonescapableTypes
-  public init(uid: Foundation.NSNumber?, accountManager: any FintechSDKAuthInterfaces.FintechAccountManagerAdapter, networkChallengeHandler: (any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler)?, observers: [any FintechSDKNetworkInterfaces.FintechNetworkEventObserver]?, eventReporter: (any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter)?, errorReporter: (any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter)?, merchantDomainProvider: (any FintechSDKNetworkInterfaces.FintechStaticMerchantDomainProvider)? = nil)
+  convenience public init(uid: Foundation.NSNumber?, accountManager: any FintechSDKAuthInterfaces.FintechAccountManagerAdapter, networkChallengeHandler: (any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler)?, observers: [any FintechSDKNetworkInterfaces.FintechNetworkEventObserver]?, eventReporter: (any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter)?, errorReporter: (any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter)?, merchantDomainProvider: (any FintechSDKNetworkInterfaces.FintechStaticMerchantDomainProvider)? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(uid: Foundation.NSNumber?, accountManager: any FintechSDKAuthInterfaces.FintechAccountManagerAdapter, networkChallengeHandler: (any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler)?, observers: [any FintechSDKNetworkInterfaces.FintechNetworkEventObserver]?, eventReporter: (any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter)?, errorReporter: (any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter)?, merchantDomainProvider: (any FintechSDKNetworkInterfaces.FintechStaticMerchantDomainProvider)?, loggingConfiguration: FintechSDKNetworkImplementation.FTNetworkLoggingConfiguration)
   #endif
   final public func makeClient(baseURL: Swift.String) -> any FintechSDKNetworkInterfaces.FintechNetworkClient
   @objc deinit
@@ -48,6 +51,7 @@ final public class DiehardNetworkClientFactoryImpl : FintechSDKNetworkInterfaces
   @_spi(Internal) public static let sdkVersion: Swift.String
   @_spi(Internal) public static let sdkInstallationId: Swift.String
   @_spi(Internal) public static let sdkSessionId: Swift.String
+  @_spi(Internal) public static let paySessionId: Swift.String
   @_spi(Internal) public static let platformWrapper: Swift.String
   @_spi(Internal) public static let idempotencyToken: Swift.String
   @_spi(Internal) public static let requestId: Swift.String
@@ -63,7 +67,7 @@ final public class DiehardNetworkClientFactoryImpl : FintechSDKNetworkInterfaces
 }
 @_spi(Internal) final public class FTNetworkResourceLoader : FintechSDKNetworkInterfaces.FintechNetworkResourceLoading {
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(cacheConfiguration: FintechSDKNetworkImplementation.FTNetworkResourceCacheConfiguration, configuration: Foundation.URLSessionConfiguration, networkChallengeHandler: (any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler)?, headerSanitizers: [any FintechSDKNetworkInterfaces.FTHTTPHeaderSanitizer] = [])
+  @_spi(Internal) public init(cacheConfiguration: FintechSDKNetworkImplementation.FTNetworkResourceCacheConfiguration, configuration: Foundation.URLSessionConfiguration, networkChallengeHandler: (any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler)?, headerSanitizers: [any FintechSDKNetworkInterfaces.FTHTTPHeaderSanitizer] = [], loggingConfiguration: FintechSDKNetworkImplementation.FTNetworkLoggingConfiguration = .init())
   #endif
   @_spi(Internal) @objc deinit
   @_spi(Internal) final public func loadResource(at url: Foundation.URL) async throws(FintechSDKNetworkInterfaces.NetworkClientError) -> Foundation.Data
@@ -87,7 +91,7 @@ final public class DiehardNetworkClientFactoryImpl : FintechSDKNetworkInterfaces
 }
 @_spi(Internal) public struct FTPayBackendAPIFactory {
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(environment: FintechSDKCommonEntity.FintechSDKEnvironment, urlProvider: (any FintechSDKNetworkImplementation.FTPayBackendUrlProvider)? = nil, sessionProvider: (any FintechSDKNetworkInterfaces.FTSessionProviderServing)?, additionalRequestMiddlewares: [any FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware] = [], additionalResponseMiddlewares: [any FintechSDKNetworkInterfaces.FintechNetworkResponseMiddleware] = [], authorizationProvider: (any FintechSDKNetworkInterfaces.FTAuthorizationProviding)? = nil, networkChallengeHandler: (any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler)?, serverClock: any FintechSDKAuthInterfaces.FTServerClock)
+  @_spi(Internal) public init(environment: FintechSDKCommonEntity.FintechSDKEnvironment, urlProvider: (any FintechSDKNetworkImplementation.FTPayBackendUrlProvider)? = nil, sessionProvider: (any FintechSDKNetworkInterfaces.FTSessionProviderServing)?, additionalRequestMiddlewares: [any FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware] = [], additionalResponseMiddlewares: [any FintechSDKNetworkInterfaces.FintechNetworkResponseMiddleware] = [], authorizationProvider: (any FintechSDKNetworkInterfaces.FTAuthorizationProviding)? = nil, networkChallengeHandler: (any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler)?, serverClock: any FintechSDKAuthInterfaces.FTServerClock, flow: FintechSDKCoreUtils.FTLogConstants.Flow? = nil, observer: FintechSDKCoreUtils.FTDebugLogsObserver? = nil)
   #endif
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) public func makeNetworkClient(with networkAuthManager: (any FintechSDKNetworkInterfaces.FintechNetworkAuthManager)?, errorReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter, eventReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter) -> any FintechSDKNetworkInterfaces.FintechNetworkClient
@@ -95,21 +99,37 @@ final public class DiehardNetworkClientFactoryImpl : FintechSDKNetworkInterfaces
 }
 @_spi(Internal) public struct FTFlexAPIFactory {
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(environment: FintechSDKCommonEntity.FintechSDKEnvironment, sessionService: (any FintechSDKNetworkInterfaces.FTSessionProviderServing)? = nil, urlProvider: (any FintechSDKNetworkImplementation.FTFrontbackUrlProvider)? = nil, userAgentProvider: any FintechSDKCoreUtils.FTUserAgentProvider, networkChallengeHandler: (any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler)?)
+  @_spi(Internal) public init(environment: FintechSDKCommonEntity.FintechSDKEnvironment, sessionService: (any FintechSDKNetworkInterfaces.FTSessionProviderServing)? = nil, urlProvider: (any FintechSDKNetworkImplementation.FTFrontbackUrlProvider)? = nil, userAgentProvider: any FintechSDKCoreUtils.FTUserAgentProvider, networkChallengeHandler: (any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler)?, observer: FintechSDKCoreUtils.FTDebugLogsObserver? = nil)
   #endif
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public func makeBDUIApiClient(with networkAuthManager: (any FintechSDKNetworkInterfaces.FintechNetworkAuthManager)?, sourceSDK: Swift.String, flexVersion: Swift.String, divKitVersion: Swift.String, paymentURL: Foundation.URL? = nil, clientId: Swift.String? = nil, errorReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter, eventReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter, locale: FintechSDKCoreUI.FintechLocale, additionalRequestMiddlewares: [any FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware] = [], additionalResponseMiddlewares: [any FintechSDKNetworkInterfaces.FintechNetworkResponseMiddleware] = [], serviceTokenProvider: (any FintechSDKNetworkImplementation.FTFrontbackServiceTokenProvider)? = nil, isImageCacheEnabled: Swift.Bool = false) -> any FintechSDKNetworkInterfaces.FintechNetworkClient
+  @_spi(Internal) public func makeBDUIApiClient(with networkAuthManager: (any FintechSDKNetworkInterfaces.FintechNetworkAuthManager)?, sourceSDK: Swift.String, flexVersion: Swift.String, divKitVersion: Swift.String, paymentURL: Foundation.URL? = nil, clientId: Swift.String? = nil, errorReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter, eventReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter, locale: FintechSDKCoreUI.FintechLocale, additionalRequestMiddlewares: [any FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware] = [], additionalResponseMiddlewares: [any FintechSDKNetworkInterfaces.FintechNetworkResponseMiddleware] = [], serviceTokenProvider: (any FintechSDKNetworkImplementation.FTFrontbackServiceTokenProvider)? = nil, isImageCacheEnabled: Swift.Bool = false) -> any FintechSDKNetworkInterfaces.FTNetworkResponseHandlingClient
   #endif
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public func makeBDUIApiClient(with networkAuthManager: (any FintechSDKNetworkInterfaces.FintechNetworkAuthManager)?, sourceSDK: Swift.String, flexVersion: Swift.String, divKitVersion: Swift.String, paymentURL: Foundation.URL? = nil, clientId: Swift.String? = nil, errorReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter, eventReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter, localeProvider: @escaping () -> FintechSDKCoreUI.FintechLocale, additionalRequestMiddlewares: [any FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware] = [], additionalResponseMiddlewares: [any FintechSDKNetworkInterfaces.FintechNetworkResponseMiddleware] = [], serviceTokenProvider: (any FintechSDKNetworkImplementation.FTFrontbackServiceTokenProvider)? = nil, isImageCacheEnabled: Swift.Bool = false) -> any FintechSDKNetworkInterfaces.FintechNetworkClient
+  @_spi(Internal) public func makeBDUIApiClient(with networkAuthManager: (any FintechSDKNetworkInterfaces.FintechNetworkAuthManager)?, sourceSDK: Swift.String, flexVersion: Swift.String, divKitVersion: Swift.String, paymentURL: Foundation.URL? = nil, clientId: Swift.String? = nil, errorReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter, eventReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter, localeProvider: @escaping () -> FintechSDKCoreUI.FintechLocale, additionalRequestMiddlewares: [any FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware] = [], additionalResponseMiddlewares: [any FintechSDKNetworkInterfaces.FintechNetworkResponseMiddleware] = [], serviceTokenProvider: (any FintechSDKNetworkImplementation.FTFrontbackServiceTokenProvider)? = nil, isImageCacheEnabled: Swift.Bool = false) -> any FintechSDKNetworkInterfaces.FTNetworkResponseHandlingClient
   #endif
 }
 @_spi(Internal) public struct FTFrontbackAPIFactory {
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(environment: FintechSDKCommonEntity.FintechSDKEnvironment, sessionService: (any FintechSDKNetworkInterfaces.FTSessionProviderServing)?, urlProvider: (any FintechSDKNetworkImplementation.FTFrontbackUrlProvider)? = nil, userAgentProvider: any FintechSDKCoreUtils.FTUserAgentProvider, additionalRequestMiddlewares: [any FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware] = [], additionalResponseMiddlewares: [any FintechSDKNetworkInterfaces.FintechNetworkResponseMiddleware] = [], serviceTokenProvider: (any FintechSDKNetworkImplementation.FTFrontbackServiceTokenProvider)? = nil, authorizationProvider: (any FintechSDKNetworkInterfaces.FTAuthorizationProviding)? = nil, networkChallengeHandler: (any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler)?)
+  @_spi(Internal) public init(environment: FintechSDKCommonEntity.FintechSDKEnvironment, sessionService: (any FintechSDKNetworkInterfaces.FTSessionProviderServing)?, urlProvider: (any FintechSDKNetworkImplementation.FTFrontbackUrlProvider)? = nil, userAgentProvider: any FintechSDKCoreUtils.FTUserAgentProvider, additionalRequestMiddlewares: [any FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware] = [], additionalResponseMiddlewares: [any FintechSDKNetworkInterfaces.FintechNetworkResponseMiddleware] = [], serviceTokenProvider: (any FintechSDKNetworkImplementation.FTFrontbackServiceTokenProvider)? = nil, authorizationProvider: (any FintechSDKNetworkInterfaces.FTAuthorizationProviding)? = nil, networkChallengeHandler: (any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler)?, observer: FintechSDKCoreUtils.FTDebugLogsObserver? = nil)
   #endif
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) public func makeNetworkClient(with networkAuthManager: (any FintechSDKNetworkInterfaces.FintechNetworkAuthManager)?, authHeaderTypes: Swift.Set<FintechSDKNetworkImplementation.FTAuthHeaderType>? = nil, sourceSDK: Swift.String, errorReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsErrorReporter, eventReporter: any FintechSDKAnalyticsInterfaces.FintechAnalyticsEventReporter) -> any FintechSDKNetworkInterfaces.FintechNetworkClient
+  #endif
+}
+@_spi(Internal) public struct FTDebugLogContext : Swift.Sendable {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(flow: FintechSDKCoreUtils.FTLogConstants.Flow, sessionID: Swift.String? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(flow: Swift.String, sessionID: Swift.String? = nil)
+  #endif
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(flow: FintechSDKCoreUtils.FTLogConstants.Flow, sessionIDProvider: @escaping @Sendable () -> Swift.String?)
+  #endif
+}
+@_spi(Internal) public struct FTNetworkLoggingConfiguration : Swift.Sendable {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) public init(isProduction: Swift.Bool = true, context: FintechSDKNetworkImplementation.FTDebugLogContext? = nil, observer: FintechSDKCoreUtils.FTDebugLogsObserver? = nil)
   #endif
 }
 @_spi(Internal) final public class NetworkAuthManagerImpl : FintechSDKNetworkInterfaces.FintechNetworkAuthManager {
@@ -129,16 +149,19 @@ final public class DiehardNetworkClientFactoryImpl : FintechSDKNetworkInterfaces
   #endif
   @_spi(Internal) @objc deinit
 }
-@_spi(Internal) final public class NetworkClientImpl : FintechSDKNetworkInterfaces.FintechNetworkClient, FintechSDKNetworkInterfaces.FintechNetworkBaseURLUpdatable {
+@_spi(Internal) final public class NetworkClientImpl : FintechSDKNetworkInterfaces.FTNetworkResponseHandlingClient, FintechSDKNetworkInterfaces.FintechNetworkBaseURLUpdatable {
   @_spi(Internal) final public let resourceLoader: (any FintechSDKNetworkInterfaces.FintechNetworkResourceLoading)?
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) public init(scheme: Swift.String, host: Swift.String, port: Swift.Int? = nil, configuration: Foundation.URLSessionConfiguration, networkChallengeHandler: (any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler)? = nil, requestMiddleware: [any FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware] = [], responseMiddleware: [any FintechSDKNetworkInterfaces.FintechNetworkResponseMiddleware] = [], observers: [any FintechSDKNetworkInterfaces.FintechNetworkEventObserver] = [], retryPolicy: FintechSDKNetworkImplementation.FTNetworkRetryPolicy = FTNetworkRetryPolicy(), resourceCacheConfiguration: FintechSDKNetworkImplementation.FTNetworkResourceCacheConfiguration? = nil, headerSanitizers: [any FintechSDKNetworkInterfaces.FTHTTPHeaderSanitizer] = [], operationMiddleware: (any FintechSDKNetworkInterfaces.FTNetworkOperationMiddleware)? = nil)
+  @_spi(Internal) public init(scheme: Swift.String, host: Swift.String, port: Swift.Int? = nil, configuration: Foundation.URLSessionConfiguration, networkChallengeHandler: (any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler)? = nil, requestMiddleware: [any FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware] = [], responseMiddleware: [any FintechSDKNetworkInterfaces.FintechNetworkResponseMiddleware] = [], observers: [any FintechSDKNetworkInterfaces.FintechNetworkEventObserver] = [], retryPolicy: FintechSDKNetworkImplementation.FTNetworkRetryPolicy = FTNetworkRetryPolicy(), resourceCacheConfiguration: FintechSDKNetworkImplementation.FTNetworkResourceCacheConfiguration? = nil, headerSanitizers: [any FintechSDKNetworkInterfaces.FTHTTPHeaderSanitizer] = [], operationMiddleware: (any FintechSDKNetworkInterfaces.FTNetworkOperationMiddleware)? = nil, loggingConfiguration: FintechSDKNetworkImplementation.FTNetworkLoggingConfiguration = .init())
   #endif
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) convenience public init(baseUrl: Swift.String, configuration: Foundation.URLSessionConfiguration, networkChallengeHandler: (any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler)? = nil, requestMiddleware: [any FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware] = [], responseMiddleware: [any FintechSDKNetworkInterfaces.FintechNetworkResponseMiddleware] = [], observers: [any FintechSDKNetworkInterfaces.FintechNetworkEventObserver] = [], retryPolicy: FintechSDKNetworkImplementation.FTNetworkRetryPolicy = FTNetworkRetryPolicy(), resourceCacheConfiguration: FintechSDKNetworkImplementation.FTNetworkResourceCacheConfiguration? = nil, headerSanitizers: [any FintechSDKNetworkInterfaces.FTHTTPHeaderSanitizer] = [], operationMiddleware: (any FintechSDKNetworkInterfaces.FTNetworkOperationMiddleware)? = nil)
+  @_spi(Internal) convenience public init(baseUrl: Swift.String, configuration: Foundation.URLSessionConfiguration, networkChallengeHandler: (any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandler)? = nil, requestMiddleware: [any FintechSDKNetworkInterfaces.FintechNetworkRequestMiddleware] = [], responseMiddleware: [any FintechSDKNetworkInterfaces.FintechNetworkResponseMiddleware] = [], observers: [any FintechSDKNetworkInterfaces.FintechNetworkEventObserver] = [], retryPolicy: FintechSDKNetworkImplementation.FTNetworkRetryPolicy = FTNetworkRetryPolicy(), resourceCacheConfiguration: FintechSDKNetworkImplementation.FTNetworkResourceCacheConfiguration? = nil, headerSanitizers: [any FintechSDKNetworkInterfaces.FTHTTPHeaderSanitizer] = [], operationMiddleware: (any FintechSDKNetworkInterfaces.FTNetworkOperationMiddleware)? = nil, loggingConfiguration: FintechSDKNetworkImplementation.FTNetworkLoggingConfiguration = .init())
   #endif
   @_spi(Internal) @objc deinit
   @_spi(Internal) final public func execute<Endpoint>(endpoint: Endpoint) async throws(FintechSDKNetworkInterfaces.NetworkClientError) -> Endpoint.ResultModel where Endpoint : FintechSDKNetworkInterfaces.FintechNetworkEndpointProvider
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) final public func execute<Endpoint>(endpoint: Endpoint, handlingStatusCode: Swift.Int, prepareResponseHandler: (Foundation.URLRequest) async -> FintechSDKNetworkInterfaces.FTNetworkResponseHandler<Endpoint.ResultModel>?) async throws(FintechSDKNetworkInterfaces.NetworkClientError) -> Endpoint.ResultModel where Endpoint : FintechSDKNetworkInterfaces.FintechNetworkEndpointProvider
+  #endif
   @_spi(Internal) final public func cancelAllTasks()
   @_spi(Internal) final public func updateBaseUrl(_ baseUrl: Swift.String)
 }

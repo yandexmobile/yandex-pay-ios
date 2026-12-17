@@ -16,10 +16,10 @@ import _SwiftConcurrencyShims
   #if compiler(>=5.3) && $NonescapableTypes
   @_spi(Internal) func handler(for action: Swift.String) -> (any FintechSDKWebViewFeatures.FTWebViewActionHandler)?
   #endif
-  @_spi(Internal) func shouldHandle(message: WebKit.WKScriptMessage) -> Swift.Bool
+  @_spi(Internal) @_Concurrency.MainActor func shouldHandle(message: WebKit.WKScriptMessage) -> Swift.Bool
 }
 @_spi(Internal) extension FintechSDKWebViewFeatures.FTScriptMessageHandlerDataSource {
-  @_spi(Internal) public func shouldHandle(message: WebKit.WKScriptMessage) -> Swift.Bool
+  @_spi(Internal) @_Concurrency.MainActor public func shouldHandle(message: WebKit.WKScriptMessage) -> Swift.Bool
 }
 @_spi(Internal) @objc @_Concurrency.MainActor @preconcurrency final public class FTScriptMessageHandler : ObjectiveC.NSObject, WebKit.WKScriptMessageHandler {
   @_spi(Internal) @_Concurrency.MainActor @preconcurrency final public let name: Swift.String
@@ -33,20 +33,34 @@ import _SwiftConcurrencyShims
   @_spi(Internal) var name: Swift.String { get }
   @_spi(Internal) @_Concurrency.MainActor func handle(model: Self.Model, requestId: Swift.String) async
   @_spi(Internal) @_Concurrency.MainActor func handle(data: Foundation.Data, requestId: Swift.String) async
+  @_spi(Internal) @_Concurrency.MainActor func handle(data: Foundation.Data, requestId: Swift.String, frame: WebKit.WKFrameInfo) async
   @_spi(Internal) func parseModel(data: Foundation.Data) throws -> Self.Model
   @_spi(Internal) @_Concurrency.MainActor func attach(to context: any FintechSDKWebViewFeatures.FTWebViewHandlerContext)
+  @_spi(Internal) @_Concurrency.MainActor func detach()
 }
 @_spi(Internal) extension FintechSDKWebViewFeatures.FTWebViewActionHandler {
   @_spi(Internal) public func parseModel(data: Foundation.Data) throws -> Self.Model
   @_spi(Internal) @_Concurrency.MainActor public func handle(data: Foundation.Data, requestId: Swift.String) async
+  @_spi(Internal) @_Concurrency.MainActor public func handle(data: Foundation.Data, requestId: Swift.String, frame: WebKit.WKFrameInfo) async
   @_spi(Internal) @_Concurrency.MainActor public func attach(to context: any FintechSDKWebViewFeatures.FTWebViewHandlerContext)
+  @_spi(Internal) @_Concurrency.MainActor public func detach()
 }
-@_spi(Internal) public protocol FTWebViewHandlerContext : AnyObject {
+@_spi(Internal) public protocol FTWebViewCookieRemoving : AnyObject {
+  @_spi(Internal) @_Concurrency.MainActor func removeCookie(name: Swift.String) async
+}
+@_spi(Internal) public protocol FTWebViewHandlerContext : FintechSDKWebViewFeatures.FTWebViewCookieRemoving {
+  #if compiler(>=5.3) && $NonescapableTypes
+  @_spi(Internal) @_Concurrency.MainActor var issuingOAuthDigestBytes: Foundation.Data? { get set }
+  #endif
   @_spi(Internal) @_Concurrency.MainActor func reload() async
   @_spi(Internal) @_Concurrency.MainActor func updateCookie(name: Swift.String, value: Swift.String)
-  @_spi(Internal) @_Concurrency.MainActor func removeCookie(name: Swift.String) async
   @_spi(Internal) @_Concurrency.MainActor func evaluateJavaScript(script: Swift.String) async
   @_spi(Internal) @_Concurrency.MainActor func dismiss()
+}
+@_spi(Internal) public struct FTWebViewOriginPolicy {
+  @_spi(Internal) public init(allowedPatterns: [Swift.String])
+  @_spi(Internal) public func allows(_ origin: Swift.String) -> Swift.Bool
+  @_spi(Internal) @_Concurrency.MainActor public static func serializedOrigin(_ origin: WebKit.WKSecurityOrigin) -> Swift.String
 }
 @_spi(Internal) public protocol FTAnyWebViewModel : Combine.ObservableObject {
   #if compiler(>=5.3) && $NonescapableTypes

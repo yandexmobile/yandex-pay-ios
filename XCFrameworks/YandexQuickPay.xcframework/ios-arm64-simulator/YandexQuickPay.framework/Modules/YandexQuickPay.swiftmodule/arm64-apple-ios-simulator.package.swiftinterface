@@ -28,6 +28,7 @@ public enum YPQuickPayPaymentMode : Swift.Sendable {
 public enum YPQuickPayPaymentModeFailure : Swift.Sendable {
   case apiNotAllowed
   case splitDisabled
+  case paymentInProgress
   case requestFailed
   public static func == (a: YandexQuickPay.YPQuickPayPaymentModeFailure, b: YandexQuickPay.YPQuickPayPaymentModeFailure) -> Swift.Bool
   public func hash(into hasher: inout Swift.Hasher)

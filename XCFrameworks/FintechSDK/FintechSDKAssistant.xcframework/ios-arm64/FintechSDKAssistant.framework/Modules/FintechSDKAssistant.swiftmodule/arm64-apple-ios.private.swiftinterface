@@ -28,16 +28,17 @@ import Foundation
 import Swift
 import SwiftUI
 import UIKit
+import WebKit
 import _Concurrency
 import _StringProcessing
 import _SwiftConcurrencyShims
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTAuthFlowInteractor : FintechSDKDivKitWidgetsFeatures.FTWebViewBSTAcquiring {
-  @_spi(Internal) public func acquireBSTToken(mode: FintechSDKDivKitWidgetsFeatures.FTWebViewBSTAcquisitionMode) async throws -> Swift.String
+  @_spi(Internal) public func acquireBSTSession(mode: FintechSDKDivKitWidgetsFeatures.FTWebViewBSTAcquisitionMode) async throws -> FintechSDKAuthInterfaces.FintechAuthSession
 }
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTAuthFlowInteractor : FintechSDKDivKitWidgetsFeatures.FTWebViewLogoutUseCase {
 }
 @_spi(Internal) extension FintechSDKAuthorizationScenario.FTAuthFlowInteractor : FintechSDKDivKitWidgetsFeatures.FTWebViewLoginAcquiring {
-  @_spi(Internal) public func loginAndAcquireBSTToken(mode: FintechSDKDivKitWidgetsFeatures.FTWebViewBSTAcquisitionMode) async throws -> Swift.String
+  @_spi(Internal) public func loginAndAcquireBSTSession(mode: FintechSDKDivKitWidgetsFeatures.FTWebViewBSTAcquisitionMode) async throws -> FintechSDKAuthInterfaces.FintechAuthSession
 }
 @_spi(Internal) public struct FTBenefitsCart : Swift.Sendable {
   @_spi(Internal) public let items: [FintechSDKAssistant.FTBenefitsCartItem]
@@ -114,8 +115,9 @@ import _SwiftConcurrencyShims
   }
 }
 @_spi(Internal) final public class FTYandexPayAssistantHandler {
+  @_spi(Internal) public typealias LinkHandler = @_Concurrency.MainActor @Sendable (Foundation.URL, UIKit.UIWindow) async throws -> (@_Concurrency.MainActor @Sendable () -> Swift.Void)?
   #if compiler(>=5.3) && $NonescapableTypes
-  @_spi(Internal) @_Concurrency.MainActor public init(merchantId: Swift.String, environment: FintechSDKCommonEntity.FintechSDKEnvironment, locale: FintechSDKCoreUI.FintechLocale, bduiAdapterFactory: any FintechSDKBDUIFeatures.FintechBDUIAdapterFactory, fontsAdapter: any FintechSDKFontsInterfaces.FintechFontsAdapter, appMetricaAdapter: any FintechSDKAnalyticsInterfaces.FintechAppMetricaAdapter, rtmFactory: any FintechSDKAnalyticsInterfaces.FintechRTMAdapterFactory, accountManagerAdapter: any FintechSDKAuthInterfaces.FintechAccountManagerAdapter, loginService: any FintechSDKAuthInterfaces.FintechLoginService, networkChallengeHandlerFactory: any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandlerFactory, cookieExchangerAdapter: any FintechSDKAuthInterfaces.FintechCookieExchangerAdapter, partnerAuthStateProvider: (() -> Swift.Bool?)?, quickPayMerchantIdProvider: (any FintechSDKAssistant.FTYACpqrMerchantIdProviding)? = nil, webViewNavigationConfiguration: FintechSDKAssistant.FTYAWebViewNavigationConfiguration? = nil, themeProvider: @escaping @_Concurrency.MainActor @Sendable () -> FintechSDKCommonEntity.FintechSDKTheme = { .system })
+  @_spi(Internal) @_Concurrency.MainActor public init(merchantId: Swift.String, environment: FintechSDKCommonEntity.FintechSDKEnvironment, locale: FintechSDKCoreUI.FintechLocale, bduiAdapterFactory: any FintechSDKBDUIFeatures.FintechBDUIAdapterFactory, fontsAdapter: any FintechSDKFontsInterfaces.FintechFontsAdapter, appMetricaAdapter: any FintechSDKAnalyticsInterfaces.FintechAppMetricaAdapter, rtmFactory: any FintechSDKAnalyticsInterfaces.FintechRTMAdapterFactory, accountManagerAdapter: any FintechSDKAuthInterfaces.FintechAccountManagerAdapter, loginService: any FintechSDKAuthInterfaces.FintechLoginService, networkChallengeHandlerFactory: any FintechSDKNetworkInterfaces.FintechNetworkChallengeHandlerFactory, cookieExchangerAdapter: any FintechSDKAuthInterfaces.FintechCookieExchangerAdapter, partnerAuthStateProvider: (() -> Swift.Bool?)?, quickPayMerchantIdProvider: (any FintechSDKAssistant.FTYACpqrMerchantIdProviding)? = nil, webViewNavigationConfiguration: FintechSDKAssistant.FTYAWebViewNavigationConfiguration? = nil, prepareLink: FintechSDKAssistant.FTYandexPayAssistantHandler.LinkHandler? = nil, themeProvider: @escaping @_Concurrency.MainActor @Sendable () -> FintechSDKCommonEntity.FintechSDKTheme = { .system })
   #endif
   @_spi(Internal) @_Concurrency.MainActor final public func createBenefitsWidget(model: FintechSDKAssistant.FTBenefitsWidgetModel, presentationContextProvider: any FintechSDKCoreUI.FTPresentationContextProviding) -> some SwiftUICore.View
   

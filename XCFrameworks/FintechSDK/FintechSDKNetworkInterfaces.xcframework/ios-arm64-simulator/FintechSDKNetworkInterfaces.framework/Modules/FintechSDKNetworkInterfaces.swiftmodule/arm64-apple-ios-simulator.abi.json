@@ -280,338 +280,6 @@
       },
       {
         "kind": "TypeDecl",
-        "name": "FTNetworkBiometricRetryEndpoint",
-        "printedName": "FTNetworkBiometricRetryEndpoint",
-        "children": [
-          {
-            "kind": "Function",
-            "name": "forbiddenResponseHandler",
-            "printedName": "forbiddenResponseHandler(for:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "((Foundation.Data) async -> Swift.Bool)?",
-                "children": [
-                  {
-                    "kind": "TypeFunc",
-                    "name": "Function",
-                    "printedName": "(Foundation.Data) async -> Swift.Bool",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Bool",
-                        "printedName": "Swift.Bool",
-                        "usr": "s:Sb"
-                      },
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Data",
-                        "printedName": "Foundation.Data",
-                        "usr": "s:10Foundation4DataV"
-                      }
-                    ]
-                  }
-                ],
-                "usr": "s:Sq"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "URLRequest",
-                "printedName": "Foundation.URLRequest",
-                "usr": "s:10Foundation10URLRequestV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:27FintechSDKNetworkInterfaces31FTNetworkBiometricRetryEndpointP24forbiddenResponseHandler3forSb10Foundation4DataVYacSgAF10URLRequestV_tYaF",
-            "mangledName": "$s27FintechSDKNetworkInterfaces31FTNetworkBiometricRetryEndpointP24forbiddenResponseHandler3forSb10Foundation4DataVYacSgAF10URLRequestV_tYaF",
-            "moduleName": "FintechSDKNetworkInterfaces",
-            "genericSig": "<τ_0_0 where τ_0_0 : FintechSDKNetworkInterfaces.FTNetworkBiometricRetryEndpoint>",
-            "sugared_genericSig": "<Self where Self : FintechSDKNetworkInterfaces.FTNetworkBiometricRetryEndpoint>",
-            "protocolReq": true,
-            "spi_group_names": [
-              "Internal"
-            ],
-            "reqNewWitnessTableEntry": true,
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Var",
-            "name": "authorizedRetry",
-            "printedName": "authorizedRetry",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "(request: Foundation.URLRequest, token: Swift.String)?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Tuple",
-                    "printedName": "(request: Foundation.URLRequest, token: Swift.String)",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "URLRequest",
-                        "printedName": "Foundation.URLRequest",
-                        "usr": "s:10Foundation10URLRequestV"
-                      },
-                      {
-                        "kind": "TypeNominal",
-                        "name": "String",
-                        "printedName": "Swift.String",
-                        "usr": "s:SS"
-                      }
-                    ]
-                  }
-                ],
-                "usr": "s:Sq"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:27FintechSDKNetworkInterfaces31FTNetworkBiometricRetryEndpointP010authorizedF010Foundation10URLRequestV7request_SS5tokentSgvp",
-            "mangledName": "$s27FintechSDKNetworkInterfaces31FTNetworkBiometricRetryEndpointP010authorizedF010Foundation10URLRequestV7request_SS5tokentSgvp",
-            "moduleName": "FintechSDKNetworkInterfaces",
-            "protocolReq": true,
-            "spi_group_names": [
-              "Internal"
-            ],
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "(request: Foundation.URLRequest, token: Swift.String)?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Tuple",
-                        "printedName": "(request: Foundation.URLRequest, token: Swift.String)",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "URLRequest",
-                            "printedName": "Foundation.URLRequest",
-                            "usr": "s:10Foundation10URLRequestV"
-                          },
-                          {
-                            "kind": "TypeNominal",
-                            "name": "String",
-                            "printedName": "Swift.String",
-                            "usr": "s:SS"
-                          }
-                        ]
-                      }
-                    ],
-                    "usr": "s:Sq"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:27FintechSDKNetworkInterfaces31FTNetworkBiometricRetryEndpointP010authorizedF010Foundation10URLRequestV7request_SS5tokentSgvg",
-                "mangledName": "$s27FintechSDKNetworkInterfaces31FTNetworkBiometricRetryEndpointP010authorizedF010Foundation10URLRequestV7request_SS5tokentSgvg",
-                "moduleName": "FintechSDKNetworkInterfaces",
-                "genericSig": "<τ_0_0 where τ_0_0 : FintechSDKNetworkInterfaces.FTNetworkBiometricRetryEndpoint>",
-                "sugared_genericSig": "<Self where Self : FintechSDKNetworkInterfaces.FTNetworkBiometricRetryEndpoint>",
-                "protocolReq": true,
-                "spi_group_names": [
-                  "Internal"
-                ],
-                "reqNewWitnessTableEntry": true,
-                "accessorKind": "get"
-              }
-            ]
-          },
-          {
-            "kind": "Function",
-            "name": "forbiddenResponseHandler",
-            "printedName": "forbiddenResponseHandler(for:)",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "((Foundation.Data) async -> Swift.Bool)?",
-                "children": [
-                  {
-                    "kind": "TypeFunc",
-                    "name": "Function",
-                    "printedName": "(Foundation.Data) async -> Swift.Bool",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Bool",
-                        "printedName": "Swift.Bool",
-                        "usr": "s:Sb"
-                      },
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Data",
-                        "printedName": "Foundation.Data",
-                        "usr": "s:10Foundation4DataV"
-                      }
-                    ]
-                  }
-                ],
-                "usr": "s:Sq"
-              },
-              {
-                "kind": "TypeNominal",
-                "name": "URLRequest",
-                "printedName": "Foundation.URLRequest",
-                "usr": "s:10Foundation10URLRequestV"
-              }
-            ],
-            "declKind": "Func",
-            "usr": "s:27FintechSDKNetworkInterfaces31FTNetworkBiometricRetryEndpointPAAE24forbiddenResponseHandler3forSb10Foundation4DataVYacSgAF10URLRequestV_tYaF",
-            "mangledName": "$s27FintechSDKNetworkInterfaces31FTNetworkBiometricRetryEndpointPAAE24forbiddenResponseHandler3forSb10Foundation4DataVYacSgAF10URLRequestV_tYaF",
-            "moduleName": "FintechSDKNetworkInterfaces",
-            "genericSig": "<τ_0_0 where τ_0_0 : FintechSDKNetworkInterfaces.FTNetworkBiometricRetryEndpoint>",
-            "sugared_genericSig": "<Self where Self : FintechSDKNetworkInterfaces.FTNetworkBiometricRetryEndpoint>",
-            "isFromExtension": true,
-            "spi_group_names": [
-              "Internal"
-            ],
-            "funcSelfKind": "NonMutating"
-          },
-          {
-            "kind": "Var",
-            "name": "authorizedRetry",
-            "printedName": "authorizedRetry",
-            "children": [
-              {
-                "kind": "TypeNominal",
-                "name": "Optional",
-                "printedName": "(request: Foundation.URLRequest, token: Swift.String)?",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Tuple",
-                    "printedName": "(request: Foundation.URLRequest, token: Swift.String)",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "URLRequest",
-                        "printedName": "Foundation.URLRequest",
-                        "usr": "s:10Foundation10URLRequestV"
-                      },
-                      {
-                        "kind": "TypeNominal",
-                        "name": "String",
-                        "printedName": "Swift.String",
-                        "usr": "s:SS"
-                      }
-                    ]
-                  }
-                ],
-                "usr": "s:Sq"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:27FintechSDKNetworkInterfaces31FTNetworkBiometricRetryEndpointPAAE010authorizedF010Foundation10URLRequestV7request_SS5tokentSgvp",
-            "mangledName": "$s27FintechSDKNetworkInterfaces31FTNetworkBiometricRetryEndpointPAAE010authorizedF010Foundation10URLRequestV7request_SS5tokentSgvp",
-            "moduleName": "FintechSDKNetworkInterfaces",
-            "isFromExtension": true,
-            "spi_group_names": [
-              "Internal"
-            ],
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "Optional",
-                    "printedName": "(request: Foundation.URLRequest, token: Swift.String)?",
-                    "children": [
-                      {
-                        "kind": "TypeNominal",
-                        "name": "Tuple",
-                        "printedName": "(request: Foundation.URLRequest, token: Swift.String)",
-                        "children": [
-                          {
-                            "kind": "TypeNominal",
-                            "name": "URLRequest",
-                            "printedName": "Foundation.URLRequest",
-                            "usr": "s:10Foundation10URLRequestV"
-                          },
-                          {
-                            "kind": "TypeNominal",
-                            "name": "String",
-                            "printedName": "Swift.String",
-                            "usr": "s:SS"
-                          }
-                        ]
-                      }
-                    ],
-                    "usr": "s:Sq"
-                  }
-                ],
-                "declKind": "Accessor",
-                "usr": "s:27FintechSDKNetworkInterfaces31FTNetworkBiometricRetryEndpointPAAE010authorizedF010Foundation10URLRequestV7request_SS5tokentSgvg",
-                "mangledName": "$s27FintechSDKNetworkInterfaces31FTNetworkBiometricRetryEndpointPAAE010authorizedF010Foundation10URLRequestV7request_SS5tokentSgvg",
-                "moduleName": "FintechSDKNetworkInterfaces",
-                "genericSig": "<τ_0_0 where τ_0_0 : FintechSDKNetworkInterfaces.FTNetworkBiometricRetryEndpoint>",
-                "sugared_genericSig": "<Self where Self : FintechSDKNetworkInterfaces.FTNetworkBiometricRetryEndpoint>",
-                "isFromExtension": true,
-                "spi_group_names": [
-                  "Internal"
-                ],
-                "accessorKind": "get"
-              }
-            ]
-          }
-        ],
-        "declKind": "Protocol",
-        "usr": "s:27FintechSDKNetworkInterfaces31FTNetworkBiometricRetryEndpointP",
-        "mangledName": "$s27FintechSDKNetworkInterfaces31FTNetworkBiometricRetryEndpointP",
-        "moduleName": "FintechSDKNetworkInterfaces",
-        "genericSig": "<τ_0_0 : FintechSDKNetworkInterfaces.FintechNetworkEndpointProvider>",
-        "sugared_genericSig": "<Self : FintechSDKNetworkInterfaces.FintechNetworkEndpointProvider>",
-        "declAttributes": [
-          "AccessControl",
-          "SPIAccessControl"
-        ],
-        "spi_group_names": [
-          "Internal"
-        ],
-        "conformances": [
-          {
-            "kind": "Conformance",
-            "name": "Escapable",
-            "printedName": "Escapable",
-            "usr": "s:s9EscapableP",
-            "mangledName": "$ss9EscapableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "Copyable",
-            "printedName": "Copyable",
-            "usr": "s:s8CopyableP",
-            "mangledName": "$ss8CopyableP"
-          },
-          {
-            "kind": "Conformance",
-            "name": "FintechNetworkEndpointProvider",
-            "printedName": "FintechNetworkEndpointProvider",
-            "usr": "s:27FintechSDKNetworkInterfaces0A23NetworkEndpointProviderP",
-            "mangledName": "$s27FintechSDKNetworkInterfaces0A23NetworkEndpointProviderP"
-          }
-        ]
-      },
-      {
-        "kind": "Import",
-        "name": "Foundation",
-        "printedName": "Foundation",
-        "declKind": "Import",
-        "moduleName": "FintechSDKNetworkInterfaces"
-      },
-      {
-        "kind": "TypeDecl",
         "name": "FTNetworkErrorResponse",
         "printedName": "FTNetworkErrorResponse",
         "children": [
@@ -2409,6 +2077,316 @@
             "printedName": "SendableMetatype",
             "usr": "s:s16SendableMetatypeP",
             "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FTNetworkResponseHandlingClient",
+        "printedName": "FTNetworkResponseHandlingClient",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "execute",
+            "printedName": "execute(endpoint:handlingStatusCode:prepareResponseHandler:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "DependentMember",
+                "printedName": "τ_1_0.ResultModel"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_1_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Int",
+                "printedName": "Swift.Int",
+                "usr": "s:Si"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Foundation.URLRequest) async -> ((Foundation.Data, Foundation.HTTPURLResponse, FintechSDKNetworkInterfaces.FTNetworkRequestReplay<τ_1_0.ResultModel>) async -> FintechSDKNetworkInterfaces.NetworkClientError?)?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "((Foundation.Data, Foundation.HTTPURLResponse, FintechSDKNetworkInterfaces.FTNetworkRequestReplay<τ_1_0.ResultModel>) async -> FintechSDKNetworkInterfaces.NetworkClientError?)?",
+                    "children": [
+                      {
+                        "kind": "TypeFunc",
+                        "name": "Function",
+                        "printedName": "(Foundation.Data, Foundation.HTTPURLResponse, FintechSDKNetworkInterfaces.FTNetworkRequestReplay<τ_1_0.ResultModel>) async -> FintechSDKNetworkInterfaces.NetworkClientError?",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Optional",
+                            "printedName": "FintechSDKNetworkInterfaces.NetworkClientError?",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "NetworkClientError",
+                                "printedName": "FintechSDKNetworkInterfaces.NetworkClientError",
+                                "usr": "s:27FintechSDKNetworkInterfaces18NetworkClientErrorO"
+                              }
+                            ],
+                            "usr": "s:Sq"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "Tuple",
+                            "printedName": "(Foundation.Data, Foundation.HTTPURLResponse, FintechSDKNetworkInterfaces.FTNetworkRequestReplay<τ_1_0.ResultModel>)",
+                            "children": [
+                              {
+                                "kind": "TypeNominal",
+                                "name": "Data",
+                                "printedName": "Foundation.Data",
+                                "usr": "s:10Foundation4DataV"
+                              },
+                              {
+                                "kind": "TypeNominal",
+                                "name": "HTTPURLResponse",
+                                "printedName": "Foundation.HTTPURLResponse",
+                                "usr": "c:objc(cs)NSHTTPURLResponse"
+                              },
+                              {
+                                "kind": "TypeNominal",
+                                "name": "FTNetworkRequestReplay",
+                                "printedName": "FintechSDKNetworkInterfaces.FTNetworkRequestReplay<τ_1_0.ResultModel>",
+                                "children": [
+                                  {
+                                    "kind": "TypeNominal",
+                                    "name": "DependentMember",
+                                    "printedName": "τ_1_0.ResultModel"
+                                  }
+                                ],
+                                "usr": "s:27FintechSDKNetworkInterfaces22FTNetworkRequestReplayC"
+                              }
+                            ]
+                          }
+                        ]
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "URLRequest",
+                    "printedName": "Foundation.URLRequest",
+                    "usr": "s:10Foundation10URLRequestV"
+                  }
+                ],
+                "typeAttributes": [
+                  "noescape"
+                ]
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:27FintechSDKNetworkInterfaces31FTNetworkResponseHandlingClientP7execute8endpoint18handlingStatusCode07prepareE7Handler11ResultModelQyd__qd___SiAA07NetworkG5ErrorOSg10Foundation4DataV_So17NSHTTPURLResponseCAA0D13RequestReplayCyAIGtYacSgAM10URLRequestVYaXEtYaAKYKAA0aQ16EndpointProviderRd__lF",
+            "mangledName": "$s27FintechSDKNetworkInterfaces31FTNetworkResponseHandlingClientP7execute8endpoint18handlingStatusCode07prepareE7Handler11ResultModelQyd__qd___SiAA07NetworkG5ErrorOSg10Foundation4DataV_So17NSHTTPURLResponseCAA0D13RequestReplayCyAIGtYacSgAM10URLRequestVYaXEtYaAKYKAA0aQ16EndpointProviderRd__lF",
+            "moduleName": "FintechSDKNetworkInterfaces",
+            "genericSig": "<τ_0_0, τ_1_0 where τ_0_0 : FintechSDKNetworkInterfaces.FTNetworkResponseHandlingClient, τ_1_0 : FintechSDKNetworkInterfaces.FintechNetworkEndpointProvider>",
+            "sugared_genericSig": "<Self, Endpoint where Self : FintechSDKNetworkInterfaces.FTNetworkResponseHandlingClient, Endpoint : FintechSDKNetworkInterfaces.FintechNetworkEndpointProvider>",
+            "protocolReq": true,
+            "spi_group_names": [
+              "Internal"
+            ],
+            "throwing": true,
+            "reqNewWitnessTableEntry": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Protocol",
+        "usr": "s:27FintechSDKNetworkInterfaces31FTNetworkResponseHandlingClientP",
+        "mangledName": "$s27FintechSDKNetworkInterfaces31FTNetworkResponseHandlingClientP",
+        "moduleName": "FintechSDKNetworkInterfaces",
+        "genericSig": "<τ_0_0 : FintechSDKNetworkInterfaces.FintechNetworkClient>",
+        "sugared_genericSig": "<Self : FintechSDKNetworkInterfaces.FintechNetworkClient>",
+        "declAttributes": [
+          "AccessControl",
+          "SPIAccessControl"
+        ],
+        "spi_group_names": [
+          "Internal"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "FintechNetworkClient",
+            "printedName": "FintechNetworkClient",
+            "usr": "s:27FintechSDKNetworkInterfaces0A13NetworkClientP",
+            "mangledName": "$s27FintechSDKNetworkInterfaces0A13NetworkClientP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Sendable",
+            "printedName": "Sendable",
+            "usr": "s:s8SendableP",
+            "mangledName": "$ss8SendableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "SendableMetatype",
+            "printedName": "SendableMetatype",
+            "usr": "s:s16SendableMetatypeP",
+            "mangledName": "$ss16SendableMetatypeP"
+          }
+        ]
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FTNetworkRequestReplay",
+        "printedName": "FTNetworkRequestReplay",
+        "children": [
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FTNetworkRequestReplay",
+                "printedName": "FintechSDKNetworkInterfaces.FTNetworkRequestReplay<τ_0_0>",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  }
+                ],
+                "usr": "s:27FintechSDKNetworkInterfaces22FTNetworkRequestReplayC"
+              },
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(Swift.String, Swift.String) async throws(FintechSDKNetworkInterfaces.NetworkClientError) -> τ_0_0",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "GenericTypeParam",
+                    "printedName": "τ_0_0"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Tuple",
+                    "printedName": "(Swift.String, Swift.String)",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:27FintechSDKNetworkInterfaces22FTNetworkRequestReplayCyACyxGxSS_SStYaAA18NetworkClientErrorOYKccfc",
+            "mangledName": "$s27FintechSDKNetworkInterfaces22FTNetworkRequestReplayCyACyxGxSS_SStYaAA18NetworkClientErrorOYKccfc",
+            "moduleName": "FintechSDKNetworkInterfaces",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Model>",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "replay",
+            "printedName": "replay(replacingHeader:with:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "GenericTypeParam",
+                "printedName": "τ_0_0"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:27FintechSDKNetworkInterfaces22FTNetworkRequestReplayC6replay15replacingHeader4withxSS_SStYaAA18NetworkClientErrorOYKF",
+            "mangledName": "$s27FintechSDKNetworkInterfaces22FTNetworkRequestReplayC6replay15replacingHeader4withxSS_SStYaAA18NetworkClientErrorOYKF",
+            "moduleName": "FintechSDKNetworkInterfaces",
+            "genericSig": "<τ_0_0>",
+            "sugared_genericSig": "<Model>",
+            "declAttributes": [
+              "Final",
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Class",
+        "usr": "s:27FintechSDKNetworkInterfaces22FTNetworkRequestReplayC",
+        "mangledName": "$s27FintechSDKNetworkInterfaces22FTNetworkRequestReplayC",
+        "moduleName": "FintechSDKNetworkInterfaces",
+        "genericSig": "<τ_0_0>",
+        "sugared_genericSig": "<Model>",
+        "declAttributes": [
+          "Final",
+          "AccessControl",
+          "SPIAccessControl"
+        ],
+        "spi_group_names": [
+          "Internal"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
           }
         ]
       },
@@ -6449,14 +6427,14 @@
   },
   "ConstValues": [
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Interfaces\/FTNetworkOperationScope.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Interfaces\/FTNetworkOperationScope.swift",
       "kind": "Array",
       "offset": 356,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Interfaces\/FTNetworkOperationScope.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Core\/Network\/Interfaces\/FTNetworkOperationScope.swift",
       "kind": "Array",
       "offset": 425,
       "length": 2,

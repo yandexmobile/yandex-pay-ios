@@ -2758,6 +2758,13 @@
         ]
       },
       {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "FintechSDKQuickPaymentShared"
+      },
+      {
         "kind": "TypeDecl",
         "name": "FTCPQRConnectionSnapshot",
         "printedName": "FTCPQRConnectionSnapshot",
@@ -2861,6 +2868,43 @@
                 "accessorKind": "get"
               }
             ]
+          },
+          {
+            "kind": "Constructor",
+            "name": "init",
+            "printedName": "init(entryPoint:startedAt:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "FTCPQRConnectionSnapshot",
+                "printedName": "FintechSDKQuickPaymentShared.FTCPQRConnectionSnapshot",
+                "usr": "s:28FintechSDKQuickPaymentShared24FTCPQRConnectionSnapshotV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTCPQRConnectionEntryPoint",
+                "printedName": "FintechSDKQuickPaymentShared.FTCPQRConnectionEntryPoint",
+                "usr": "s:28FintechSDKQuickPaymentShared26FTCPQRConnectionEntryPointO"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "UInt64",
+                "printedName": "Swift.UInt64",
+                "hasDefaultArg": true,
+                "usr": "s:s6UInt64V"
+              }
+            ],
+            "declKind": "Constructor",
+            "usr": "s:28FintechSDKQuickPaymentShared24FTCPQRConnectionSnapshotV10entryPoint9startedAtAcA0e5EntryH0O_s6UInt64Vtcfc",
+            "mangledName": "$s28FintechSDKQuickPaymentShared24FTCPQRConnectionSnapshotV10entryPoint9startedAtAcA0e5EntryH0O_s6UInt64Vtcfc",
+            "moduleName": "FintechSDKQuickPaymentShared",
+            "declAttributes": [
+              "AccessControl"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "init_kind": "Designated"
           },
           {
             "kind": "Function",
@@ -6983,6 +7027,223 @@
         ]
       },
       {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "FintechSDKQuickPaymentShared"
+      },
+      {
+        "kind": "TypeDecl",
+        "name": "FTCPQRAnalyticsParams",
+        "printedName": "FTCPQRAnalyticsParams",
+        "children": [
+          {
+            "kind": "Function",
+            "name": "device",
+            "printedName": "device()",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : Swift.String]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:SD"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:28FintechSDKQuickPaymentShared21FTCPQRAnalyticsParamsO6deviceSDyS2SGyFZ",
+            "mangledName": "$s28FintechSDKQuickPaymentShared21FTCPQRAnalyticsParamsO6deviceSDyS2SGyFZ",
+            "moduleName": "FintechSDKQuickPaymentShared",
+            "static": true,
+            "declAttributes": [
+              "AccessControl",
+              "Custom"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "identifiers",
+            "printedName": "identifiers(uuid:deviceID:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : Swift.String]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:SD"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "Swift.String?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:28FintechSDKQuickPaymentShared21FTCPQRAnalyticsParamsO11identifiers4uuid8deviceIDSDyS2SGSSSg_AHtFZ",
+            "mangledName": "$s28FintechSDKQuickPaymentShared21FTCPQRAnalyticsParamsO11identifiers4uuid8deviceIDSDyS2SGSSSg_AHtFZ",
+            "moduleName": "FintechSDKQuickPaymentShared",
+            "static": true,
+            "declAttributes": [
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
+            "name": "typed",
+            "printedName": "typed(name:params:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : any Swift.Sendable]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Sendable",
+                    "printedName": "any Swift.Sendable",
+                    "usr": "s:s8SendableP"
+                  }
+                ],
+                "usr": "s:SD"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Dictionary",
+                "printedName": "[Swift.String : Swift.String]",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "String",
+                    "printedName": "Swift.String",
+                    "usr": "s:SS"
+                  }
+                ],
+                "usr": "s:SD"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:28FintechSDKQuickPaymentShared21FTCPQRAnalyticsParamsO5typed4name6paramsSDySSs8Sendable_pGSS_SDyS2SGtYbFZ",
+            "mangledName": "$s28FintechSDKQuickPaymentShared21FTCPQRAnalyticsParamsO5typed4name6paramsSDySSs8Sendable_pGSS_SDyS2SGtYbFZ",
+            "moduleName": "FintechSDKQuickPaymentShared",
+            "static": true,
+            "declAttributes": [
+              "AccessControl",
+              "Sendable",
+              "RawDocComment"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "funcSelfKind": "NonMutating"
+          }
+        ],
+        "declKind": "Enum",
+        "usr": "s:28FintechSDKQuickPaymentShared21FTCPQRAnalyticsParamsO",
+        "mangledName": "$s28FintechSDKQuickPaymentShared21FTCPQRAnalyticsParamsO",
+        "moduleName": "FintechSDKQuickPaymentShared",
+        "declAttributes": [
+          "AccessControl",
+          "SPIAccessControl",
+          "RawDocComment"
+        ],
+        "spi_group_names": [
+          "Internal"
+        ],
+        "conformances": [
+          {
+            "kind": "Conformance",
+            "name": "Copyable",
+            "printedName": "Copyable",
+            "usr": "s:s8CopyableP",
+            "mangledName": "$ss8CopyableP"
+          },
+          {
+            "kind": "Conformance",
+            "name": "Escapable",
+            "printedName": "Escapable",
+            "usr": "s:s9EscapableP",
+            "mangledName": "$ss9EscapableP"
+          }
+        ]
+      },
+      {
         "kind": "TypeDecl",
         "name": "FTQPSPollingAnalyticsConstants",
         "printedName": "FTQPSPollingAnalyticsConstants",
@@ -8277,6 +8538,16 @@
       },
       {
         "kind": "Import",
+        "name": "FintechSDKBDUIFeatures",
+        "printedName": "FintechSDKBDUIFeatures",
+        "declKind": "Import",
+        "moduleName": "FintechSDKQuickPaymentShared",
+        "declAttributes": [
+          "SPIAccessControl"
+        ]
+      },
+      {
+        "kind": "Import",
         "name": "FintechSDKCoreUI",
         "printedName": "FintechSDKCoreUI",
         "declKind": "Import",
@@ -8439,6 +8710,44 @@
               "Internal"
             ],
             "init_kind": "Designated"
+          },
+          {
+            "kind": "Function",
+            "name": "makeQuickPayPasscodeSheet",
+            "printedName": "makeQuickPayPasscodeSheet(resourceProvider:locale:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "UIViewController",
+                "printedName": "UIKit.UIViewController",
+                "usr": "c:objc(cs)UIViewController"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FTResourceProvider",
+                "printedName": "any FintechSDKCoreUI.FTResourceProvider",
+                "usr": "s:16FintechSDKCoreUI18FTResourceProviderP"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "FintechLocale",
+                "printedName": "FintechSDKCoreUI.FintechLocale",
+                "usr": "s:16FintechSDKCoreUI0A6LocaleO"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:28FintechSDKQuickPaymentShared28FTQPSBDUIErrorContentFactoryV25makeQuickPayPasscodeSheet16resourceProvider6localeSo16UIViewControllerC0A9SDKCoreUI010FTResourceN0_p_AI0A6LocaleOtFZ",
+            "mangledName": "$s28FintechSDKQuickPaymentShared28FTQPSBDUIErrorContentFactoryV25makeQuickPayPasscodeSheet16resourceProvider6localeSo16UIViewControllerC0A9SDKCoreUI010FTResourceN0_p_AI0A6LocaleOtFZ",
+            "moduleName": "FintechSDKQuickPaymentShared",
+            "static": true,
+            "declAttributes": [
+              "AccessControl",
+              "Custom"
+            ],
+            "spi_group_names": [
+              "Internal"
+            ],
+            "funcSelfKind": "NonMutating"
           },
           {
             "kind": "Function",
@@ -10753,357 +11062,434 @@
   },
   "ConstValues": [
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Interactors\/FTQPSPollingInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Interactors\/FTQPSPollingInteractor.swift",
       "kind": "IntegerLiteral",
       "offset": 806,
       "length": 2,
       "value": "20"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Interactors\/FTQPSPollingInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Interactors\/FTQPSPollingInteractor.swift",
       "kind": "IntegerLiteral",
       "offset": 1107,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Interactors\/FTQPSPollingInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Interactors\/FTQPSPollingInteractor.swift",
       "kind": "Array",
       "offset": 1483,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Interactors\/FTQPSPollingInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Interactors\/FTQPSPollingInteractor.swift",
       "kind": "BooleanLiteral",
       "offset": 1771,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Interactors\/FTQPSPollingInteractor.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Interactors\/FTQPSPollingInteractor.swift",
       "kind": "BooleanLiteral",
       "offset": 1810,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Models\/FTCPQRConnectionSignal.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Models\/FTCPQRConnectionSignal.swift",
       "kind": "StringLiteral",
       "offset": 586,
       "length": 3,
       "value": "\"1\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Services\/FTOrdersPollingService.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Services\/FTOrdersPollingService.swift",
       "kind": "IntegerLiteral",
       "offset": 6083,
       "length": 1,
       "value": "2"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Services\/FTOrdersPollingService.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Services\/FTOrdersPollingService.swift",
       "kind": "IntegerLiteral",
       "offset": 7578,
       "length": 3,
       "value": "401"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Services\/FTOrdersPollingService.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Services\/FTOrdersPollingService.swift",
       "kind": "IntegerLiteral",
       "offset": 7613,
       "length": 3,
       "value": "403"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Services\/FTQPSPollingIntervals.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Services\/FTQPSPollingIntervals.swift",
       "kind": "IntegerLiteral",
       "offset": 475,
       "length": 4,
       "value": "1000"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Services\/FTQPSPollingIntervals.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Services\/FTQPSPollingIntervals.swift",
       "kind": "IntegerLiteral",
       "offset": 2360,
       "length": 4,
       "value": "1000"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Services\/FTQPSPollingIntervals.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/Application\/Services\/FTQPSPollingIntervals.swift",
       "kind": "IntegerLiteral",
       "offset": 2417,
       "length": 13,
       "value": "1000000000"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPNoPaymentMethodsError.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPNoPaymentMethodsError.swift",
       "kind": "StringLiteral",
       "offset": 856,
       "length": 12,
       "value": "\"error_code\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPPaymentMethodsEvent.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPPaymentMethodsEvent.swift",
       "kind": "StringLiteral",
       "offset": 678,
       "length": 36,
       "value": "\"cpqr_payment_methods_state_changed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPPaymentMethodsEvent.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPPaymentMethodsEvent.swift",
       "kind": "StringLiteral",
       "offset": 745,
       "length": 17,
       "value": "\"binding_success\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPPaymentMethodsEvent.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPPaymentMethodsEvent.swift",
       "kind": "StringLiteral",
       "offset": 801,
       "length": 23,
       "value": "\"payment_methods_state\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPSBiometryUnavailableError.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPSBiometryUnavailableError.swift",
       "kind": "IntegerLiteral",
       "offset": 120,
       "length": 1,
       "value": "1"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPSBiometryUnavailableError.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPSBiometryUnavailableError.swift",
       "kind": "IntegerLiteral",
       "offset": 129,
       "length": 9,
       "value": "2"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPSBiometryUnavailableError.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPSBiometryUnavailableError.swift",
       "kind": "IntegerLiteral",
       "offset": 146,
       "length": 14,
       "value": "3"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPSBiometryUnavailableError.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPSBiometryUnavailableError.swift",
       "kind": "IntegerLiteral",
       "offset": 168,
       "length": 12,
       "value": "4"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPSBiometryUnavailableError.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/FTQPSBiometryUnavailableError.swift",
       "kind": "StringLiteral",
       "offset": 216,
       "length": 45,
       "value": "\"com.yandex.pay.quickpay.biometryUnavailable\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRAnalyticsParams.swift",
+      "kind": "StringLiteral",
+      "offset": 1377,
+      "length": 10,
+      "value": "\"platform\""
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRAnalyticsParams.swift",
+      "kind": "StringLiteral",
+      "offset": 1413,
+      "length": 12,
+      "value": "\"os_version\""
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRAnalyticsParams.swift",
+      "kind": "StringLiteral",
+      "offset": 1452,
+      "length": 13,
+      "value": "\"device_type\""
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRAnalyticsParams.swift",
+      "kind": "StringLiteral",
+      "offset": 1486,
+      "length": 6,
+      "value": "\"uuid\""
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRAnalyticsParams.swift",
+      "kind": "StringLiteral",
+      "offset": 1517,
+      "length": 11,
+      "value": "\"device_id\""
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRAnalyticsParams.swift",
+      "kind": "StringLiteral",
+      "offset": 1548,
+      "length": 5,
+      "value": "\"ios\""
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRAnalyticsParams.swift",
+      "kind": "StringLiteral",
+      "offset": 1575,
+      "length": 7,
+      "value": "\"phone\""
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRAnalyticsParams.swift",
+      "kind": "StringLiteral",
+      "offset": 1605,
+      "length": 8,
+      "value": "\"tablet\""
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRAnalyticsParams.swift",
+      "kind": "StringLiteral",
+      "offset": 1635,
+      "length": 7,
+      "value": "\"other\""
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRAnalyticsParams.swift",
+      "kind": "StringLiteral",
+      "offset": 1676,
+      "length": 32,
+      "value": "\"quickpay_widget_toggle_clicked\""
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRAnalyticsParams.swift",
+      "kind": "StringLiteral",
+      "offset": 1734,
+      "length": 12,
+      "value": "\"is_enabled\""
+    },
+    {
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2132,
       "length": 24,
       "value": "\"CPQR_Promo_Try_Clicked\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2183,
       "length": 29,
       "value": "\"CPQR_Connection_Flow_Closed\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2270,
       "length": 16,
       "value": "\"screen_version\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2310,
       "length": 10,
       "value": "\"promo_id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2349,
       "length": 15,
       "value": "\"is_authorized\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2386,
       "length": 7,
       "value": "\"stage\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2429,
       "length": 24,
       "value": "\"last_visible_screen_id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2483,
       "length": 16,
       "value": "\"closing_reason\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2526,
       "length": 13,
       "value": "\"duration_ms\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2562,
       "length": 14,
       "value": "\"cpqr_flow_id\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2603,
       "length": 13,
       "value": "\"entry_point\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2677,
       "length": 14,
       "value": "\"close_button\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2712,
       "length": 6,
       "value": "\"back\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2748,
       "length": 16,
       "value": "\"system_dismiss\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2788,
       "length": 9,
       "value": "\"unknown\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2824,
       "length": 13,
       "value": "\"main_screen\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2861,
       "length": 9,
       "value": "\"profile\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2894,
       "length": 10,
       "value": "\"qr_sheet\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2926,
       "length": 7,
       "value": "\"promo\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 2967,
       "length": 21,
       "value": "\"onboarding_combo_qr\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 3028,
       "length": 27,
       "value": "\"onboarding_manage_payment\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTCPQRConnectionEvent+Analytics.swift",
       "kind": "StringLiteral",
       "offset": 3093,
       "length": 25,
       "value": "\"onboarding_yandex_cards\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTQPSPollingAnalyticsConstants.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/SDK\/Analytics\/FTQPSPollingAnalyticsConstants.swift",
       "kind": "StringLiteral",
       "offset": 297,
       "length": 47,
       "value": "\"PaymentProcessManager.pollingError.quickpayId\""
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/UI\/ContentFactories\/FTQPSErrorHostingController.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/UI\/ContentFactories\/FTQPSErrorHostingController.swift",
       "kind": "IntegerLiteral",
       "offset": 406,
       "length": 1,
       "value": "0"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/UI\/ContentFactories\/FTQPSErrorHostingController.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/UI\/ContentFactories\/FTQPSErrorHostingController.swift",
       "kind": "BooleanLiteral",
       "offset": 436,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/UI\/ContentFactories\/FTQPSErrorStateReloader.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/UI\/ContentFactories\/FTQPSErrorStateReloader.swift",
       "kind": "Array",
       "offset": 252,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/UI\/ContentFactories\/FTQPSErrorStateReloader.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/UI\/ContentFactories\/FTQPSErrorStateReloader.swift",
       "kind": "BooleanLiteral",
       "offset": 291,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/UI\/ContentFactories\/FTQPSErrorViewModel.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/UI\/ContentFactories\/FTQPSErrorViewModel.swift",
       "kind": "BooleanLiteral",
-      "offset": 2480,
+      "offset": 2884,
       "length": 5,
       "value": "false"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/UI\/WebView\/FTQPSBDUIWebViewConfiguration.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/UI\/WebView\/FTQPSBDUIWebViewConfiguration.swift",
       "kind": "Array",
       "offset": 274,
       "length": 2,
       "value": "[]"
     },
     {
-      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/0\/4\/4929407840\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-2710a22d-473c-44f2-bdc0-d7aa20f81b44\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/UI\/WebView\/FTQPSBDUIWebViewConfiguration.swift",
+      "filePath": "\/usr\/local\/place\/sandbox-data\/tasks\/2\/5\/4960394152\/service_resources\/ARC_TASKLETS_SIDECAR_BINARY\/mount\/mount-e73663d4-f49f-42aa-b52b-69c06668473f\/mobile\/fintech-sdk\/ios\/FintechSDK\/Scenarios\/QuickPaymentShared\/UI\/WebView\/FTQPSBDUIWebViewConfiguration.swift",
       "kind": "Dictionary",
       "offset": 432,
       "length": 3,
